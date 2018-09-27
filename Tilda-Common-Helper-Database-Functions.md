@@ -114,3 +114,39 @@ select FIRST("dateOfBirth") as "eldestDob"
   from Persons
 order by "dateOfBirth" desc
 ```
+
+# View dependency management
+Some databases do not allow some view modifications without dropping the view in question first. In PostgreSQL for example, one can update the where-clause of a view and simply replace the view. But adding, removing or modifying a column is not allowed and requires the view be dropped first. Of course, if that view is used by another view somewhere, then that needs to be dropped too etc...
+Essentially, many upgrade scenarios require view or table dependencies to be managed properly. Tilda provides a helper function that returns the list of ALL dependencies for a table of a view, as well as their full DDL.
+```sql
+select * from Tilda.getDependenciesDDLs('some_schema','some_table');
+```
+This function returns the following columns:
+- srcSchemaName: the source schema name, i.e., the first parameter.
+- srcTVName: the source table/view name, i.e., the second paramter.
+- seq: a sequence number for the dependencies
+- depSchemaName: the dependency schema name.
+- depViewName: the dependency table/view name.
+- restoreScript: the DDL script to restore the view.
+
+That data can be used to drop dependent views (order by seq asc), and restore the views back (order by seq desc). The restore scripts include the following:
+- The "create view" statement, likely as it was originally specified.
+- Access control (grant on PostgreSQL)
+- View comment
+- Columns comments
+
+# Table row-based comparison
+Often, after doing some complex migration, changing business logic or data models, you need t0 be able to compare 2 tables and make sure they are identical. For example, you have a complex view that you have changed in non-trivial ways. You would dump the original view into a temp table and then compare with results from the new view.
+```sql
+select tilda.CompareTables('some_schema.some_table',ARRAY['pk'], ARRAY['col1','col2','col3']
+                          ,'some_schema.some_view' ,ARRAY['pk'], ARRAY['cola','colb','colc']
+                          );
+```
+The function returns the count of rows that are different (so 0 means they are the same). The parameters are:
+- table1: the full name of the table or view 
+- identity1 varchar[]
+- columns1 
+- table2
+- identity2 
+- columns2
+
