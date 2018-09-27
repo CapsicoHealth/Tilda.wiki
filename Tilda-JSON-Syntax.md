@@ -78,7 +78,7 @@ The fields are:
  indices: definition of unique and regular indices (see next section for details).
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 
-<IMG src="https://vignette.wikia.nocookie.net/fantendo/images/4/45/Red_Star_NSMBDIY.png/revision/latest?cb=20100427000045" height="18"> **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
+:balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
 
 ## Columns
 Tables contain columns. That’s pretty obvious. A column looks like the following:
@@ -188,9 +188,9 @@ The fields are:
 - **groupings**: a list of string that can be used in the UI to subset the list of values.
 - **default**: CREATE, UPDATE, NONE, ALWAYS, whether the value should be used as default at creation time, update time, or always. If unspecified, NONE is used. This allows to create columns with default values.
 
-<IMG src="https://vignette.wikia.nocookie.net/fantendo/images/4/45/Red_Star_NSMBDIY.png/revision/latest?cb=20100427000045" height="18"> **NOTE**: Names, Values and Labels should be unique in the list.
+:balloon: **NOTE**: Names, Values and Labels should be unique in the list.
 
-<IMG src="https://vignette.wikia.nocookie.net/fantendo/images/4/45/Red_Star_NSMBDIY.png/revision/latest?cb=20100427000045" height="18"> **NOTE**: Only one value can be made as default CREATE, UPDATE or ALWAYS.
+:balloon: **NOTE**: Only one value can be made as default CREATE, UPDATE or ALWAYS.
 
 ### jsonSchema
 A column that contains JSON data may also define a mini-schema. Code-side artifacts will be generated to access that data at runtime. The data can be extended easily, i.e., add new elements etc… However, on the code-side only fields defined here will be accessible unless the developer implements custom json logic. Typically, the json definition will be evolved naturally as part of the application design, without affecting the database table structure (i.e., schema-less), making incremental improvements a breeze without requiring complex redesigns or migrations (i.e., the promise of most NoSQL systems).
