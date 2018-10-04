@@ -1,5 +1,0 @@
-- Toto A
-  - Toto A1
-  - Toto A2
-- Toto B
-  - Toto B1
