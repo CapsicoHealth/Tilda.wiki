@@ -22,8 +22,6 @@ This utility implements a general entry point for richer JSON-based dataset impo
 This utility can take a pre-existing database schema and generate Tilda JSON model definition files automatically in most cases.
 
 # Secondary Helper Utilities
-## FolderCompare
-
 ## LineCount
 This is a simple utility to count lines in a file. We encountered a case where we wanted to check the integrity of some CSV files that has over 100 million lines. Using traditional count utilities was a pain and often difficult for people working on Linux not familiar with all the command line richness that already exists there. So we created this simple utility that can take in multiple file names, and counts lines with regular progress updates.
 
@@ -32,7 +30,9 @@ This is a simple utility to count lines in a file. We encountered a case where w
 java_run tilda.LineCount <file_name>+
 ```
 **Sample Output**
-```logs
+```
+java_run tilda.LineCount C:\Projects\repos\CMSData\data\claims.csv C:\Projects\repos\CMSData\data\claims_processed.csv
+
 1003.231139.527| Counting lines in 'C:\Projects\repos\CMSData\data\claims.csv'.
 1003.231142.733| Processed 5,000,000 lines so far at 1,562,908.4 lines/s.
 1003.231144.960| Processed 10,000,000 lines so far at 1,838,212.1 lines/s.
@@ -46,5 +46,16 @@ java_run tilda.LineCount <file_name>+
 ```
 
 ## PswdHash
+**Syntax**
+```batchfile
+java_run tilda.PswdHash <clear_text>+
+```
+**Sample Output**
+```
+java_run tilda.PswdHash 1234567890
+
+ErAyJqbYvpxujNXlXcbHkgyqo53xSquS1ePqk0DRyKTT0LjkMU8fbvExukvxzrkYarh8gBrw1clbG++4ztriuQ==
+```
+
 
 ## SearchAndReplace
