@@ -1,4 +1,4 @@
-# Welcome to the Tilda wiki!
+# Welcome to the Tilda Wiki!
 
 ## Documentation of Tilda
 * [[Main Features|Tilda Main Features]]
