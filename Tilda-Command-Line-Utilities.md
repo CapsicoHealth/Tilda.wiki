@@ -6,20 +6,20 @@ Tilda provides a number of command-line utilities to manage various processes in
 ## Gen
 This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, Migration scripts, as well as fully browsable and searchable documentation.
 
+## Migrate
+This utility takes the model definitions available in a deployed environment and will migrate the database target to match. It is multi-tenant aware and can migrate multiple databases in a cluster simultaneously.
+
 ## Docs
 This utility extracts HTML documentation and SQL scripts from a deployed environment (via component JARs).
 
-## Migrate
-This utility takes the model definitions available in a deployed environment and will migrate the database target to match. It is multi-tenant aware and can migrate multiple databases in a cluster simultaneously.
+## Reverse
+This utility can take a pre-existing database schema and generate Tilda JSON model definition files automatically in most cases.
 
 ## Load
 This utility implements efficient CSV loading including various modes such as INSERT or UPSERT. It is multi-tenant aware and can import large CSV-based datasets across multiple databases in a cluster.
 
 ## Import
 This utility implements a general entry point for richer JSON-based dataset importing which allows more flexibility than the CSV-based load, and is backed by custom code plugin to load various aspects of your models. This utility is multi-tenant aware and can import multiple JSON-based sample datasets across multiple databases in a cluster
-
-## Reverse
-This utility can take a pre-existing database schema and generate Tilda JSON model definition files automatically in most cases.
 
 # Secondary Helper Utilities
 ## LineCount
