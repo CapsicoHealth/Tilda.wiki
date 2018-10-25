@@ -1,10 +1,30 @@
 Tilda provides a number of command-line utilities to manage various processes involved when using the framework. Key utilities are available to generate code, migrate database, reverse engineer existing databases and so on. Additionally, there some purely utilitarian utilities that have enabled us to create cross-platform scripts using basic tasks such as counting lines, generating a password hash etc...
 
-🎈 **NOTE**: All those utilities provide command-line help if called without any parameter, and expect the classpath to be set up properly when calling them via a java.exe command line. A typical Windows CMD script can be found in [java_run.cmd](https://github.com/CapsicoHealth/Tilda/blob/master/scripts/java_run.cmd)
+🎈 **NOTE**: All those utilities provide command-line help if called without any parameter, and expect the classpath to be set up properly when calling them via a java.exe command line. A typical Windows CMD script can be found in [java_run.cmd](https://github.com/CapsicoHealth/Tilda/blob/master/scripts/java_run.cmd).
+
+🎈 **NOTE**: All those utilities (all Tilda code in general) use Log4J2 for logging purpose and employ an Ultra-Logging philosophy to generate richly detailed logs that document every step involved in a given process. Ultra-Logging is implemented in the project to "ensure that bugs or issues that surface can eventually be all traced and debugged post-facto out of log files". That makes the logs (1) very informative about the details of what is going on, but also (2) quite verbose.
 
 # Main Utilities
 ## Gen
-This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, Migration scripts, as well as fully browsable and searchable documentation.
+This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, a Security layer, Migration scripts, as well as fully browsable and searchable documentation.
+
+Central to Tilda is the promise to make complex data models **T**ransparent throughout all their incarnations (SQL to Java to the Browser) and easy to iteratively develop and evolve. Building a V1 application depending on a complex data model is often easy. To keep the model flexible, clean and easy to modify across multiple product versions over time is always a challenge. Gen's implementation addresses several common issues:
+ - Generated code (whether Java, SQL or JavaScript) is human readable and very consistent.
+ - Generated code is fully documented with JavaDoc
+ - Many data model concepts are implemented as direct compile time constructs (tables, views, columns, aggregates, identity, common queries, indices...) so changing something automatically translates into a compile-time change that can then easily be addressed through compiler warnings/errors across a large code base. This is different from many other frameworks that manage themselves through mostly runtime capabilities. For example, an index definition generates a LookupByXXX or LookupWhereXXX function, and so making any changes will cause all code locations referring to the index fail compilation. Similarly, making a field not-nullable changes the signature of the Create function etc...
+  - The model is augmented with enough meta-data even at the database level to allow for rich automated migration capabilities (see below).
+  - Fully browsable documentation is generated for the database implementation and is always kept in sync by design, including view specifications (e.g., dependencies, formulas, filters...)
+
+**Syntax**
+```batchfile
+java_run tilda.PswdHash <clear_text>+
+```
+**Sample Output**
+```
+java_run tilda.PswdHash 1234567890
+
+ErAyJqbYvpxujNXlXcbHkgyqo53xSquS1ePqk0DRyKTT0LjkMU8fbvExukvxzrkYarh8gBrw1clbG++4ztriuQ==
+```
 
 ## Migrate
 This utility takes the model definitions available in a deployed environment and will migrate the database target to match. It is multi-tenant aware and can migrate multiple databases in a cluster simultaneously, including multiple databases at different version levels.
@@ -41,6 +61,12 @@ Migrate is pretty powerful but has limitations nevertheless that are pretty much
 When migration fails, it typically requires human intervention to either "fix" the data model, or manually migrate the database (i.e., creating a separate migration script to address any of those issues). These limitations are pretty standard in any type of software that defines interfaces and APIs (which a data-driven model sort of does). For example, if you remove a public method in a public class that is part of an API, you'll break any software that was depending on that method. The same issue arises for columns in tables.
 
 The same way Gen operates, Migrate is there to support a rapid iterative development process where "breaking the schema" is (1) encouraged, and (2) easily manageable. In a project involving over 1000 tables and views across a couple dozen schemas, we have been able to maintain a pretty clean model across many product releases and keep a pretty sane overall data model for our applications.
+
+To run the utility is straightforward: just call it with a classpath that includes your runtime environment (i.e., your JAR files). The utility will automatically identify all the Tilda resources that were generated from the Gen utility and included as part of your build process.
+```batchfile
+java_run tilda.Migrate
+```
+As for all Tilda code, we use ultra-logging techniques that generate rich detailed logs of the whole process including each model found in the runtime environment, analysis steps, and migration actions.
 
 ## Docs
 This utility extracts HTML documentation and SQL scripts from a deployed environment (via component JARs).
