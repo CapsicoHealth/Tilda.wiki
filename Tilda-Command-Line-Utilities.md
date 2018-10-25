@@ -15,6 +15,13 @@ Tilda provides a number of command-line utilities to manage various processes in
  The database was automatically migrated to match the Application's data model.    
 =================================================================================
 ```
+The utilities are as follows:
+ - [Gen](#gen)
+ - [Migrate](#migrate)
+ - [Docs](#docs)
+ - [Reverse](#reverse)
+ - [Load](#load)
+ - [Import](#import)
 
 # Main Utilities
 ## Gen
