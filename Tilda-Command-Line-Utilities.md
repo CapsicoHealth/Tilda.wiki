@@ -7,7 +7,40 @@ Tilda provides a number of command-line utilities to manage various processes in
 This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, Migration scripts, as well as fully browsable and searchable documentation.
 
 ## Migrate
-This utility takes the model definitions available in a deployed environment and will migrate the database target to match. It is multi-tenant aware and can migrate multiple databases in a cluster simultaneously.
+This utility takes the model definitions available in a deployed environment and will migrate the database target to match. It is multi-tenant aware and can migrate multiple databases in a cluster simultaneously, including multiple databases at different version levels.
+
+Migrate automates many database migration tasks such as:
+ - Adding new columns, tables, views
+ - Modifying a column's type or nullable status
+ - Renaming columns, tables and views
+ - Adding/removing/changing primary key definitions
+ - Adding/removing/changing unique index definitions
+ - Adding new non-unique indices
+ - Manage additional constructs such as complex views with pivoting, formulas or time series, along with other database artifacts such as the Refill_* functions.
+
+Migrate understands the full data model being deployed, and assumes the model has been properly validated by Gen previously. It can do interesting things such as:
+ - Change the identify of a table
+ - Manage indices
+ - Change the size of string columns
+ - Convert an int column to a string
+ - Keep dependent views in sync
+
+One important consideration is that Migrate is non destructive. This means a few things:
+ - If a column no longer exists in the model, it's not removed from the table unless explicitly stated in a migration element.
+ - If a non unique index exists in the database but not in the model, it won't be affected.
+ - If a developer in a personal schema, creates views outside of Tilda that depend on Tilda-managed entities, Migrate will attempt to migrate those as well if possible, i.e., capture the DDL for those views, including comments and ACL and drop them and restore them as appropriate.
+
+Migrate is pretty powerful but has limitations nevertheless that are pretty much intrinsic to software development life cycle rules of APIs in general:
+  - If you remove a column that is used by a Tilda view, you'll get an error in Gen and will need to correct the model. However, if an external view (non managed) depends on a deleted column, Migrate won't be able to handle it.
+  - If you add a new column that is not nullable and doesn't specify a default value, migration will fail.
+  - If you shrink a column's string size from 1024 to 10 for example and there are values in the database with a length > 10, migration will fail.
+  - If you change a column from nullable to not nullable and there are null values in the database, migration will fail.
+  - If you change the type of a column and some values can't be converted (e.g., String to Int with a value of 'abc' in the database), migration will fail.
+  - If you change an identity of table (a primary key definition of a unique index) and there are duplicate rows in the database, migration will fail.
+
+When migration fails, it typically requires human intervention to either "fix" the data model, or manually migrate the database (i.e., creating a separate migration script to address any of those issues). These limitations are pretty standard in any type of software that defines interfaces and APIs (which a data-driven model sort of does). For example, if you remove a public method in a public class that is part of an API, you'll break any software that was depending on that method. The same issue arises for columns in tables.
+
+The same way Gen operates, Migrate is there to support a rapid iterative development process where "breaking the schema" is (1) encouraged, and (2) easily manageable. In a project involving over 1000 tables and views across a couple dozen schemas, we have been able to maintain a pretty clean model across many product releases and keep a pretty sane overall data model for our applications.
 
 ## Docs
 This utility extracts HTML documentation and SQL scripts from a deployed environment (via component JARs).
