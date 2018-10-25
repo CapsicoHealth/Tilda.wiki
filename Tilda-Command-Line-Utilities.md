@@ -6,14 +6,14 @@ Tilda provides a number of command-line utilities to manage various processes in
 
 🎈 **NOTE**: All those utilities make use of tongue-in-cheek ASCII art for key messages, including success. If the utility is successful, you'll get a Woohoo!
 ```
-    ======================================================================================
-                   __    __                  _                          _   
-                  / / /\ \ \  ___     ___   | |__     ___     ___      / \  
-                  \ \/  \/ / / _ \   / _ \  | '_ \   / _ \   / _ \    /  /  
-                   \  /\  / | (_) | | (_) | | | | | | (_) | | (_) |  /\_/   
-                    \/  \/   \___/   \___/  |_| |_|  \___/   \___/   \/     
-        The database was automatically migrated to match the Application's data model.    
-    ======================================================================================
+================================================================================
+               __    __                  _                          _   
+              / / /\ \ \  ___     ___   | |__     ___     ___      / \  
+              \ \/  \/ / / _ \   / _ \  | '_ \   / _ \   / _ \    /  /  
+               \  /\  / | (_) | | (_) | | | | | | (_) | | (_) |  /\_/   
+                \/  \/   \___/   \___/  |_| |_|  \___/   \___/   \/     
+ The database was automatically migrated to match the Application's data model.    
+=================================================================================
 ```
 
 # Main Utilities
