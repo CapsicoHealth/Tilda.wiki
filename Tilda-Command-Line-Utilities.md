@@ -4,6 +4,18 @@ Tilda provides a number of command-line utilities to manage various processes in
 
 🎈 **NOTE**: All those utilities (all Tilda code in general) use Log4J2 for logging purpose and employ an Ultra-Logging philosophy to generate richly detailed logs that document every step involved in a given process. Ultra-Logging is implemented in the project to "ensure that bugs or issues that surface can eventually be all traced and debugged post-facto out of log files". That makes the logs (1) very informative about the details of what is going on, but also (2) quite verbose.
 
+🎈 **NOTE**: All those utilities make use of tongue-in=cheek ASCII art for key messages, including success. If the utility is successful, you'll get a Woohoo!
+```
+    ======================================================================================
+                   __    __                  _                          _   
+                  / / /\ \ \  ___     ___   | |__     ___     ___      / \  
+                  \ \/  \/ / / _ \   / _ \  | '_ \   / _ \   / _ \    /  /  
+                   \  /\  / | (_) | | (_) | | | | | | (_) | | (_) |  /\_/   
+                    \/  \/   \___/   \___/  |_| |_|  \___/   \___/   \/     
+        The database was automatically migrated to match the Application's data model.    
+    ======================================================================================
+```
+
 # Main Utilities
 ## Gen
 This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, a Security layer, Migration scripts, as well as fully browsable and searchable documentation.
@@ -37,6 +49,7 @@ Migrate automates many database migration tasks such as:
  - Adding/removing/changing unique index definitions
  - Adding new non-unique indices
  - Manage additional constructs such as complex views with pivoting, formulas or time series, along with other database artifacts such as the Refill_* functions.
+ - Maintain standard _tilda_app_ and _tilda_readonly_ roles and ACL rules for managed artifacts.
 
 Migrate understands the full data model being deployed, and assumes the model has been properly validated by Gen previously. It can do interesting things such as:
  - Change the identify of a table
@@ -67,6 +80,39 @@ To run the utility is straightforward: just call it with a classpath that includ
 java_run tilda.Migrate
 ```
 As for all Tilda code, we use ultra-logging techniques that generate rich detailed logs of the whole process including each model found in the runtime environment, analysis steps, and migration actions.
+
+🎈 **NOTE**: The utility will remind you with some ascii art that **it's always a good idea to have a backup before performing a migration**. Although the Tilda project strives to protect your data and perform non-destructive migrations, there is always the possibility of a bug somewhere or an unforeseen condition.
+```
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!! A MIGRATION HAS BEEN REQUESTED. AS A RESULT, DATA IN YOUR DATABASE MAY BE CHANGED.
+!!!     ______ ____  ______   ____   ___    ______ __ __ __  __ ____  _____    ___   
+!!!    / ____// __ \/_  __/  / __ ) /   |  / ____// //_// / / // __ \/ ___/   /__ \ 
+!!!   / / __ / / / / / /    / __  |/ /| | / /    / ,<  / / / // /_/ /\__ \     / _/ 
+!!!  / /_/ // /_/ / / /    / /_/ // ___ |/ /___ / /| |/ /_/ // ____/___/ /    /_/   
+!!!  \____/ \____/ /_/    /_____//_/  |_|\____//_/ |_|\____//_/    /____/    (_)    
+!!!
+!!! THE FOLLOWING DATABASE(S) WILL BE ANALYZED:
+!!!     ===> MAIN: jdbc:postgresql://localhost/Pepper?reWriteBatchedInserts=true&USER=postgres
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+```
+
+🎈 **NOTE**: You can run the migration utility as a database administrator, which is often useful in a development environment. In production however, running with a regular role is strongly recommended, and the utility will always warn you if you are using a superuser account. when running in a normal account, you will be prompted to escalate your role when Migrate deals with ACL definitions in the databse, which in some databases such as PostreSQL requires superuser abilities.
+```
+###################################################################################################################
+###                                                                                                             ###
+###  W A R N I N G :   T H I S   C O N N E C T I O N   U S E S   A   S U P E R U S E R   A C C O U N T   ! ! !  ###
+###  =========================================================================================================  ###
+###                                                                                                             ###
+###  _|    _|    _|    _|_|_|       _|         _|_|    _|      _|    _|_|       _|_|_|  _|_|    _|_|_|    _|    ###
+###  _|_|  _|  _|  _|    _|       _|  _|     _|      _|  _|  _|  _|  _|  _|       _|    _|  _|  _|      _|  _|  ###
+###  _|  _|_|  _|  _|    _|       _|_|_|     _|  _|  _|  _|  _|  _|  _|  _|       _|    _|  _|  _|_|    _|_|_|  ###
+###  _|    _|  _|  _|    _|       _|  _|     _|  _|  _|  _|  _|  _|  _|  _|       _|    _|  _|  _|      _|  _|  ###
+###  _|    _|    _|      _|       _|  _|       _|_|    _|      _|    _|_|       _|_|_|  _|_|    _|_|_|  _|  _|  ###
+###                                                                                                             ###
+###################################################################################################################
+```
+
+🎈 **NOTE**: The utility requires "human attendance" to proceed by prompting the user to perform the analysis, and after reviewing recommended migration actions, approve the actual migration process.
 
 ## Docs
 This utility extracts HTML documentation and SQL scripts from a deployed environment (via component JARs).
