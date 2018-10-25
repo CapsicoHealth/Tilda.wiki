@@ -4,7 +4,7 @@ Tilda provides a number of command-line utilities to manage various processes in
 
 🎈 **NOTE**: All those utilities (all Tilda code in general) use Log4J2 for logging purpose and employ an Ultra-Logging philosophy to generate richly detailed logs that document every step involved in a given process. Ultra-Logging is implemented in the project to "ensure that bugs or issues that surface can eventually be all traced and debugged post-facto out of log files". That makes the logs (1) very informative about the details of what is going on, but also (2) quite verbose.
 
-🎈 **NOTE**: All those utilities make use of tongue-in=cheek ASCII art for key messages, including success. If the utility is successful, you'll get a Woohoo!
+🎈 **NOTE**: All those utilities make use of tongue-in-cheek ASCII art for key messages, including success. If the utility is successful, you'll get a Woohoo!
 ```
     ======================================================================================
                    __    __                  _                          _   
@@ -29,13 +29,8 @@ Central to Tilda is the promise to make complex data models **T**ransparent thro
 
 **Syntax**
 ```batchfile
-java_run tilda.PswdHash <clear_text>+
-```
-**Sample Output**
-```
-java_run tilda.PswdHash 1234567890
-
-ErAyJqbYvpxujNXlXcbHkgyqo53xSquS1ePqk0DRyKTT0LjkMU8fbvExukvxzrkYarh8gBrw1clbG++4ztriuQ==
+java_run tilda.Gen C:/Projects/OSS/Tilda/src/tilda/data/_tilda.Tilda.json ^
+                   C:/Projects/Xyz/src/com/myco/toto/data/_tilda.Toto.json
 ```
 
 ## Migrate
@@ -112,7 +107,7 @@ As for all Tilda code, we use ultra-logging techniques that generate rich detail
 ###################################################################################################################
 ```
 
-🎈 **NOTE**: The utility requires "human attendance" to proceed by prompting the user to perform the analysis, and after reviewing recommended migration actions, approve the actual migration process.
+🎈 **NOTE**: The utility requires "human attendance" to proceed by prompting the user to perform the analysis (entering 'y'), and after reviewing recommended migration actions, approve the actual migration process (by entering 'yes'). An additional step might be required when using a non superuser role to deploy the ACL information. the utility will prompt for a superuser id and password.
 
 ## Docs
 This utility extracts HTML documentation and SQL scripts from a deployed environment (via component JARs).
