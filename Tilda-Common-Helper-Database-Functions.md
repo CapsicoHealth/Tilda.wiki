@@ -9,7 +9,7 @@ The features provided are:
 - [Array In](#Array-In)
 - [Type conversion and coalesce combined](#Type-conversion-and-coalesce-combined)
 - [Duration helpers](#Duration-helpers)
-- [First/Last aggregates](#First-Last-aggregates)
+- [First/Last aggregates](#FirstLast-aggregates)
 - [View dependency management](#View-dependency-management)
 - [Table row-based comparison](#Table-row-based-comparison)
 - [Keys management](#Keys-management)
