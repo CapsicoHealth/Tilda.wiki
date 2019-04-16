@@ -4,7 +4,20 @@ Tilda provides a number of database-side functions for a variety of purposes, in
 
 :balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
 
-# "Multi" Like
+The features provided are:
+- [Multi Like](#Multi-Like)
+- [Array In](#Array-In)
+- [Type conversion and coalesce combined](#Type-conversion-and-coalesce-combined)
+- [Duration helpers](#Duration-helpers)
+- [First/Last aggregates](#First-Last-aggregates)
+- [View dependency management](#View-dependency-management)
+- [Table row-based comparison](#Table-row-based-comparison)
+- [Keys management](#Keys-management)
+- [Table/Column management](#Table-Column-management)
+
+
+
+# Multi Like
 You can write a query like this:
 ```sql
 select * 
