@@ -1,9 +1,6 @@
 Tilda provides a number of database-side functions for a variety of purposes, in particular:
 - provide helper functions for some common tasks
 - provide a layer of common functions to unify some functionality across multiple databases (work in progress as the framework is still heavily based on PostgreSQL).
-
-:balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
-
 The features provided are:
 - [Multi Like](#Multi-Like)
 - [Array In](#Array-In)
@@ -15,6 +12,7 @@ The features provided are:
 - [Keys management](#Keys-management)
 - [Table/Column management](#Table-Column-management)
 
+:balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
 
 
 # Multi Like
