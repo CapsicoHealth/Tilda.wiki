@@ -1,6 +1,7 @@
 Tilda provides a number of database-side functions for a variety of purposes, in particular:
 - provide helper functions for some common tasks
 - provide a layer of common functions to unify some functionality across multiple databases (work in progress as the framework is still heavily based on PostgreSQL).
+
 The features provided are:
 - [Multi Like](#Multi-Like)
 - [Array In](#Array-In)
