@@ -10,8 +10,9 @@ The features provided are:
 - [First/Last aggregates](#FirstLast-aggregates)
 - [View dependency management](#View-dependency-management)
 - [Table row-based comparison](#Table-row-based-comparison)
-- [Keys management](#Keys-management)
 - [Table/Column management](#Table-Column-management)
+- [Keys management](#Keys-management)
+- [Database sizing](#Database-sizing)
 
 :balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
 
