@@ -33,9 +33,7 @@ Or you can use the helper function Tilda.Like and write the query like this:
 ```sql
 select * 
   from some_view
- where Tilda.like(some_col , ARRAY['M1306%', 'M1322%', 'M1311%', 'M1330%'
-                                           ,'M1340%', 'M1350%'
-                                           ])
+ where Tilda.like(some_col , ARRAY['M1306%', 'M1322%', 'M1311%', 'M1330%','M1340%', 'M1350%'])
 ```
 :balloon: **NOTE**: This example is using the syntax of PostgreSQL, which supports Arrays.
 
