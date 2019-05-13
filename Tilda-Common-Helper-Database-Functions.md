@@ -21,23 +21,21 @@ The features provided are:
 You can write a query like this:
 ```sql
 select * 
-  from VNAHGEDW_DIMS.assessmentquestionanswer_view
- where assmtques_longcode like 'M1306%'
-    or assmtques_longcode like 'M1322%'
-    or assmtques_longcode like 'M1311%'
-    or assmtques_longcode like 'M1330%'
-    or assmtques_longcode like 'M1340%'
-    or assmtques_longcode like 'M1350%'
- order by assmtans_longcode, assmttyp_id, assmttyp_vercode
+  from some_view
+ where some_col like 'M1306%'
+    or some_col like 'M1322%'
+    or some_col like 'M1311%'
+    or some_col like 'M1330%'
+    or some_col like 'M1340%'
+    or some_col like 'M1350%'
 ```
 Or you can use the helper function Tilda.Like and write the query like this:
 ```sql
 select * 
-  from VNAHGEDW_DIMS.assessmentquestionanswer_view
- where Tilda.like(assmtques_longcode, ARRAY['M1306%', 'M1322%', 'M1311%', 'M1330%'
+  from some_view
+ where Tilda.like(some_col , ARRAY['M1306%', 'M1322%', 'M1311%', 'M1330%'
                                            ,'M1340%', 'M1350%'
                                            ])
- order by assmtans_longcode, assmttyp_id, assmttyp_vercode
 ```
 :balloon: **NOTE**: This example is using the syntax of PostgreSQL, which supports Arrays.
 
