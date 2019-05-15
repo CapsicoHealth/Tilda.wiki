@@ -91,15 +91,35 @@ select Tilda.toDate('2017-14-78', null, 'abba', '1789-07-14'); -- 1789/07/14
 
 # Duration helpers
 ## Tilda.age
-- Parameters: timestamp with time zone, timestamp with time zone
-  - The starting and ending timestamps, for example, date of birth and date of death.
-- Return: double precision
-  - The number of years, including fraction. For example, an 18-month old infant will have an age of 1.5y.
+This function takes 2 timestamps with time zone parameters for a start and end and returns a double precision number representing the number of years, including fraction. For example, an 18-month old infant will have an age of 1.5y.
+```sql
+select Tilda.age('2017-01-10', '2019-01-09'); -- 1.99885844748858
+select Tilda.age('2017-01-10', '2019-01-10'); -- 2
+select Tilda.age('2017-01-10', '2019-01-11'); -- 2.0027397260274
+
+select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.99885844748858
+select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:10'); -- 2
+select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:11'); -- 2
+...
+select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:09'); -- 2
+select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.0027397260274
+select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
+```
+:balloon: **NOTE**: As demonstrated above, the resolution of date/time comparisons is daily.
+
+:balloon: **NOTE**: The function works with 'timestamp with time zone' types, so beware of timezone issues when dealing with fractional years. Comparing a timestamp in the EST timezone between February 15th and May15th for the same time will give exactly .25 (a quarter) vs what some may expect, i.e., one extra hour due to strong time forward change.
+```sql
+select Tilda.age('2019-02-15 14:20:10', '2019-05-15 14:20:11'); -- 0.25
+```
+
 ## Tilda.ageBetween
-- Parameters: Timestamp with time zone, timestamp with time zone, double precision, double precision
-  - The start and end dates, and the start and end ranges to test for.
-- Return: boolean
-  - Whether the age (as would have been calculated by the Tilda.age function), falls within the range provided, with the outer bound excluded, i.e., x <= age < y.
+This function works like age but allows to compare an age to a range. This avoids maybe calculating an age twice. It returns a boolean if the age falls within the range.
+```sql
+select Tilda.ageBetween('2019-02-15 14:20:10', '2019-05-15 14:20:11', 0, 0.25); -- false
+select Tilda.ageBetween('2019-02-15 14:20:10', '2019-05-15 14:20:11', 0, 1); -- true
+```
+:balloon: **NOTE**: Even though the function is named "between", it works with an exclusive range, i.e., x <= age < y.
+
 ## Tilda.daysBetween
 - Parameters: timestamp with time zone, timestamp with time zone
   - Start and end dates
