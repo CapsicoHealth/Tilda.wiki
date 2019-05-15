@@ -48,16 +48,16 @@ select Tilda.In(ARRAY['a','b','c'], ARRAY['a','b']);  -- For TEXT
 ```
 
 # Type conversion and coalesce combined
-Often you have data in one type and need to convert into another type. Type conversion in PostgreSQL are easy:
+Often you have data as a string and need to convert into another type. Type conversion in PostgreSQL are easy:
 ```sql
 select '2017-07-14'::DATE;
 select '12345'::INTEGER;
 ```
-But what if you need to convert from an unknown data source? Using the ::TYPE syntax will throw an error if the value is not convertible. The following query will fail.
+But what if you need to convert from an unknown data source? Using the ::TYPE syntax will throw an error if the value is not directly convertible. The following query will fail.
 ```sql
 select '2017-14-78'::DATE;
 ```
-We created a series of helper functions to make this simpler for INT, DATE, DOUBLE, FLOAT:
+We created a series of helper functions to make this simpler for INT, DATE, DOUBLE, FLOAT, BOOL:
 ```sql
 select '2017-14-78'::DATE; -- error
 select Tilda.toDate('2017-14-78', '1789-07-14'); -- 1789/07/14
@@ -72,6 +72,15 @@ select Tilda.toDouble('abc', null); -- null
 select Tilda.toDouble('abc', 0); -- 0
 select Tilda.toDouble('1e+05', 0); -- 100000
 select Tilda.toDouble('1e+999', 0); -- 0
+
+select Tilda.toBool('Y', null); -- true
+select Tilda.toBool('no', null); -- false
+select Tilda.toBool('123', false); -- false
+-- see https://www.postgresql.org/docs/11/datatype-boolean.html for accepted string representations of boolean.
+
+select Tilda.toBoolInt('Y', null); -- 1
+select Tilda.toBoolInt('no', null); -- 0
+select Tilda.toBoolInt('123', -1); -- -1
 ```
 Finally, all those functions can take up to 3 values and work similarly to coalesce:
 ```sql
