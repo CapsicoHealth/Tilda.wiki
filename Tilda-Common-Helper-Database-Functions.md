@@ -76,17 +76,19 @@ select Tilda.toDouble('1e+999', 0); -- 0
 select Tilda.toBool('Y', null); -- true
 select Tilda.toBool('no', null); -- false
 select Tilda.toBool('123', false); -- false
--- see [PostgreSQL Boolean Documentation](https://www.postgresql.org/docs/11/datatype-boolean.html).
 
 select Tilda.toBoolInt('Y', null); -- 1
 select Tilda.toBoolInt('no', null); -- 0
 select Tilda.toBoolInt('123', -1); -- -1
 ```
+:balloon: **NOTE**: For boolean String representations, see [PostgreSQL Boolean Documentation](https://www.postgresql.org/docs/11/datatype-boolean.html).
+
 Finally, all those functions can take up to 3 values and work similarly to coalesce:
 ```sql
 select Tilda.toDate('2017-14-78', null, '2017-12-10', '1789-07-14'); -- 2017/12/10
 select Tilda.toDate('2017-14-78', null, 'abba', '1789-07-14'); -- 1789/07/14
 ```
+
 # Duration helpers
 ## Tilda.age
 - Parameters: timestamp with time zone, timestamp with time zone
