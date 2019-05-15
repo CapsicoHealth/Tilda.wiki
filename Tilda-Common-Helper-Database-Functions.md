@@ -121,7 +121,7 @@ select Tilda.ageBetween('2019-02-15 14:20:10', '2019-05-15 14:20:11', 0, 1); -- 
 :balloon: **NOTE**: Even though the function is named "between", it works with an exclusive range, i.e., x <= age < y, and not like the SQL 'BETWEEN' semantics which works with an inclusive range.
 
 ## Tilda.daysBetween
-This function returns as an integer the number of days between 2 timestamps with time zone. It has a variant to allow for specifying whether the midnight rule should be applied or not, which is useful in industries such as HealthCare for example.
+This function returns as an integer the number of days between 2 timestamps with time zone. It has a variant to allow for specifying whether the midnight rule should be applied or not (as a third boolean parameter), which is useful in industries such as HealthCare for example.
 ```sql
 -- midnight rule is off by default
 select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 14:20:11'); -- 2
@@ -140,15 +140,9 @@ select Tilda.daysBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59', true); --
 select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); -- 1
 ```
 :balloon: **NOTE**: Note that the function returns the number of days in terms of calendar days, not 24h periods.
+
 :balloon: **NOTE**: Note that the midnight rule states that midnight must be crossed in order to count for a day. So the difference between 2019-05-01 00:00:00 and 2019-05-01 23:59:59 is 0 days, where as the difference between 2019-05-01 23:59:59 and 2019-05-02 00:00:00 will be 1 day.
 
-## Tilda.daysBetween
-- Parameters: timestamp with time zone, timestamp with time zone, boolean
-  - Start and end date, and whether the midnight rule should be considered or not (true/false)
-- Returns: integer
-  - The number of days between the 2 dates, based on whether the midnight rule is considered or not.
-  - Days between 2017-01-01 and 2017-01-01 with midnight = false is 1 day.
-  - Days between 2017-01-01 and 2017-01-01 with midnight = true is 0 day.
 ## Tilda.monthsBetween
 - Parameters: timestamp with time zone, timestamp with time zone
   - Start and end dates
