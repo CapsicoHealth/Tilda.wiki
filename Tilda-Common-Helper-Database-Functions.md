@@ -144,9 +144,9 @@ select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); --
 :balloon: **NOTE**: Note that the midnight rule states that midnight must be crossed in order to count for a day. So the difference between 2019-05-01 00:00:00 and 2019-05-01 23:59:59 is 0 days, where as the difference between 2019-05-01 23:59:59 and 2019-05-02 00:00:00 will be 1 day.
 
 ## Tilda.monthsBetween
-Retturns the number of months (with fraction) between the 2 timestamp with time zone.
-  - The number of months , so the diff between 2017-03-01 and 2017-03-15 is 0.5 months.
-
+Returns the number of months (with fraction) between the 2 timestamp with time zone.
+``sql
+``
 ## Tilda.quartersBetween
 - Parameters: timestamp with time zone, timestamp with time zone
   - Start and end dates
