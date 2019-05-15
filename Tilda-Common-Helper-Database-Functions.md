@@ -36,8 +36,12 @@ There is an overload of the function for Array Values as well if any value in th
 ```sql
 select Tilda.like(ARRAY['ABC','123'], ARRAY['%B%','%3%'])
 ```
+There is an iLike variant that does case-insensitive matches.
+```sql
+select Tilda.ilike(ARRAY['ABC','123'], ARRAY['%b%','%3%'])
+```
 
-:balloon: **NOTE**: This example is using the syntax of PostgreSQL, which supports Arrays.
+:balloon: **NOTE**: These example is using the syntax of PostgreSQL, which supports Arrays.
 
 # Array In
 A simple set of functions to help with the sometimes awkward syntax of PostgreSQL operators. There are 3 functions that allow to test if elements of one array are included in another array.
