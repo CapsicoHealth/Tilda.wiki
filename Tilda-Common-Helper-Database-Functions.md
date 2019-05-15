@@ -145,7 +145,7 @@ select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); --
 
 ## Tilda.monthsBetween
 Returns the number of months (with fraction) between the 2 timestamp with time zone.
-``sql
+```sql
 -- 1 day resolution
 select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
 select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.0333333333333333
@@ -160,11 +160,11 @@ select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-10 14:30:00'); -- 0.3
 select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-20 14:30:00'); -- 0.633333333333333
 select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-30 14:30:00'); -- 0.966666666666667
 select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-06-01 14:30:00'); -- 1
-``
+```
 
 ## Tilda.quartersBetween
 Returns the number of quarters (with fraction) between the 2 timestamp with time zone.
-``sql
+```sql
 -- 1 day resolution
 select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
 select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.010989010989011
@@ -180,11 +180,11 @@ select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-06-30 14:30:00'); -- 0
 select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-07-30 14:30:00'); -- 0.985347985347985
 select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-08-01 14:30:00'); -- 1
 select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-08-30 14:30:00'); -- 1.31868131868132
-``
+```
 
 ## Tilda.yearsBetween
 Returns the number of years (with fraction) between the 2 timestamp with time zone.
-``sql
+```sql
 -- 1 day resolution
 select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
 select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.00273972602739726
@@ -214,7 +214,7 @@ select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.00
 select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.0027397260274
 select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
 select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
-``
+```
 
 :balloon: **NOTE**: Note that this function is the same as Tilda.age in every way except for its name.
 
