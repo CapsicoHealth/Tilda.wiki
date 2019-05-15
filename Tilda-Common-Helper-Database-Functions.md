@@ -147,16 +147,17 @@ select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); --
 Returns the number of months (with fraction) between the 2 timestamp with time zone.
 ``sql
 ``
+
 ## Tilda.quartersBetween
-- Parameters: timestamp with time zone, timestamp with time zone
-  - Start and end dates
-- Return: double precision
-  - The number of quarters (with fraction) between the 2 dates, so the diff between 2017-03-01 and 2017-04-01 is 0.3333 quarters.
+Returns the number of quarters (with fraction) between the 2 timestamp with time zone.
+``sql
+``
+
 ## Tilda.yearsBetween
-- Parameters: timestamp with time zone, timestamp with time zone
-  - Start and end dates
-- Return: double precision
-  - The number of years (with fraction) between the 2 dates.
+Returns the number of years (with fraction) between the 2 timestamp with time zone.
+``sql
+``
+:balloon: **NOTE**: Note that this function differs from Tilda.age in subtle ways.
 
 # First/Last aggregates
 An implementation is provided for FIRST/LAST aggregates.
