@@ -134,8 +134,8 @@ select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 14:20:11', false); -
 select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 08:20:11', true); -- 1
 select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 08:20:11', false); -- 2
 
--- midnight rule: 23h 59mn and 59s, if it doesn't cross midnight, counts as zero days
--- whereas 1 second counts at 1 day if it crosses midnight.
+-- midnight rule: A span of 23h 59mn and 59s, if it doesn't cross midnight, counts as zero days
+-- whereas a span of 1s counts at 1 day if it does cross midnight.
 select Tilda.daysBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59', true); -- 0
 select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); -- 1
 ```
@@ -144,10 +144,9 @@ select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); --
 :balloon: **NOTE**: Note that the midnight rule states that midnight must be crossed in order to count for a day. So the difference between 2019-05-01 00:00:00 and 2019-05-01 23:59:59 is 0 days, where as the difference between 2019-05-01 23:59:59 and 2019-05-02 00:00:00 will be 1 day.
 
 ## Tilda.monthsBetween
-- Parameters: timestamp with time zone, timestamp with time zone
-  - Start and end dates
-- Return: double precision
-  - The number of months (with fraction) between the 2 dates, so the diff between 2017-03-01 and 2017-03-15 is 0.5 months.
+Retturns the number of months (with fraction) between the 2 timestamp with time zone.
+  - The number of months , so the diff between 2017-03-01 and 2017-03-15 is 0.5 months.
+
 ## Tilda.quartersBetween
 - Parameters: timestamp with time zone, timestamp with time zone
   - Start and end dates
