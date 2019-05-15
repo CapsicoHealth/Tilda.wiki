@@ -134,8 +134,8 @@ select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 14:20:11', false); -
 select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 08:20:11', true); -- 1
 select Tilda.daysBetween('2019-03-09 14:20:10', '2019-03-10 08:20:11', false); -- 2
 
--- midnight rule: A span of 23h 59mn and 59s, if it doesn't cross midnight, counts as zero days
--- whereas a span of 1s counts at 1 day if it does cross midnight.
+-- midnight rule: A span of 23h 59mn and 59s, if it doesn't cross midnight, counts as
+-- zero days whereas a span of 1s counts at 1 day if it does cross midnight.
 select Tilda.daysBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59', true); -- 0
 select Tilda.daysBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00', true); -- 1
 ```
