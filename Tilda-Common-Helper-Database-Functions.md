@@ -76,7 +76,7 @@ select Tilda.toDouble('1e+999', 0); -- 0
 select Tilda.toBool('Y', null); -- true
 select Tilda.toBool('no', null); -- false
 select Tilda.toBool('123', false); -- false
--- see https://www.postgresql.org/docs/11/datatype-boolean.html for accepted string representations of boolean.
+-- see [PostgreSQL Boolean Documentation](https://www.postgresql.org/docs/11/datatype-boolean.html).
 
 select Tilda.toBoolInt('Y', null); -- 1
 select Tilda.toBoolInt('no', null); -- 0
