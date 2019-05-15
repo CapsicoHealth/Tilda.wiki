@@ -97,13 +97,13 @@ select Tilda.age('2017-01-10', '2019-01-09'); -- 1.99885844748858
 select Tilda.age('2017-01-10', '2019-01-10'); -- 2
 select Tilda.age('2017-01-10', '2019-01-11'); -- 2.0027397260274
 
-select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.99885844748858
+select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.99885844
 select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:10'); -- 2
 select Tilda.age('2017-01-10 14:20:10', '2019-01-10 14:20:11'); -- 2
 ...
 select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:09'); -- 2
-select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.0027397260274
-select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
+select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.00273972
+select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.00273972
 ```
 :balloon: **NOTE**: As demonstrated above, the resolution of date/time comparisons is daily.
 
@@ -148,17 +148,17 @@ Returns the number of months (with fraction) between the 2 timestamp with time z
 ```sql
 -- 1 day resolution
 select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
-select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.0333333333333333
-select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.0333333333333333
-select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.0666666666666667
+select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.033333333
+select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.033333333
+select Tilda.monthsBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.066666666
 
 -- 1 day = 24h period (i.e., not tied to the midnight rule)
 select Tilda.monthsBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00'); -- 0
 
 -- some more examples
 select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-10 14:30:00'); -- 0.3
-select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-20 14:30:00'); -- 0.633333333333333
-select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-30 14:30:00'); -- 0.966666666666667
+select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-20 14:30:00'); -- 0.63333333
+select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-05-30 14:30:00'); -- 0.96666666
 select Tilda.monthsBetween('2019-05-01 14:30:00', '2019-06-01 14:30:00'); -- 1
 ```
 
@@ -167,19 +167,19 @@ Returns the number of quarters (with fraction) between the 2 timestamp with time
 ```sql
 -- 1 day resolution
 select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
-select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.010989010989011
-select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.010989010989011
-select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.021978021978022
+select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.01098901
+select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.01098901
+select Tilda.quartersBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.02197802
 
 -- 1 day = 24h period (i.e., not tied to the midnight rule)
 select Tilda.quartersBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00'); -- 0
 
 -- some more examples
-select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-05-30 14:30:00'); -- 0.318681318681319
-select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-06-30 14:30:00'); -- 0.652014652014652
-select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-07-30 14:30:00'); -- 0.985347985347985
+select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-05-30 14:30:00'); -- 0.31868131
+select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-06-30 14:30:00'); -- 0.65201465
+select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-07-30 14:30:00'); -- 0.98534798
 select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-08-01 14:30:00'); -- 1
-select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-08-30 14:30:00'); -- 1.31868131868132
+select Tilda.quartersBetween('2019-05-01 14:30:00', '2019-08-30 14:30:00'); -- 1.31868131
 ```
 
 ## Tilda.yearsBetween
@@ -187,9 +187,9 @@ Returns the number of years (with fraction) between the 2 timestamp with time zo
 ```sql
 -- 1 day resolution
 select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-01 23:59:59'); -- 0
-select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.00273972602739726
-select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.00273972602739726
-select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.00547945205479452
+select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-02 00:00:00'); -- 0.0027397260
+select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-02 23:59:59'); -- 0.0027397260
+select Tilda.yearsBetween('2019-05-01 00:00:00', '2019-05-03 00:00:00'); -- 0.0054794520
 
 -- 1 day = 24h period (i.e., not tied to the midnight rule)
 select Tilda.yearsBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00'); -- 0
@@ -198,22 +198,22 @@ select Tilda.yearsBetween('2019-05-01 23:59:59', '2019-05-02 00:00:00'); -- 0
 select Tilda.yearsBetween('2019-01-01 14:30:00', '2019-04-01 14:30:00'); -- 0.25
 select Tilda.yearsBetween('2019-01-01 14:30:00', '2019-07-01 14:30:00'); -- 0.5
 select Tilda.yearsBetween('2019-01-01 14:30:00', '2019-10-01 14:30:00'); -- 0.75
-select Tilda.yearsBetween('2019-01-01 14:30:00', '2019-12-31 14:30:00'); -- 0.998858447488584
+select Tilda.yearsBetween('2019-01-01 14:30:00', '2019-12-31 14:30:00'); -- 0.99885844
 select Tilda.yearsBetween('2019-01-01 14:30:00', '2020-01-01 14:30:00'); -- 1
 
 -- Tilda.yearsBetween is the same as Tilda.age
-select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.99885844748858
-select Tilda.age         ('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.99885844748858
+select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.9988584
+select Tilda.age         ('2017-01-10 14:20:10', '2019-01-10 14:20:09'); -- 1.9988584
 select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-10 14:20:10'); -- 2
 select Tilda.age         ('2017-01-10 14:20:10', '2019-01-10 14:20:10'); -- 2
 select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-10 14:20:11'); -- 2
 select Tilda.age         ('2017-01-10 14:20:10', '2019-01-10 14:20:11'); -- 2
 select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:09'); -- 2
 select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:09'); -- 2
-select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.0027397260274
-select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.0027397260274
-select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
-select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.0027397260274
+select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.002739
+select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:10'); -- 2.002739
+select Tilda.yearsBetween('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.002739
+select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.002739
 ```
 
 :balloon: **NOTE**: Note that this function is the same as Tilda.age in every way except for its name.
