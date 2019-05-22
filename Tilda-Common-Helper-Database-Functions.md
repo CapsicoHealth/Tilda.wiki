@@ -7,12 +7,12 @@ The features provided are:
 - [Array In](#Array-In)
 - [Type conversion and coalesce combined](#Type-conversion-and-coalesce-combined)
 - [Duration helpers](#Duration-helpers)
-- [First/Last aggregates](#FirstLast-aggregates)
-- [View dependency management](#View-dependency-management)
-- [Table row-based comparison](#Table-row-based-comparison)
-- [Table/Column management](#Table-Column-management)
+- [Aggregates](#Aggregates)
+- [Array Converters](#array-converters)
+- [Schema/DDL Management](#schema-ddl-management)
+
+Additionally, Tilda provides some additional table-based features to support some of its activities:
 - [Keys management](#Keys-management)
-- [Database sizing](#Database-sizing)
 
 :balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
 
@@ -222,7 +222,8 @@ select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.00
 
 :balloon: **NOTE**: Note that this function is the same as Tilda.age in every way except for its name.
 
-# First/Last aggregates
+# Aggregates
+## First/Last
 An implementation is provided for FIRST/LAST aggregates.
 ```sql
 select company
@@ -233,7 +234,32 @@ group by company
 order by "dateOfBirth" desc
 ```
 
-# View dependency management
+## Array Concatenation
+Postgres support powerful Array capabilities, and the ability to aggregate values into an array. However, if those values are arrays themselves, you get an array of arrays. This aggregate allows you to flatten arrays.
+```sql
+select colA
+     , array_cat_agg(arrayColB) as "flatColBArray"
+  from TableA
+group by colA
+```
+
+# Array Converters
+Postgres support powerful Array capabilities, but many external tools (such as open source ETL solutions Pentaho Kettle or Talend) don't. For this to work, we need automatic conversions from arrays to strings and vice-versa. This happend transparently.
+```sql
+-- need better examples here!
+TILDA.strToArray(text);
+CAST (text AS text[]) WITH FUNCTION TILDA.strToArray(text) as Implicit;
+
+TILDA.strToArray(varchar)
+CAST (varchar AS text[]) WITH FUNCTION TILDA.strToArray(varchar) as Implicit
+
+TILDA.StrNativeArrayToArray(text) returns text[]
+```
+
+
+
+# Schema/DDL Management
+## View dependency management
 Some databases do not allow some view modifications without dropping the view in question first. In PostgreSQL for example, one can update the where-clause of a view and simply replace the view. But adding, removing or modifying a column is not allowed and requires the view be dropped first. Of course, if that view is used by another view somewhere, then that needs to be dropped too etc...
 Essentially, many upgrade scenarios require view or table dependencies to be managed properly. Tilda provides a helper function that returns the list of ALL dependencies for a table of a view, as well as their full DDL.
 ```sql
