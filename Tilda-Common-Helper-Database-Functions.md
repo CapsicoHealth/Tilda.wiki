@@ -296,19 +296,19 @@ That data can be used to drop dependent views (order by seq asc), and restore th
 ## Column Management
 Again, in order to support flexible migration scenarios, it's often useful to be able to rename columns, or migrate some contents from one column to another. One could think that the standard ALTER TABLE ... ALTER COLUMN facilities would be enough, but we need more flexibility and better error handling. We have 2 functions:
 
-- **tilda.renameColumnIfExists**: Renames a column and properly handles cases where the table doesn't exist, source column doesn't exist, or dest column already exists. Furthermore, the function handles a list of possible source names. For example, V2 of a schema renames column a to b, and then V3 renames b to c. This function can then handle a case of renaming either a or b to c. This can be useful when migrating different version levels of a schema. A check will be performed to make sure there is only one valid source column. Return values:
--- 1: the operation was completed successfully and the column was renamed
--- 0: none of the source columns exist and the destination column already exists. We assume it was previously renamed.
--- -1: the table couldn't be found
--- -2: there were multiple matches in the table for the source column list. Only one match is expected.
--- -3: none of the source columns can be found.
--- -4: the destination column already exists.
-- **tilda.copyColumnAndDrop**: Copies the contents of srcColumnName to destColumnName and if successful, drops srcColumnName. Return values:
--- 1: the operation was completed successfully and the column was renamed
--- 0: the source column cannot be found and the dest column already exists. We assume a previous operation was already performed successfully.
--- -1: the table couldn't be found
--- -3: source columns can be found.
--- -4: the destination column cannot be found.
+* **tilda.renameColumnIfExists**: Renames a column and properly handles cases where the table doesn't exist, source column doesn't exist, or dest column already exists. Furthermore, the function handles a list of possible source names. For example, V2 of a schema renames column a to b, and then V3 renames b to c. This function can then handle a case of renaming either a or b to c. This can be useful when migrating different version levels of a schema. A check will be performed to make sure there is only one valid source column. Return values:
+ * 1: the operation was completed successfully and the column was renamed
+ * 0: none of the source columns exist and the destination column already exists. We assume it was previously renamed.
+ * -1: the table couldn't be found
+ * -2: there were multiple matches in the table for the source column list. Only one match is expected.
+ * -3: none of the source columns can be found.
+ * -4: the destination column already exists.
+* **tilda.copyColumnAndDrop**: Copies the contents of srcColumnName to destColumnName and if successful, drops srcColumnName. Return values:
+ * 1: the operation was completed successfully and the column was renamed
+ * 0: the source column cannot be found and the dest column already exists. We assume a previous operation was already performed successfully.
+ * -1: the table couldn't be found
+ * -3: source columns can be found.
+ * -4: the destination column cannot be found.
 
 
 # Table row-based comparison
