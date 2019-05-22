@@ -256,12 +256,21 @@ CAST (varchar AS text[]) WITH FUNCTION TILDA.strToArray(varchar) as Implicit
 TILDA.StrNativeArrayToArray(text) returns text[]
 ```
 
-
-
 # Schema/DDL Management
+Many dynamic Schema/DDL operations require accessing the catalog (either standard or the proprietary Postgres version). It's certainly not hard to do, but still requires some knowledge to figure out the exact queries and in some cases, can become quite complex. For example, many such DDL operations would require dynamic SQL, and as such, guarding against injection attacks is critical. 
+
+## Table/Column Tests
+We have 2 simple functions to test if a table or column exists. This can be used to prepare a piece of DDL-related logic and return decent errors to the developer, or for SQL-injection guarding.
+```sql
+select TILDA.existsTable('TILDA', 'Key'); -- true
+select TILDA.existsColumn('TILDA', 'Key', 'refnum'); -- true
+```
+
+:balloon: **NOTE**: The functions assume that schema/table/column names are case-insensitive.
+
 ## View dependency management
-Some databases do not allow some view modifications without dropping the view in question first. In PostgreSQL for example, one can update the where-clause of a view and simply replace the view. But adding, removing or modifying a column is not allowed and requires the view be dropped first. Of course, if that view is used by another view somewhere, then that needs to be dropped too etc...
-Essentially, many upgrade scenarios require view or table dependencies to be managed properly. Tilda provides a helper function that returns the list of ALL dependencies for a table of a view, as well as their full DDL.
+Some databases do not allow some view modifications without dropping the view in question first. In PostgreSQL for example, one can update the where-clause of a view, or column expressions as long as the resulting type is not changed, and simply replace the view. But adding, removing or modifying a column's type is not allowed and requires the view be dropped first. Of course, if that view is used by another view somewhere, then that needs to be dropped too etc...
+Essentially, many upgrade scenarios require view or table dependencies to be managed properly. Tilda provides a helper function that returns the list of ALL dependencies for a table of a view, as well as their full DDL so that dependencies can be dropped and then re-created.
 ```sql
 select * from Tilda.getDependenciesDDLs('some_schema','some_table');
 ```
@@ -272,12 +281,31 @@ This function returns the following columns:
 - depSchemaName: the dependency schema name.
 - depViewName: the dependency table/view name.
 - restoreScript: the DDL script to restore the view.
+- created: the timestamp this record was created
+- lastUpdated: the timestamp this record was created
+- deleted: the timestamp this record was created
+
+:balloon: **NOTE**: The life-cycle timestamps "created", "lastUpdated" and "deleted" are used to conform to Tilda's general pattern of life-cycle management and can be ignored if not needed. The field "deleted" will always be null, and "created" and "lastUpdated" will always be set to the current timestamp.
 
 That data can be used to drop dependent views (order by seq asc), and restore the views back (order by seq desc). The restore scripts include the following:
 - The "create view" statement, likely as it was originally specified.
 - Access control (grant on PostgreSQL)
 - View comment
 - Columns comments
+
+## Column Management
+Again, in order to support flexible migration scenarios, it's often useful to be able to rename columns, or migrate some contents from one column to another. One could think that the standard ALTER TABLE ... ALTER COLUMN facilities would be enough, but we need more flexibility and better error handling. We have 2 functions:
+
+- *tilda.renameColumnIfExists*: Renames a column and properly handles cases where the table doesn't exist, source column doesn't exist, or dest column already exists. Furthermore, the function handles a list of possible source names. For example, V2 of a schema renames column a to b, and then V3 renames b to c. This function can then handle a case of renaming either a or b to c. This can be useful when migrating different version levels of a schema. A check will be performed to make sure there is only one valid source column. Return values:
+  -- 1: the operation was completed successfully and the column was renamed
+  -- 0: none of the source columns exist and the destination column already exists. We assume it was previously renamed.
+  -- -1: the table couldn't be found
+  -- -2: there were multiple matches in the table for the source column list. Only one match is expected.
+  -- -3: none of the source columns can be found.
+  -- -4: the destination column already exists.
+
+
+
 
 # Table row-based comparison
 Often, after doing some complex migration, changing business logic or data models, you need t0 be able to compare 2 tables and make sure they are identical. For example, you have a complex view that you have changed in non-trivial ways. You would dump the original view into a temp table and then compare with results from the new view.
