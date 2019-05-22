@@ -10,6 +10,7 @@ The features provided are:
 - [Aggregates](#Aggregates)
 - [Array Converters](#array-converters)
 - [Schema/DDL Management](#schemaddl-management)
+- [Sizing Helpers](#sizing-helpers)
 
 Additionally, Tilda provides some additional table-based features to support some of its activities:
 - [Keys management](#Keys-management)
@@ -303,26 +304,60 @@ Again, in order to support flexible migration scenarios, it's often useful to be
   * -2: there were multiple matches in the table for the source column list. Only one match is expected.
   * -3: none of the source columns can be found.
   * -4: the destination column already exists.
-* **tilda.copyColumnAndDrop**: Copies the contents of srcColumnName to destColumnName and if successful, drops srcColumnName. Return values:
+* **tilda.copyColumnAndDrop**: Copies the contents of srcColumnName to destColumnName and if successful, drops srcColumnName. This is useful when for example some migration has already occurred to create the destination column and a copy/drop is needed vs the previous renameColumnIfExists() function which just renames a column. Return values:
   * 1: the operation was completed successfully and the column was renamed
   * 0: the source column cannot be found and the dest column already exists. We assume a previous operation was already performed successfully.
   * -1: the table couldn't be found
   * -3: source columns can be found.
   * -4: the destination column cannot be found.
 
+```sql
+select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created1', 'created2'], 'created');
+-- (0,"Destination column TILDA.Key.created already exists. Maybe it has been renamed already?")
+
+select  Tilda.renameColumnIfExists('DUMB_SCHEMA', 'DumbTable', ARRAY['x1', 'x2', 'x3'], 'x4');
+-- (-1,"Table DUMB_SCHEMA.DumbTable cannot be found.")
+
+select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'lastUpdated'], 'toto');
+-- (-2,"Multiple potential source columns TILDA.Key.{created,lastUpdated} exist. There should be only one match.")
+
+select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['x1', 'x2', 'x3'], 'x4');
+-- (-3,"Source column(s) TILDA.Key.{x1,x2,x3} cannot be found.")
+
+select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'created2'], 'deleted');
+-- (-4,"Destination column TILDA.Key.deleted already exists.")
+
+select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'created1', 'deleted');
+-- (0,"Source column deleted does not exist and destination column deleted exists. Maybe it has been copied and dropped already?")
+
+select  Tilda.copyColumnAndDrop('DUMB_SCHEMA', 'DumbTable', 'x', 'x2');
+-- (-1,"Table DUMB_SCHEMA.DumbTable cannot be found.")
+
+select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'createdxxx', 'toto');
+-- (-3,"Source column(s) TILDA.Key.createdxxx cannot be found.")
+
+select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'lastUpdated', 'deletedxxx');
+-- (-4,"Destination column TILDA.Key.deletedxxx does not exist.")
+```
 
 # Table row-based comparison
 Often, after doing some complex migration, changing business logic or data models, you need t0 be able to compare 2 tables and make sure they are identical. For example, you have a complex view that you have changed in non-trivial ways. You would dump the original view into a temp table and then compare with results from the new view.
+
+The function returns the count of rows that are different (so 0 means they are the same). The parameters are:
+- table1: the full name of the first table or view
+- identity1: an array of the columns to join on for identity from the first table
+- columns1: the columns to test values from
+- table2: the full name of the secondtable or view
+- identity2: an array of the columns to join on for identity from the second table
+- columns2: the columns to test values from
+
+Logically, the function creates a json representation of all the columns requested for table1 and table2, and does an outer join on the identities specified. It then returns the count of records where the outer join generates a NULL set of values for the first or second table, or the json text representation of the specified columns and values don't match.
+
 ```sql
 select tilda.CompareTables('some_schema.some_table',ARRAY['pk'], ARRAY['col1','col2','col3']
                           ,'some_schema.some_view' ,ARRAY['pk'], ARRAY['cola','colb','colc']
                           );
 ```
-The function returns the count of rows that are different (so 0 means they are the same). The parameters are:
-- table1: the full name of the table or view 
-- identity1 varchar[]
-- columns1 
-- table2
-- identity2 
-- columns2
+
+# Sizing Helpers
 
