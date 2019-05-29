@@ -312,31 +312,31 @@ Again, in order to support flexible migration scenarios, it's often useful to be
   * -4: the destination column cannot be found.
 
 ```sql
-select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created1', 'created2'], 'created');
+select * from Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created1', 'created2'], 'created');
 -- (0,"Destination column TILDA.Key.created already exists. Maybe it has been renamed already?")
 
-select  Tilda.renameColumnIfExists('DUMB_SCHEMA', 'DumbTable', ARRAY['x1', 'x2', 'x3'], 'x4');
+select * from Tilda.renameColumnIfExists('DUMB_SCHEMA', 'DumbTable', ARRAY['x1', 'x2', 'x3'], 'x4');
 -- (-1,"Table DUMB_SCHEMA.DumbTable cannot be found.")
 
-select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'lastUpdated'], 'toto');
+select * from Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'lastUpdated'], 'toto');
 -- (-2,"Multiple potential source columns TILDA.Key.{created,lastUpdated} exist. There should be only one match.")
 
-select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['x1', 'x2', 'x3'], 'x4');
+select * from Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['x1', 'x2', 'x3'], 'x4');
 -- (-3,"Source column(s) TILDA.Key.{x1,x2,x3} cannot be found.")
 
-select  Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'created2'], 'deleted');
+select * from Tilda.renameColumnIfExists('TILDA', 'Key', ARRAY['created', 'created2'], 'deleted');
 -- (-4,"Destination column TILDA.Key.deleted already exists.")
 
-select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'created1', 'deleted');
+select * from Tilda.copyColumnAndDrop('TILDA', 'Key', 'created1', 'deleted');
 -- (0,"Source column deleted does not exist and destination column deleted exists. Maybe it has been copied and dropped already?")
 
-select  Tilda.copyColumnAndDrop('DUMB_SCHEMA', 'DumbTable', 'x', 'x2');
+select * from Tilda.copyColumnAndDrop('DUMB_SCHEMA', 'DumbTable', 'x', 'x2');
 -- (-1,"Table DUMB_SCHEMA.DumbTable cannot be found.")
 
-select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'createdxxx', 'toto');
+select * from Tilda.copyColumnAndDrop('TILDA', 'Key', 'createdxxx', 'toto');
 -- (-3,"Source column(s) TILDA.Key.createdxxx cannot be found.")
 
-select  Tilda.copyColumnAndDrop('TILDA', 'Key', 'lastUpdated', 'deletedxxx');
+select * from Tilda.copyColumnAndDrop('TILDA', 'Key', 'lastUpdated', 'deletedxxx');
 -- (-4,"Destination column TILDA.Key.deletedxxx does not exist.")
 ```
 
