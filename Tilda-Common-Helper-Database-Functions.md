@@ -414,7 +414,7 @@ With some sample results like:
 Then there is a function that helps you get quarterly-based sizing information for a table assuming there is a "created" timestamp indicating when a row was initially created. This is very useful to predict future growth based on past accumulated data. The function **getSizing** takes the following parameters:
 - **schema_name**: a varchar for the schema name of the table to be sized.
 - **table_name**: a varchar for the table name to be sized.
-- **created_col_name**: a varchar for the name of the column in that tale denoting the date/time a record was created.
+- **created_col_name**: a varchar for the name of the column in that tale denoting the date/time a record was created, or some other timestamp denoting the most relevant date for this record (e.e., the date of a doctor's visit vs when the record was physically created in your database).
 - **start_date**: a date provided as a starting point for the analysis, i.e., a table may have data since 2010-01-01 but you only want to use data from 2018-01-01 for analysis.
 
 :balloon: **NOTE**: schema_name and table_name can be null to do work on all tables in a database, or all tables in a given schema. However, in that case, all tables must have the same "created_col_name" column, which may not be the case. Tables without that column will be exclued from sizing.
@@ -434,4 +434,24 @@ The function returns the following values:
 - **qPercent**: a numeric for the percentage of that quarter Vs. total.
 
 ```sql
+select *
+  from Tilda.getSizing('cms','claim','start', '2007-01-01') 
+ order by "schemaName", "tableName", "q"
 ```
+
+with the following sample results:
+
+|schemaName|tableName|q|totalCount|qCount|totalSize|totalSizepretty|qSize|qSizepretty|qPercent|
+|----|----|----|----|----|----|----|----|----|----|
+|cms|claim|2008-01-01|17653422|1132704|13871022080|13 GB|890012270.37|849 MB|6.42|
+|cms|claim|2008-04-01|17653422|1693812|13871022080|13 GB|1330897978.38|1269 MB|9.59|
+|cms|claim|2008-07-01|17653422|1784685|13871022080|13 GB|1402300644.08|1337 MB|10.11|
+|cms|claim|2008-10-01|17653422|1810449|13871022080|13 GB|1422544481.95|1357 MB|10.26|
+|cms|claim|2009-01-01|17653422|1768470|13871022080|13 GB|1389559849.52|1325 MB|10.02|
+|cms|claim|2009-04-01|17653422|1776337|13871022080|13 GB|1395741276.03|1331 MB|10.06|
+|cms|claim|2009-07-01|17653422|1757398|13871022080|13 GB|1380860122.27|1317 MB|9.95|
+|cms|claim|2009-10-01|17653422|1690954|13871022080|13 GB|1328652329.86|1267 MB|9.58|
+|cms|claim|2010-01-01|17653422|1517785|13871022080|13 GB|1192586301.27|1137 MB|8.60|
+|cms|claim|2010-04-01|17653422|1271057|13871022080|13 GB|998721931.19|952 MB|7.20|
+|cms|claim|2010-07-01|17653422|914575|13871022080|13 GB|718619314.65|685 MB|5.18|
+|cms|claim|2010-10-01|17653422|535196|13871022080|13 GB|420525580.43|401 MB|3.03|
