@@ -387,7 +387,9 @@ They both return the same type of information, sorted by **totalSize** descendin
 ```sql
 select * from Tilda.getSchemaSizes();
 ```
+
 With some sample results like:
+
 |schemaName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty|
 |----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 |cms|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|2408448|2352 kB|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|
@@ -398,7 +400,9 @@ With some sample results like:
 ```sql
 select * from Tilda.getTableSizes();
 ```
+
 With some sample results like:
+
 |schemaName|tableName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty|
 |----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 |cms|claim|13871022080|13 GB|6170230784|5884 MB|7700783104|7344 MB|8192|8192 bytes|13871022080|13 GB|6170230784|5884 MB|7700783104|7344 MB|
