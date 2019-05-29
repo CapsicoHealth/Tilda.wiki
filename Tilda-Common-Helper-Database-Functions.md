@@ -385,15 +385,26 @@ They both return the same type of information, sorted by **totalSize** descendin
 
 
 ```sql
-
+select * from Tilda.getSchemaSizes();
 ```
-
+With some sample results like:
 |schemaName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty|
 |----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 |cms|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|2408448|2352 kB|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|
 |public|6436872192|6139 MB|5085339648|4850 MB|1350205440|1288 MB|1327104|1296 kB|29598720000|28 GB|19928965120|19 GB|9666019328|9218 MB|
 |population|1848131584|1763 MB|1689321472|1611 MB|158195712|151 MB|614400|600 kB|34026201088|32 GB|23004209152|21 GB|11017256960|10 GB|
 |codesmaster|523141120|499 MB|339836928|324 MB|182509568|174 MB|794624|776 kB|34549342208|32 GB|23344046080|22 GB|11199766528|10 GB|
+
+```sql
+select * from Tilda.getTableSizes();
+```
+With some sample results like:
+|schemaName|tableName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty|
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+|cms|claim|13871022080|13 GB|6170230784|5884 MB|7700783104|7344 MB|8192|8192 bytes|13871022080|13 GB|6170230784|5884 MB|7700783104|7344 MB|
+|public|toto_3|6346522624|6053 MB|4995129344|4764 MB|1350148096|1288 MB|1245184|1216 kB|20217544704|19 GB|11165360128|10 GB|9050931200|8632 MB|
+|cms|claim2|5659443200|5397 MB|5658025984|5396 MB|0|0 bytes|1417216|1384 kB|25876987904|24 GB|16823386112|16 GB|9050931200|8632 MB|
+|cms|claim_test|3208855552|3060 MB|2711945216|2586 MB|496214016|473 MB|696320|680 kB|29085843456|27 GB|19535331328|18 GB|9547145216|9105 MB|
 
 ## getSizing
 Then there is a function that helps you get quarterly-based sizing information for a table assuming there is a "created" timestamp indicating when a row was initially created. This is very useful to predict future growth based on past accumulated data. The function **getSizing** takes the following parameters:
