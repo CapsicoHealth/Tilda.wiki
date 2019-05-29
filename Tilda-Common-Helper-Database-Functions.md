@@ -344,12 +344,12 @@ select * from Tilda.copyColumnAndDrop('TILDA', 'Key', 'lastUpdated', 'deletedxxx
 Often, after doing some complex migration, changing business logic or data models, you need t0 be able to compare 2 tables and make sure they are identical. For example, you have a complex view that you have changed in non-trivial ways. You would dump the original view into a temp table and then compare with results from the new view.
 
 The function returns the count of rows that are different (so 0 means they are the same). The parameters are:
-- table1: the full name of the first table or view
-- identity1: an array of the columns to join on for identity from the first table
-- columns1: the columns to test values from
-- table2: the full name of the secondtable or view
-- identity2: an array of the columns to join on for identity from the second table
-- columns2: the columns to test values from
+- **table1**: the full name of the first table or view
+- **identity1**: an array of the columns to join on for identity from the first table
+- **columns1**: the columns to test values from
+- **table2**: the full name of the second table or view
+- **identity2**: an array of the columns to join on for identity from the second table
+- **columns2**: the columns to test values from
 
 Logically, the function creates a json representation of all the columns requested for table1 and table2, and does an outer join on the identities specified. It then returns the count of records where the outer join generates a NULL set of values for the first or second table, or the json text representation of the specified columns and values don't match.
 
@@ -360,4 +360,55 @@ select tilda.CompareTables('some_schema.some_table',ARRAY['pk'], ARRAY['col1','c
 ```
 
 # Sizing Helpers
+Every project of a certain size needs to do sizing work and data growth projections. Tilda provides a few helper functions to help do that. They use standard Postgres catalog capabilities.
 
+## getSchemaSizes/getTableSizes
+There are 2 functions:
+* **getSchemaSizes**: returns the sizes of all schemas, sorted by **totalSize** desc, so the largest schemas come first.
+* **getTableSizes**: returns the sizes of all tables, sorted by **totalSize** desc, so the largest tables come first.
+
+They both return the same type of information, sorted by **totalSize** descending:
+- **totalSize**: a numeric for the total size of the object evaluated.
+- **totalSizePretty**: a text for the pg_size_pretty() version of **totalSize**.
+- **totalSizeTable**: a numeric for the size of the table data.
+- **totalSizeTablePretty**: a text for the pg_size_pretty() version of **totalSizeTable**.
+- **totalSizeIndices**: a numeric for the size of the index data.
+- **totalSizeIndicesPretty**: a text for the pg_size_pretty() version of **totalSizeIndices**.
+- **totalSizeOther**: a numeric for the size of other data (e.g., TOAST).
+- **totalSizeOtherPretty**: a text for the pg_size_pretty() version of **totalSizeOther**.
+- **runningTotalSize**: a numeric for the running total size (sorted by **totalSize** descending).
+- **runningTotalSizePretty**: a text for the pg_size_pretty() version of **runningTotalSize**.
+- **runningTotalSizeTables**: a numeric for the running total table data size.
+- **runningTotalSizeTablesPretty**: a text for the pg_size_pretty() version of **runningTotalSizeTables**.
+- **runningTotalSizeIndices**: a numeric for the running total index data size.
+- **runningTotalSizeIndicesPretty**: a text for the pg_size_pretty() version of **runningTotalSizeIndices**.
+
+
+```sql
+```
+
+## getSizing
+Then there is a function that helps you get quarterly-based sizing information for a table assuming there is a "created" timestamp indicating when a row was initially created. This is very useful to predict future growth based on past accumulated data. The function **getSizing** takes the following parameters:
+- **schema_name**: a varchar for the schema name of the table to be sized.
+- **table_name**: a varchar for the table name to be sized.
+- **created_col_name**: a varchar for the name of the column in that tale denoting the date/time a record was created.
+- **start_date**: a date provided as a starting point for the analysis, i.e., a table may have data since 2010-01-01 but you only want to use data from 2018-01-01 for analysis.
+
+:balloon: **NOTE**: schema_name and table_name can be null to do work on all tables in a database, or all tables in a given schema. However, in that case, all tables must have the same "created_col_name" column, which may not be the case. Tables without that column will be exclued from sizing.
+
+:balloon: **NOTE**: Because this function does a count(*) grouped by the date_trunc('quarter', created_col_name), it may take a while to run on very large tables, and certainly if schema_name or table_name are null, large databases. Experiment before launching the function with null parameters. It is recommended to run **getTableSizes()** or **getSchemaSizes()** first to locate your largest objects. It's often the case that a few tables in a system represent the majority of the data, or are representative of data growth overall (e.g., a patient table in a healthare data warehouse, or a customer table in an eCommerce application) so you can do some projections.
+
+The function returns the following values:
+- **schemaName**: a varchar for the schema name of the table sized.
+- **tableName**: a varchar for the table sized.
+- **q**: a date representing the truncated date for a quarter (e.g., 2019-01-01 for Q1 2910 or 2019-04-01 for Q2).
+- **totalCount**: a bigint for the total count of records in that table.
+- **qCount**: a bigint for the total count of records for that quarter.
+- **totalSize**: a bigint for the total size of that table (including indices and other data payloads such as TOAST).
+- **totalSizepretty**: a text for the pg_size_pretty() version of **totalSize**.
+- **qSize**: a numeric for the total size for that quarter.
+- **qSizepretty**: a text for the pg_size_pretty() version of **qSize**.
+- **qPercent**: a numeric for the percentage of that quarter Vs. total.
+
+```sql
+```
