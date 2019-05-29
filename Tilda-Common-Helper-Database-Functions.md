@@ -385,13 +385,15 @@ They both return the same type of information, sorted by **totalSize** descendin
 
 
 ```sql
-schemaName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty
-cms|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|2408448|2352 kB|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB
-public|6436872192|6139 MB|5085339648|4850 MB|1350205440|1288 MB|1327104|1296 kB|29598720000|28 GB|19928965120|19 GB|9666019328|9218 MB
-_test|2579349504|2460 MB|1385922560|1322 MB|1193041920|1138 MB|385024|376 kB|32178069504|30 GB|21314887680|20 GB|10859061248|10 GB
-population|1848131584|1763 MB|1689321472|1611 MB|158195712|151 MB|614400|600 kB|34026201088|32 GB|23004209152|21 GB|11017256960|10 GB
-codesmaster|523141120|499 MB|339836928|324 MB|182509568|174 MB|794624|776 kB|34549342208|32 GB|23344046080|22 GB|11199766528|10 GB
+
 ```
+
+|schemaName|totalSize|totalSizePretty|totalSizeTable|totalSizeTablePretty|totalSizeIndices|totalSizeIndicesPretty|totalSizeOther|totalSizeOtherPretty|runningTotalSize|runningTotalSizePretty|runningTotalSizeTables|runningTotalSizeTablesPretty|runningTotalSizeIndices|runningTotalSizeIndicesPretty|
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+|cms|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|2408448|2352 kB|23161847808|22 GB|14843625472|14 GB|8315813888|7931 MB|
+|public|6436872192|6139 MB|5085339648|4850 MB|1350205440|1288 MB|1327104|1296 kB|29598720000|28 GB|19928965120|19 GB|9666019328|9218 MB|
+|population|1848131584|1763 MB|1689321472|1611 MB|158195712|151 MB|614400|600 kB|34026201088|32 GB|23004209152|21 GB|11017256960|10 GB|
+|codesmaster|523141120|499 MB|339836928|324 MB|182509568|174 MB|794624|776 kB|34549342208|32 GB|23344046080|22 GB|11199766528|10 GB|
 
 ## getSizing
 Then there is a function that helps you get quarterly-based sizing information for a table assuming there is a "created" timestamp indicating when a row was initially created. This is very useful to predict future growth based on past accumulated data. The function **getSizing** takes the following parameters:
