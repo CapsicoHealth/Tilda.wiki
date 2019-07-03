@@ -43,23 +43,24 @@ The fields are:
    ]
 }
 
-// - The Facility object defines its custom key as consisting of 2 columns. Note that as primary key 
-//   columns, they must both be defined as invariant:true and nullable:false.
-//
-// - The Clinician object defines the "orgId" and "facilityId" columns and make use of the "sameAs" feature
-//   to pick up type information from the source columns from Facility. The fields Type, Nullable and so on
-//   will be borrowed as a result.
-//
-// - Pay attention to the order of columns: the order defined in the foreign key's srcColumns must match 
-//   the order of the columns defined in the primary key. Tilda will catch many inconsistencies related to
-//   types, but there are several cases where an error is not detectable automatically when columns share
-//   the same type as is the case here. If we had had srcColumns":["facilityId", "orgId"], it would be 
-//   incorrect logically and impossible to catch. Think of it like calling a function with 2 parameters of
-//   the same type: a compiler wouldn't know if you switched the input parameter variables around, even if
-//   they shared the same name as the function's input parameters.
-//
-// - Clinician defines an autogen'ed key, so the model will contain an extra column 'refnum' of type LONG,
-//   i.e., a 64bit integer.
-
 ```
+
+* The Facility object defines its custom key as consisting of 2 columns. Note that as primary key 
+   columns, they must both be defined as invariant:true and nullable:false.
+
+* The Clinician object defines the "orgId" and "facilityId" columns and make use of the "sameAs" feature
+   to pick up type information from the source columns from Facility. The fields Type, Nullable and so on
+   will be borrowed as a result.
+
+* Pay attention to the order of columns: the order defined in the foreign key's srcColumns must match 
+   the order of the columns defined in the primary key. Tilda will catch many inconsistencies related to
+   types, but there are several cases where an error is not detectable automatically when columns share
+   the same type as is the case here. If we had had srcColumns":["facilityId", "orgId"], it would be 
+   incorrect logically and impossible to catch. Think of it like calling a function with 2 parameters of
+   the same type: a compiler wouldn't know if you switched the input parameter variables around, even if
+   they shared the same name as the function's input parameters.
+
+* Clinician defines an autogen'ed key, so the model will contain an extra column 'refnum' of type LONG,
+   i.e., a 64bit integer.
+
 
