@@ -1,7 +1,7 @@
 <-- [[Object Syntax|Tilda JSON Syntax: Objects]]
 
 # Primary Keys
-Primary keys are a way to define the identity of an object, either through a numeric value (a surrogate key), or a collection of columns representing a more natural identify of an object. Another way to define identities is to use [[Unique Indices|Tilda JSON Syntax: Object Indices]].
+Primary keys are a way to define the identity of an object, either through a numeric value (a surrogate key), or a collection of columns representing a more natural identify of an object. Another way to define identities is to use [[Unique Indices|Tilda JSON Syntax: Object Indices]]. Primary keys are most of the time used to identify a unique row in a table, but also to define an anchor for another table to link to via a [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]: the term "relational" in Relational Database refers to this primary/foreign key concept which establishes a relationship between a parent table and one or more children tables.
 
 ```javascript
 // Within an Object definition, you can define an automatic key
