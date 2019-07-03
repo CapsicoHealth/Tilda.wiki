@@ -13,7 +13,7 @@ The features provided are:
 - [Sizing Helpers](#sizing-helpers)
 
 Additionally, Tilda provides some additional table-based features to support some of its activities:
-- [Keys management](#Keys-management)
+- [Key Management](#Key-Management)
 
 :balloon: **NOTE**: For PostgreSQL, the functions are defined in the files [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql) and [PostgreSQL.helpers-end.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-end.sql). You can check the full source there.
 
@@ -455,3 +455,6 @@ with the following sample results:
 |cms|claim|2010-04-01|17653422|1271057|13871022080|13 GB|998721931.19|952 MB|7.20|
 |cms|claim|2010-07-01|17653422|914575|13871022080|13 GB|718619314.65|685 MB|5.18|
 |cms|claim|2010-10-01|17653422|535196|13871022080|13 GB|420525580.43|401 MB|3.03|
+
+# Key Management
+There are a few helper functions to help manage the primary key process in Tilda.
