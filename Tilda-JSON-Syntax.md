@@ -94,6 +94,7 @@ Tables contain columns. That’s pretty obvious. A column looks like the followi
  ,"description":"Type"
  , "values":[
     ]
+ , "default":"abc"
 }
 
 // A column that inherits attributes from another column (sameAs).
@@ -106,9 +107,10 @@ Tables contain columns. That’s pretty obvious. A column looks like the followi
 // A JSON column with a type definition.
 { "name":"data"
  ,"type":"JSON"
+ ,"description":"JSON Data"
  ,"jsonSchema": {
    }
- ,"description":"JSON Data"
+
 }
 ```
 The fields are:
@@ -146,6 +148,7 @@ The fields are:
 * **invariant**: whether the column can be updated after being initially set. This means the column can be set when a record is created, but cannot be updated afterwards, i.e., no setter is available in the application space.
 * **description**: a meaningful description of the column, which could contain plain HTML, and which will be output in the automatically generated documentation (JavaDocs as well as HTML SchemaDocs).
 * **values**: an optional set of name/value pairs for values allowed for the column. See the next section for details on this element.
+* **default**: a default value for a column. The value must match the type of the column and is generally used for non-nullable fields, although the framework won't scream at you if you use it for nullable fields too.
 * **jsonSchema**: an optional json definition of the schema for that field. See the next section for details on this element.
 * **sameAs**: A column can be defined in terms of another column. This is useful for a variety of things:
   * This can help make the database more consistent with related fields linked together across tables and schemas, for example, an addressLine1 field which would be a String of 255 characters across the board.
