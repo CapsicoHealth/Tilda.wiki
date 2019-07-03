@@ -37,6 +37,15 @@ The fields are:
 * **primary**: definition of the primary key, if applicable (see next section for details).
 * **foreign**: definition of foreign keys if applicable (see next section for details).
  indices: definition of unique and regular indices (see next section for details).
+* **indices**: definition of preferred methods of access, usually backed by indices in the database.
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
+
+The meat of an Object's definition is to define columns, identities (PK or unique indices), preferred methods of optimized access (indices), relationships (foreign keys) and export output formats:
+* [[JSON Syntax: Object Columns|Tilda JSON Syntax: Object Columns]]
+* [[JSON Syntax: Object Primary Key|Tilda JSON Syntax: Object Primary Key]]
+* [[JSON Syntax: Object Foreign Key|Tilda JSON Syntax: Object Foreign Key]]
+* [[JSON Syntax: Object Indices|Tilda JSON Syntax: Object Indices]]
+* [[JSON Syntax: Object Output Maps|Tilda JSON Syntax: Object Output Maps]]
+
