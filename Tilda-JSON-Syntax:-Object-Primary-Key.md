@@ -5,12 +5,17 @@ Primary keys are a way to define the identity of an object, either through a num
 
 ```javascript
 // Within an Object definition, you can define an automatic key
- "primary": { "autogen":"true, "keyBatch":500 }
+ "primary": { "autogen":true, "keyBatch":500 }
 
 // You can also define a key explicitly
- "primary": { "autogen":"false, "columns":["colA", "colB", "colC"] }
+ "primary": { "autogen":false, "columns":["colA", "colB", "colC"] }
 
 ```
 The fields are:
-* **autogen**: the mandatory name of the column.
-  * blah blah blah blah
+* **autogen**: whether the primary key should be auto-generated or not.
+  * If set to false, you have to explicitly name the columns that represent your primary key. Those columns must be nullable:false and invariant:true. Tilda doesn't allow you to update a primary key once an object has been created and inserted in the data store. If you need a mutating identity, you can use a [[Unique Indices|Tilda JSON Syntax: Object Indices]] instead.
+  * If set to true, an extra column called "refnum" of type LONG will be added to the object and the platform makes use of the TILDA.Key table and its [[helper functions|Tilda-Common-Helper-Database-Functions#Key-Management]] to manage new key values. At this time, the name of the manager primary key column cannot be changed short of declaring and therefore managing such a column manually.
+* **keyBatch**: if autogen:true, configures the size of the batch of keys that should be requested at runtime when new keys are needed. Any key unused will be lost. So for example, what starting, with a batch of 500, the keys 0-499 will be allocated. An application may only use keys 0-200 and get shut down for example. When re-started, another batch 500-999 will be allocated and so on. No special functionality is provided to "recover" lost keys (aka key gaps).
+* **columns**: a list of columns specifying the primary key for the object when autogen:false.
+
+
