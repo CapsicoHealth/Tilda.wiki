@@ -15,6 +15,7 @@ The fields are:
 * **srcColumns**: A list of 1 or more columns in the Object that represent the foreign key
 * **destObject**: The name of the destination object to which this foreign key refers to.
 
+<BR>
 
 :balloon: **NOTE**: The srcColumns must match exactly in order and type the definition of the primary key for the destination object. So, for example:
 ```javascript
