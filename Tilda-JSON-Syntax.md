@@ -113,8 +113,8 @@ Tables contain columns. That’s pretty obvious. A column looks like the followi
 ```
 The fields are:
 * **name**: the mandatory name of the column.
-  * Tilda uses isomorphic names across all the programming models it works with (i.e., SQL, JSON, JavaScript, Java). As such the most common variable naming convention (starting with a lower case and use camel-case) is preferred
-  * Column names are case-sensitive across programming environments. However, within a single table, duplicates are checked in a case-insensitive way (for example, “helloWorld“and “helloworld” are treated as equivalent when checking for column definition duplicated. Some databases use case-insensitive names by default.
+  * Tilda uses isomorphic names across all the programming models it works with (i.e., SQL, JSON, JavaScript, Java). As such the most common variable naming convention (starting with a lower case and use camel-case) is preferred. This often clashes with DB-oriented teams who prefer all lower-case identifiers with underscores. Naming conventions are hard! If your project is mainly application-driven, then a Java/JavaScript naming convention would be preferred, but if you use Tilda mostly for data warehousing or database-centric work, then the more common naming convention in those environment would obviously be preferred. In general, it's a god thing to define a naming convention at the schema-level at the very least and stick to it.
+  * Column names are case-sensitive across most programming environments. However, within a single table, duplicates are checked in a case-insensitive way (for example, “helloWorld“and “helloworld” are treated as equivalent when checking for column definition duplicates. Some databases use case-insensitive names by default.
   * Column names must abide to identifier syntax rules, i.e., they must start with a letter or an underscore, and must only contain letters, digits or underscores (no spaces, no dash or other such characters).
 * **type**: A type for the column. Tilda uses a generic type system. The values can be:
   * **STRING**: a string value
@@ -201,6 +201,7 @@ A column that contains JSON data may also define a mini-schema. Code-side artifa
 // A JSON column with a JSON schema type definition.
 { "name":"data"
  ,"type":"JSON"
+ ,"description":"Some JSON Data"
  ,"jsonSchema": {
      "typeName": "ClinicalRule"
     ,"descr": "blah..."
@@ -216,13 +217,12 @@ A column that contains JSON data may also define a mini-schema. Code-side artifa
         ,"descr": "At least one DRG or ICD9 value must be supplied"
       }
    }
- ,"description":"JSON Data"
 }
 ```
 The elements are as follows:
 - **typeName**: the name of top-level element for this field when a full JSON is exported.
 - **descr**: a description for the json data type
-- **fields**: the list of fields, similar to columns in an object definition, with the fields name, type, size, nullable, and description.
+- **fields**: the list of fields, similar to columns in an object definition, with the field's name, type, size, nullable, and description.
 - **validation**: the definition of rules (as an array of strings to make it easier to capture more complex multi-line rules) to validate whether the json data is ok or not.
   - **rule**: An expression that can be run at runtime in the generated code. This formula uses SQL with a few generalized functions for data processing. See the next chapter for details on the formula language.
   - **descr**: the description of what the formula does.
