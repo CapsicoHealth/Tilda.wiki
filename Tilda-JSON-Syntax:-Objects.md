@@ -1,3 +1,5 @@
+<-- [[Main Schema Syntax|Tilda JSON Syntax]]
+
 # Objects
 Objects are essentially mapped to database tables for relational systems, but over time, Tilda is expected to support other types of data stores, such as the PostgreSQL big table implementation, and in the future, Hadoop-based data lakes. As such, it was decided to call concrete data store definitions “objects”, which is more generic than “tables”.
 
