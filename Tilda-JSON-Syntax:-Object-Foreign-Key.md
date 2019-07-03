@@ -15,6 +15,7 @@ The fields are:
 * **srcColumns**: A list of 1 or more columns in the Object that represent the foreign key
 * **destObject**: The name of the destination object to which this foreign key refers to.
 
+
 :balloon: **NOTE**: The srcColumns must match exactly in order and type the definition of the primary key for the destination object. So, for example:
 ```javascript
 // Create a facility object representing a hospital, with a custom PK consisting of 2 string
@@ -23,7 +24,7 @@ The fields are:
   ,"description": "blah blah"
   ,"columns":[
       { "name":"orgId"     , "type":"STRING", "size":250, "nullable":false, "invariant":true, "description":"System organization id" }
-     ,{ "name":"facilityId", "type":"STRING", "size":250, "nullable":false,                   "description":"System facility id"     }
+     ,{ "name":"facilityId", "type":"STRING", "size":250, "nullable":false, "invariant":true, "description":"System facility id"     }
     ]
   ,"primary": { "columns":["orgId", "facilityId" }
  }
