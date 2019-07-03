@@ -18,4 +18,15 @@ The fields are:
 * **keyBatch**: if autogen:true, configures the size of the batch of keys that should be requested at runtime when new keys are needed. Any key unused will be lost. So for example, what starting, with a batch of 500, the keys 0-499 will be allocated. An application may only use keys 0-200 and get shut down for example. When re-started, another batch 500-999 will be allocated and so on. No special functionality is provided to "recover" lost keys (aka key gaps).
 * **columns**: a list of columns specifying the primary key for the object when autogen:false.
 
+:balloon: **NOTE**: The primary columns, when defined explicitly, must be non-nullable and must be defined as invariant. So, for example:
+```javascript
+ { "name": "Facility"
+  ,"description": "blah blah"
+  ,"columns":[
+      { "name":"orgId"     , "type":"STRING", "size":250, "nullable":false, "invariant":true, "description":"System organization id" }
+     ,{ "name":"facilityId", "type":"STRING", "size":250, "nullable":false, "invariant":true, "description":"System facility id"     }
+    ]
+  ,"primary": { "columns":["orgId", "facilityId" }
+ }
 
+```
