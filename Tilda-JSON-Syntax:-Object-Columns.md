@@ -1,3 +1,5 @@
+<-- [[ObjectSyntax|Tilda JSON Syntax: Objects]]
+
 # Columns
 Tables contain columns. That’s pretty obvious. A column looks like the following:
 ```javascript
