@@ -7,7 +7,7 @@ Indices define methods of optimized access for tables. One cay say they are pref
 * indices that exist in the database or only at the application level with "db":true|false.
 
 ```javascript
-// Within an Object definition, you can define any number of foreign keys (or none).
+// Within an Object definition, you can define any number of indices (or none).
  "indices":[
       // A unique index that exists in the database over colA and colB
       { "name":"Blah1", "columns":["colA", "ColB"],                     "db":true }
@@ -28,3 +28,5 @@ The fields are:
 :balloon: **NOTE**: An index definition requires at least 1 column defined in either "columns" or "orderBy".
 
 :balloon: **NOTE**: Tilda will not warn you if you create a frivolous index. For example, "Blah1" and "Blah2" above are overlapping and we were careful to create "Blah2" as db:false. If we had done true instead, Tilda would have created 2 physical indices, and most databases would have just done that internally.
+
+:balloon: **NOTE**: All objects must have at least one identity. That can be supplied via a primary key, or a unique index. Tilda will enforce that either one or the other are defined. An object/table can of course have multiple identities.
