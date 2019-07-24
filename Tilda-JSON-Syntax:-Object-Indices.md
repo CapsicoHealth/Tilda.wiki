@@ -31,3 +31,5 @@ The fields are:
 :balloon: **NOTE**: Tilda will not warn you if you create a frivolous index. For example, "Blah1" and "Blah2" above are overlapping and we were careful to create "Blah2" as db:false. If we had done true instead, Tilda would have created 2 physical indices, and most databases would have just done that internally.
 
 :balloon: **NOTE**: All objects must have at least one identity. That can be supplied via a [[Primary Key|Tilda JSON Syntax: Object Primary Key]], or a unique index. Tilda will enforce that either one or the other are defined. An object/table can of course have multiple identities.
+
+:balloon: **NOTE**: Tilda will use regular indices for most cases, but will use text-based indices when dealing with collection of STRING values. In Postgres, this means using a gin index when the covered columns include a STRING collection.
