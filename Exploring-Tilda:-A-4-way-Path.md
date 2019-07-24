@@ -5,7 +5,7 @@ Tilda is a broad and comprehensive data framework that can be used in many ways,
 * Data warehouse, formula and Modeling patterns
 
 We will cover each of those, from simple to complex, in separate articles:
-* [[Scalable Iterative Model Management|Scalable Iterative Model Management]]
+* [[Scalable Iterative And Transparent Model Management|Scalable Iterative And Transparent Model Management]]
 * [[Powerful Secure Web-Oriented Data Applications|Powerful Secure Web-Oriented Data Applications]]
 * [[Pushing Boundaries For View Patterns|Pushing Boundaries For View Patterns]]
   * [[Scalable Pivoting With Tilda|Scalable Pivoting With Tilda]]
