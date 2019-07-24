@@ -11,8 +11,8 @@ Indices define methods of optimized access for tables. One cay say they are pref
  "indices":[
       // A unique index that exists in the database over colA and colB
       { "name":"Blah1", "columns":["colA", "ColB"],                     "db":true }
-      // A regular (non-unique) index that overlaps with the previous definition but only exists
-      // for application needs (no database definition).
+      // A regular (non-unique) index that overlaps with the previous definition
+      // but only exists for application needs (no database definition).
      ,{ "name":"Blah2", "columns":["colA"]        , "orderBy":["colB"], "db":false}
       // A regular index with only an orderBy definition.
      ,{ "name":"Blah3",                             "orderBy":["colB"], "db":true }
