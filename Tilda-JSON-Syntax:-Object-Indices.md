@@ -26,7 +26,7 @@ The fields are:
 * **db**: whether the index definition is used physically in the database, or only for the application generated code.
 <BR>
 :balloon: **NOTE**: An index definition requires at least 1 column defined in either "columns" or "orderBy".
-
+<BR>
 :balloon: **NOTE**: Tilda will not warn you if you create a frivolous index. For example, "Blah1" and "Blah2" above are overlapping and we were careful to create "Blah2" as db:false. If we had done true instead, Tilda would have created 2 physical indices, and most databases would have just done that internally.
-
+<BR>
 :balloon: **NOTE**: All objects must have at least one identity. That can be supplied via a [[Primary Key|Tilda JSON Syntax: Object Primary Key]], or a unique index. Tilda will enforce that either one or the other are defined. An object/table can of course have multiple identities.
