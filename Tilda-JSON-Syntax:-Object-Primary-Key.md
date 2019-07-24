@@ -30,3 +30,5 @@ The fields are:
  }
 
 ```
+
+:balloon: **NOTE**: All objects must have at least one identity. That can be supplied via a primary key as above, or by specifying at least one unique index. Tilda will enforce that either one or the other are defined. An object/table can of course have multiple identities.
