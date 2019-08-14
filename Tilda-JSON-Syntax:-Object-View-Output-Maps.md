@@ -1,4 +1,5 @@
 <-- [[Object Syntax|Tilda JSON Syntax: Objects]]
+<-- [[View Syntax|Tilda JSON Syntax: View]]
 
 # Output Maps
 Tilda is used in web apps or other data integration environments and provides the ability to export data as JSON and/or CSV.
