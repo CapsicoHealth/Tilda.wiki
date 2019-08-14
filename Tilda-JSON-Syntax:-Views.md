@@ -1,27 +1,58 @@
 <-- [[Main Schema Syntax|Tilda JSON Syntax]]
 
 # Views
-Views .....
+Whereas Objects defined table equivalents, Views define view equivalents. Tilda breaks down the various components of a view in a way that makes semantics clear, e.g., joins, where clause filters, calculations and so on. Views can be used in a very simple straightforward way, or make use of advanced patterns to generate complex code logic. In this section, we'll focus on the various definitional elements, and provide some examples including generated SQL code for comparison. In particular, pivoting, formulas and view realization (an optimized form of materialization) will be discussed.
 
 ## Main Outline
 Views are defined as follows:
 ```javascript
-{ "name":"Organization"
- ,"occ":true
- ,"dbOnly":true
- ,"lc":"NORMAL"
+{ "name":"OrganizationView"
  ,"description": "blah blah"
+ ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
  ,"columns":[
    ],
- ,"primary": { "autogen":false, "columns": ["id"] }
- ,"foreign": [
+ ,"distinctOn":{
+   }
+ ,"subWhereX":{
+   }
+ ,"joins":[
+  ]
+ ,"pivots":[
+  ]
+ ,"timeSeries":[
+  ]
+ ,"importFormulas":[
    ]
- ,"indices":[ 
+ ,"formulaTemplates":[
+   ]
+ ,"formulaColumns":[
+   ]
+ ,"queries":[
    ]
  ,"outputMaps":[
    ],
+ ,"realize":{
+   }
 }
 ```
 
 The fields are:
-* **name**: the name of the object, mapping effectively to the name of the Table in the database.
+* **name**: the name of the view, mapping effectively to the name of the Viewin the database. The name must end in "View".
+* **mode**: optional, NORMAL by default, indicating how code is generated at the application and database level.
+  * **NORMAL**: generates ALL artifacts, at the database level as well as the application level.
+  * **DB_ONLY**: only generates database-level artifacts (i.e., no application code generated). In some cases, Tilda is used to manage complex schemas and not necessarily to support applications. For that use case, this field can be used to eliminate a lot of code generating, making the project size (i.e., files and final compiled JARs) much lighter.
+  * **CODE_ONLY**: only generates application-level code (i.e., no database-level artifacts are generated). This is useful to customize a complex query where columns are known in advance and reuse JDBC Row handling, queries, JSON formatting etc… on the code-side.
+* **description**: HTML-based description field to document the view. This field is mandatory: models must be documented in Tilda.
+* **columns**: a list of view column definitions (see next section for details).
+* **distinctOn**: a list of columns to define distinctness on the view.
+* **subWhereX**: a definition of a where clause for the view.
+* **joins**: additional join specifications for non-obvious joins, i.e., joins that cannot be automatically deduced from the model.
+* **pivots**: specify pivoting columns and results
+* **timeSeries**: expand a view for a date/datetime column against a date dimension, for example, to get daily data in aggregates.
+* **importFormulas**: a list of formulas from other views to be imported in this view.
+* **formulaTemplates**: a list of formula templates, constructs used to define a group of individual formulas in a generative way.
+* **formulaColumns**: a list of formula definitions.
+* **queries**: definition of preferred queries for access.
+* **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
+* **realize**: a mechanism to define how a view may be materialized in an optimized fashion against a table.
+
