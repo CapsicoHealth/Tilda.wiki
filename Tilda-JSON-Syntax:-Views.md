@@ -56,7 +56,7 @@ The fields are:
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 * **realize**: a mechanism to define how a view may be materialized in an optimized fashion against a table.
 
-:balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
+:balloon: **NOTE**: All view must have a name ending in "view" (or "View", or "VIEW"), e.g., OrganizationView, Organization_VIEW etc...
 
 The meat of an View's definition is to define columns, possibly where clauses and joins, and export output formats:
 * [[Columns|Tilda JSON Syntax: View Columns]]
