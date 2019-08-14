@@ -3,42 +3,43 @@
 # Columns
 Views contain columns as a baseline for their definition. That’s pretty obvious. Although many elements are shared with [[Object columns|Tilda JSON Syntax: Object Columns]], view columns are very different: for example, they allow aggregates, expressions, are picked from a source column in either another view or a root table etc... A view column looks like the following:
 ```javascript
-// A regular column
+// A regular view column
 { "sameAs":"someSchema.SomeTable.someColumn" // let's assume it's a date time column
- ,"prefix":"abc_"
  ,"name": "someColumnX"
  ,"as":"_2"
+ ,"description":"Type"
+ ,"formulaOnly": true|false
+ ,"joinOnly": true|false
+}
+
+// An aggregate view column
+{ "sameAs":"someSchema.SomeTable.someColumnInt" 
+ ,"name": "someColumnIntX"
+ ,"description":"ColumnInt X blah blah blah"
+ ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"|"DEV"|"VAR"|"COUNT"|"ARRAY"
+ ,"orderBy":["col1","col2"]
+ ,"coalesce":'1111-11-11'
+ ,"distinct": true|false
+ ,"filter": "\"colA\" > 10"
+}
+
+// An expression view column
+{ "sameAs":"someSchema.SomeTable.someColumnDateTime" // let's assume it's a date time column
+ ,"name": "someColumnDateTimeX"
+ ,"description":"ColumnDate X blah blah blah"
  ,"expression":"?::DATE" // convert to a DATE
  ,"type": "DATE" // new type
  ,"size": 2 // only for STRING type expressions
- ,"description":"Type"
- ,"exclude":[]
- ,"block":[]
- ,"formulaOnly": true|false
- ,"joinOnly": true|false
- ,"aggregate":
- ,"orderBy":
- ,"coalesce":'1111-11-11'
- ,"distinct":
- ,"filter":
 }
 
-// A column that inherits attributes from another column (sameAs).
-{ "name":"orgId"
- ,"sameAs":"Organization.id"
- ,"invariant": true
- ,"description":"Medical system source id"
-}
-
-// A JSON column with a type definition.
-{ "name":"data"
- ,"type":"JSON"
- ,"description":"JSON Data"
- ,"jsonSchema": {
-   }
-
+// A .* view column
+{ "sameAs":"someSchema.SomeTable2.*"
+ ,"prefix":"abc_"
+ ,"exclude":["col1","col2"]
+ ,"block":["colA","colB"]
 }
 ```
+
 The fields are:
 * **name**: the mandatory name of the column.
   * Tilda uses isomorphic names across all the programming models it works with (i.e., SQL, JSON, JavaScript, Java). As such the most common variable naming convention (starting with a lower case and use camel-case) is preferred. This often clashes with DB-oriented teams who prefer all lower-case identifiers with underscores. Naming conventions are hard! If your project is mainly application-driven, then a Java/JavaScript naming convention would be preferred, but if you use Tilda mostly for data warehousing or database-centric work, then the more common naming convention in those environment would obviously be preferred. In general, it's a god thing to define a naming convention at the schema-level at the very least and stick to it.
