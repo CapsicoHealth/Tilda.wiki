@@ -8,7 +8,7 @@ Objects are defined as follows:
 ```javascript
 { "name":"Organization"
  ,"occ":true
- ,"dbOnly":true
+ ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
  ,"lc":"NORMAL"
  ,"description": "blah blah"
  ,"columns":[
@@ -17,6 +17,8 @@ Objects are defined as follows:
  ,"foreign": [
    ]
  ,"indices":[ 
+   ]
+ ,"queries":[
    ]
  ,"outputMaps":[
    ],
@@ -40,6 +42,7 @@ The fields are:
 * **foreign**: definition of foreign keys if applicable (see next section for details).
  indices: definition of unique and regular indices (see next section for details).
 * **indices**: definition of preferred methods of access, usually backed by indices in the database.
+* **queries**: definition of preferred queries for access.
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
