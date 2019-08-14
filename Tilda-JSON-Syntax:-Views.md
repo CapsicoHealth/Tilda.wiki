@@ -44,9 +44,9 @@ The fields are:
   * **CODE_ONLY**: only generates application-level code (i.e., no database-level artifacts are generated). This is useful to customize a complex query where columns are known in advance and reuse JDBC Row handling, queries, JSON formatting etc… on the code-side.
 * **description**: HTML-based description field to document the view. This field is mandatory: models must be documented in Tilda.
 * **columns**: a list of view column definitions (see next section for details).
-* **distinctOn**: a list of columns to define distinctness on the view.
 * **subWhereX**: a definition of a where clause for the view.
 * **joins**: additional join specifications for non-obvious joins, i.e., joins that cannot be automatically deduced from the model.
+* **distinctOn**: a list of columns to define distinctness on the view.
 * **pivots**: specify pivoting columns and results
 * **timeSeries**: expand a view for a date/datetime column against a date dimension, for example, to get daily data in aggregates.
 * **importFormulas**: a list of formulas from other views to be imported in this view.
@@ -56,3 +56,16 @@ The fields are:
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 * **realize**: a mechanism to define how a view may be materialized in an optimized fashion against a table.
 
+:balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
+
+The meat of an View's definition is to define columns, possibly where clauses and joins, and export output formats:
+* [[Columns|Tilda JSON Syntax: View Columns]]
+* [[Where Clause|Tilda JSON Syntax: View Where Clause]]
+* [[Joins|Tilda JSON Syntax: View Joins]]
+* [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
+* [[Pivots|Tilda JSON Syntax: View Pivots]]
+* [[Time Series|Tilda JSON Syntax: View Time Series]]
+* [[Formulas|Tilda JSON Syntax: View Formulas]]
+* [[Queries|Tilda JSON Syntax: View Queries]]
+* [[Output Maps|Tilda JSON Syntax: Object/View Output Maps]]
+* [[Realization|Tilda JSON Syntax: View Realization]]
