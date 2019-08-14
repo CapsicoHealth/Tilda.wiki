@@ -52,5 +52,5 @@ The meat of an Object's definition is to define columns, identities (PK or uniqu
 * [[Primary Key|Tilda JSON Syntax: Object Primary Key]]
 * [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]
 * [[Indices|Tilda JSON Syntax: Object Indices]]
-* [[Output Maps|Tilda JSON Syntax: Object Output Maps]]
+* [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
 
