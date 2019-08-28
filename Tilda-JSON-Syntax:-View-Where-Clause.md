@@ -34,6 +34,9 @@ Views often specify a where clause to filter the final results. A where clause l
 
 The main fields are:
 * **subWhereX**: The where clause definition.
-* **clause**: 
+* **clause**: a fragment of SQL that would work in a where clause.
 * **description**: An HTML fragment for the description of what the filter does.
 
+:balloon: **NOTE**: In an earlier version of Tilda, there was a "subWhere" element which only specified the where clause without any documentation. It was decided to deprecate that feature and use "subWhereX", where "X" stands for "eXtended".
+
+:balloon: **NOTE**: Tilda will parse the clause and requires the fully qualified "<package>.<schema>.<table>.<column>" syntax to reference any given column.
