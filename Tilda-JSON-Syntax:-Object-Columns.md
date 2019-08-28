@@ -38,24 +38,7 @@ The fields are:
   * Tilda uses isomorphic names across all the programming models it works with (i.e., SQL, JSON, JavaScript, Java). As such the most common variable naming convention (starting with a lower case and use camel-case) is preferred. This often clashes with DB-oriented teams who prefer all lower-case identifiers with underscores. Naming conventions are hard! If your project is mainly application-driven, then a Java/JavaScript naming convention would be preferred, but if you use Tilda mostly for data warehousing or database-centric work, then the more common naming convention in those environment would obviously be preferred. In general, it's a god thing to define a naming convention at the schema-level at the very least and stick to it.
   * Column names are case-sensitive across most programming environments. However, within a single table, duplicates are checked in a case-insensitive way (for example, “helloWorld“and “helloworld” are treated as equivalent when checking for column definition duplicates. Some databases use case-insensitive names by default.
   * Column names must abide to identifier syntax rules, i.e., they must start with a letter or an underscore, and must only contain letters, digits or underscores (no spaces, no dash or other such characters).
-* **type**: A type for the column. Tilda uses a generic type system. The values can be:
-  * **STRING**: a string value
-      * String values must also define a “**size**” attribute with a value > 1. The framework typically implements a threshold depending on the database to decide whether to store a CHAR of VARCHAR column. In Postgres, that threshold is 8, i.e., STRINGs less than 8 characters are stores as char(n), whereas STRINGs 8 character or more are stored as VARCHAR(n). In SQLServer, that threshold is 20. At this time, this is not changeable.
-  * **JSON**: a JSON data structure (which may be stored as a text field in databases that do not support native JSON storage
-  * **CHAR**: a single character
-  * **INTEGER**: a 32-bit integer
-  * **LONG**: a 64-bit integer
-  * **FLOAT**: a 32-bit floating point value
-  * **DOUBLE**: a 64-bit floating point value
-  * **BOOLEAN**: a Boolean value (which may be stored as an integer with the values 0/1 in databases that do not support Boolean values)
-  * **DATE**: a date
-  * **DATETIME**: a date and time, with timezone if supported by the DB
-  * **BINARY**: a binary object
-  * **BITFIELD**: up to 64 bit values
-
-  Columns can also be defined as collections by appending to the type name “[]” for arrays/lists (sequential values), and “{}” for sets (i.e., unique values, non-sequential).
-  * For databases that don’t support arrays, a comma-separated list of values in a text field is used and serialization/deserialization is done in the generated Java code. Any database-level logic (ETL or stored procedures and so on) must implement support appropriately by using stock Tilda functions.
-  * For sets, as far as we know, no database support them natively as column types. As such, the “deduping” (removing duplicates), is performed in the generated application code at serialization/deserialization time. Any database-level logic (ETL or stored procedures and so on) must implement support appropriately by using stock Tilda functions.
+* **type**: A type for the column. Tilda uses a generic type system. See the [[Tilda Type System|Tilda Type System]].
 * **nullable**: optional, true by default, whether the column is nullable or not. 
 * **mode**: optional, NORMAL by default, the mode for the column. The following values are allowed:
   * **NORMAL**: a normal column.
