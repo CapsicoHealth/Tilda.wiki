@@ -1,5 +1,7 @@
 <-- [[Object Columns|Tilda JSON Syntax: Object Columns]]
+
 <-- [[View Columns|Tilda JSON Syntax: View Columns]]
+
 
 # The Tilda Type System
 Many elements in the Tilda definition json syntax can define a type that will be translated to the appropriate type in the database. For example, columns in a table, view columns that are modified with an operator, or formulas.
