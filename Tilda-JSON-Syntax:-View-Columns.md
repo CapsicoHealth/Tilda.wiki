@@ -68,3 +68,9 @@ Additionally, you can define aggregate attributes:
 :balloon: **NOTE**: If you define an expression, it takes precedence, and any aggregate will operate over the final value.
 
 :balloon: **NOTE**: Coalesce happens at the final level and will consume any value returned by an expression or an aggregate (or combination).
+
+Finally, you can use column expansion, with some limitations. Attributes are:
+* **sameAs**: "someSchema.SomeTable2.*" where the "*" denotes a wild-card. You can use wildcards at the beginning or end of a column pattern only. For example, if a source table/view has columns "firstName", "lastName" and "middleName", you cold sweep all three by doing "*Name". Similarly, if a source table has fields "addressLine1", "addressLine2" and "addressLine3", you can sweep all of them with "addressLine*". A sinple "*" will get ALL columns from the referenced table/view.
+* **prefix**: a simple pattern to prepend to resulting column names. This is useful for example when creating a view over multiple tables with generic names that may collide in the final view.
+* **exclude**: an optional array of 1 or more column names to exclude from the expansion. For example, you may want most columns from a source table/view except for a few of them.
+* **block**: an optional array of 1 or more column names to block from the final view. This is equivalent to the "formulaOnly" attribute discussed earlier: the columns blocked can be used by the view for internal calculations, but will not be exposed in the final view.
