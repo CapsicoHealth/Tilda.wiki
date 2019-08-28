@@ -64,10 +64,12 @@ The meat of an View's definition is to define columns, possibly where clauses an
 * [[Columns|Tilda JSON Syntax: View Columns]]
 * [[Where Clause|Tilda JSON Syntax: View Where Clause]]
 * [[Joins|Tilda JSON Syntax: View Joins]]
+* [[Queries|Tilda JSON Syntax: Object And View Queries]]
+* [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
+
+Advanced features:
 * [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
 * [[Pivots|Tilda JSON Syntax: View Pivots]]
 * [[Time Series|Tilda JSON Syntax: View Time Series]]
 * [[Formulas|Tilda JSON Syntax: View Formulas]]
-* [[Queries|Tilda JSON Syntax: Object And View Queries]]
-* [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
 * [[Realization|Tilda JSON Syntax: View Realization]]
