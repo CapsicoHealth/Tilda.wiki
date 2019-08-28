@@ -6,6 +6,7 @@ Views contain columns as a baseline for their definition. That’s pretty obviou
 // A regular view column
 { "sameAs":"someSchema.SomeTable.someColumn" // let's assume it's a date time column
  ,"name": "someColumnX"
+ ,"coalesce":'1111-11-11'
  ,"as":"_2"
  ,"description":"Type"
  ,"formulaOnly": true|false
@@ -18,7 +19,7 @@ Views contain columns as a baseline for their definition. That’s pretty obviou
  ,"description":"ColumnInt X blah blah blah"
  ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"|"DEV"|"VAR"|"COUNT"|"ARRAY"
  ,"orderBy":["col1","col2"]
- ,"coalesce":'1111-11-11'
+
  ,"distinct": true|false
  ,"filter": "\"colA\" > 10"
 }
