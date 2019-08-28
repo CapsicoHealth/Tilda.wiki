@@ -34,10 +34,7 @@ Tables contain columns. That’s pretty obvious. A column looks like the followi
 }
 ```
 The fields are:
-* **name**: the mandatory name of the column.
-  * Tilda uses isomorphic names across all the programming models it works with (i.e., SQL, JSON, JavaScript, Java). As such the most common variable naming convention (starting with a lower case and use camel-case) is preferred. This often clashes with DB-oriented teams who prefer all lower-case identifiers with underscores. Naming conventions are hard! If your project is mainly application-driven, then a Java/JavaScript naming convention would be preferred, but if you use Tilda mostly for data warehousing or database-centric work, then the more common naming convention in those environment would obviously be preferred. In general, it's a god thing to define a naming convention at the schema-level at the very least and stick to it.
-  * Column names are case-sensitive across most programming environments. However, within a single table, duplicates are checked in a case-insensitive way (for example, “helloWorld“and “helloworld” are treated as equivalent when checking for column definition duplicates. Some databases use case-insensitive names by default.
-  * Column names must abide to identifier syntax rules, i.e., they must start with a letter or an underscore, and must only contain letters, digits or underscores (no spaces, no dash or other such characters).
+* **name**: the mandatory name of the column. See the [[Tilda Naming Convention|Tilda Naming Convention]].
 * **type**: A type for the column. Tilda uses a generic type system. See the [[Tilda Type System|Tilda Type System]].
 * **nullable**: optional, true by default, whether the column is nullable or not. 
 * **mode**: optional, NORMAL by default, the mode for the column. The following values are allowed:
