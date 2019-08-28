@@ -1,7 +1,9 @@
 <-- [[Main Schema Syntax|Tilda JSON Syntax]]
 
 # Views
-Whereas Objects defined table equivalents, Views define view equivalents. Tilda breaks down the various components of a view in a way that makes semantics clear, e.g., joins, where clause filters, calculations and so on. Views can be used in a very simple straightforward way, or make use of advanced patterns to generate complex code logic. In this section, we'll focus on the various definitional elements, and provide some examples including generated SQL code for comparison. In particular, pivoting, formulas and view realization (an optimized form of materialization) will be discussed.
+Whereas Objects define table equivalents, Views define view equivalents. Tilda breaks down the various components of a view in a way that makes semantics clear, e.g., joins, where clause filters, calculations and so on. Views can be used in a very simple straightforward way, or make use of advanced patterns to generate complex code logic. In this section, we'll focus on the various definitional elements, and provide some examples including generated SQL code for comparison. In particular, pivoting, formulas and view realization (an optimized form of materialization) will be discussed.
+
+Tilda views can be very powerful because semantics of how the views are assembled are maintained, enabling dependency management which is key for validation and migration purpose for example.
 
 ## Main Outline
 Views are defined as follows:
