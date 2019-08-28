@@ -3,7 +3,7 @@
 <-- [[View Syntax|Tilda JSON Syntax: Views]]
 
 # Queries
-Queries allow you to specify more complex where clauses declaratively and have Tilda generate the appropriate glue code.
+Queries allow you to specify more complex where clauses declaratively and have Tilda generate the appropriate glue code to retrieve one or more record from the database.
 ```javascript
 // Within an Object or view definition, you can define any number of queries (or none).
 ,"queries": [
