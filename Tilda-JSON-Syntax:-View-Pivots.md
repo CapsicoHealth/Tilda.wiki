@@ -57,17 +57,17 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
 ,{ "name": "FormAnswer"
   ,"description": "Form answers"
   ,"columns":[
-      { "name":"formRefnum" , "sameas": "Form.refnum", "nullable": false, "invariant": true, "description":"The form's refnum"  },
-     ,{ "name":"field"     , "type":"STRING"              , "nullable": false, "size": 60       , "description":"question code" },
-     ,{ "name":"value"     , "type":"STRING"              , "nullable": true , "size": 4000     , "description":"answer code" }
+      { "name":"formRefnum", "sameas":"Form.refnum"       , "nullable": false, "invariant": true, "description":"The form's refnum" },
+     ,{ "name":"field"     , "type":"STRING", "size": 60  , "nullable": false                   , "description":"question/field id" },
+     ,{ "name":"value"     , "type":"STRING", "size": 4000, "nullable": true                    ,  "description":"answer value" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
   ,"foreign": [
-         { "name":"Form" ,  "srcColumns":["formRefnum"], "destObject": "Form" }
-       ]
+      { "name":"Form" ,  "srcColumns":["formRefnum"], "destObject": "Form" }
+    ]
   ,"indices": [ 
-         { "name":"FormAnswer"  , "columns":["formRefnum", "field"         ]}
-        ,{ "name":"All"         , "columns":[]                                 , "orderBy":["lastUpdated"]}
+      { "name":"FormAnswer", "columns":["formRefnum", "field"]}
+     ,{ "name":"All"       , "columns":[]                     , "orderBy":["lastUpdated"]}
     ]
  }
 ```
