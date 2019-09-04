@@ -1,3 +1,6 @@
+<-- [[View Columns|Tilda JSON Syntax: View Columns]]
+
+<-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
 
 You can also define short expressions which is useful to cast results into different types for example, or simply transform some value. The attributes are:
