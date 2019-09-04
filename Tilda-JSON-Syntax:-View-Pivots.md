@@ -6,6 +6,12 @@ Pivoting data is one of the most powerful data preparation processes. A lot of d
 Conceptually, the simplest way to think about Pivoting is as rotating your data 90 degrees so that rows become columns. In the following example, we look at a fictitious satisfaction survey SAT_01 consisting of 4 questions (Q1 through Q4) with values from 1 to 10 (from least to most satisfied). The following table is a very common representation of that data, where formId is a foreign key to another table containing form-level details such as for example, the data the form was entered, the user who entered the form etc...
 
 
+|refnum|type      |fillDate   |userRefnum|
+|------|----------|-----------|----------|
+|111   |SAT_01    |2019-09-03 |543567    |
+|222   |SAT_01    |2019-09-03 |634568    |
+
+
 |formRefnum|field|value|
 |----------|-----|-----|
 |111       |Q1   |10   |
@@ -16,12 +22,6 @@ Conceptually, the simplest way to think about Pivoting is as rotating your data 
 |222       |Q2   |7    |
 |222       |Q3   |7    |
 |222       |Q4   |5    |
-
-
-|refnum|type      |fillDate   |userRefnum|
-|------|----------|-----------|----------|
-|111   |SAT_01    |2019-09-03 |543567    |
-|222   |SAT_01    |2019-09-03 |634568    |
 
 
 A very common task, for online applications as well as analytics one is to transform that data by pivoting it in the following way, where the type of the form is known (i.e., SAT_01):
@@ -43,15 +43,15 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
   ,"columns":[
       { "name":"userRefnum", "sameas":"User.refnum"    , "nullable":false, "description":"The user who created the form" }
      ,{ "name":"type"      , "type":"STRING", "size":40, "nullable":false, "description":"Form template type" }
-     ,{ "name":"fillDate"  , "type":"DATETIME",             "nullable": true ,  "description":"The date for the captured last process state update" }
+     ,{ "name":"fillDate"  , "type":"DATETIME"         , "nullable":true , "description":"The date the form was filled" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
   ,"foreign": [
-      { "name":"Patient"     , "srcColumns":["patientRefnum"   ], "destObject": "Patient"    }
+      { "name":"User"  , "srcColumns":["userRefnum"   ], "destObject": "User"    }
     ]
   ,"indices": [ 
-      { "name": "Type"       , "columns": ["type"], "orderBy": ["fillDate"]}
-     ,{ "name": "All"                             , "orderBy": ["lastUpdated"]}
+      { "name": "Type" , "columns": ["type"], "orderBy": ["fillDate"]}
+     ,{ "name": "All"                       , "orderBy": ["lastUpdated"]}
     ]
  }
 ,{ "name": "FormAnswer"
