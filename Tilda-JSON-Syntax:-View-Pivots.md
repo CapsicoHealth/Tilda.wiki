@@ -35,7 +35,7 @@ A very common task, for online applications as well as analytics one is to trans
 
 This works obviously when you know in advance the columns you want to create. In real life, hopefully, such data is often supported by some meta-data where you know explicitly the questions, types of values and so on. We have worked with some customers where some forms were frequently changed without any thought about versioning, making any type of pivoting, and standardized analytics, hard to achieve. This generally needs to be remediated organizationally.
 
-Let's look at how you'd specify such a setup in Tilda. Let's start with the baseline tables:
+Let's look at how you'd specify such a setup in Tilda. Let's start with the baseline tables/objects Form and FormAnswer:
 
 ```javascript
  { "name": "Form"
@@ -72,8 +72,69 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
  }
 ```
 
-The next step is of course to define the view that will do the pivoting. There are three steps:
+These are pretty vanilla definitions as per the [[Object Syntax|Tilda JSON Syntax: Objects]]:
+* Tilda will automatically add a primary key "refnum" that is auto-generated
+* Tilda will add life-cycle tracking timestamp columns "created", "lastUpdated" and "deleted".
+
+The SQL generated under the covers looks like:
+```sql
+create table if not exists TILDATEST.Form -- User-entered forms
+ (  "refnum"       bigint        not null   -- The primary key for this record
+  , "userRefnum"   bigint        not null   -- The user who created the form
+  , "type"         varchar(40)   not null   -- Form template type
+  , "fillDateTZ"   character(5)             -- Generated helper column to hold the time zone ID for 'fillDate'.
+  , "fillDate"     timestamptz              -- The date the form was filled
+  , "created"      timestamptz   not null DEFAULT now()   -- The timestamp for when the record was created. (TILDATEST.Form)
+  , "lastUpdated"  timestamptz   not null DEFAULT now()   -- The timestamp for when the record was last updated. (TILDATEST.Form)
+  , "deleted"      timestamptz              -- The timestamp for when the record was deleted. (TILDATEST.Form)
+  , PRIMARY KEY("refnum")
+  , CONSTRAINT fk_Form_User FOREIGN KEY ("userRefnum") REFERENCES TILDATEST.User ON DELETE restrict ON UPDATE cascade
+  , CONSTRAINT fk_Form_fillDate FOREIGN KEY ("fillDateTZ") REFERENCES TILDA.ZoneInfo ON DELETE restrict ON UPDATE cascade
+ );
+COMMENT ON TABLE TILDATEST.Form IS E'User-entered forms';
+COMMENT ON COLUMN TILDATEST.Form."refnum" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.Form."userRefnum" IS E'The user who created the form';
+COMMENT ON COLUMN TILDATEST.Form."type" IS E'Form template type';
+COMMENT ON COLUMN TILDATEST.Form."fillDateTZ" IS E'Generated helper column to hold the time zone ID for ''fillDate''.';
+COMMENT ON COLUMN TILDATEST.Form."fillDate" IS E'The date the form was filled';
+COMMENT ON COLUMN TILDATEST.Form."created" IS E'The timestamp for when the record was created. (TILDATEST.Form)';
+COMMENT ON COLUMN TILDATEST.Form."lastUpdated" IS E'The timestamp for when the record was last updated. (TILDATEST.Form)';
+COMMENT ON COLUMN TILDATEST.Form."deleted" IS E'The timestamp for when the record was deleted. (TILDATEST.Form)';
+CREATE INDEX IF NOT EXISTS Form_Type ON TILDATEST.Form ("type", "fillDate" ASC);
+CREATE INDEX IF NOT EXISTS Form_All ON TILDATEST.Form ("lastUpdated" ASC);
+delete from TILDA.Key where "name" = 'TILDATEST.FORM';
+insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated") values ((select COALESCE(max("refnum"),0)+1 from TILDA.Key), 'TILDATEST.FORM',(select COALESCE(max("refnum"),0)+1 from TILDATEST.Form), 500, current_timestamp, current_timestamp);
+
+
+
+create table if not exists TILDATEST.FormAnswer -- Form answers
+ (  "refnum"       bigint         not null   -- The primary key for this record
+  , "formRefnum"   bigint         not null   -- The form's refnum
+  , "field"        varchar(60)    not null   -- question/field id
+  , "value"        varchar(4000)             -- answer value
+  , "created"      timestamptz    not null DEFAULT now()   -- The timestamp for when the record was created. (TILDATEST.FormAnswer)
+  , "lastUpdated"  timestamptz    not null DEFAULT now()   -- The timestamp for when the record was last updated. (TILDATEST.FormAnswer)
+  , "deleted"      timestamptz               -- The timestamp for when the record was deleted. (TILDATEST.FormAnswer)
+  , PRIMARY KEY("refnum")
+  , CONSTRAINT fk_FormAnswer_Form FOREIGN KEY ("formRefnum") REFERENCES TILDATEST.Form ON DELETE restrict ON UPDATE cascade
+ );
+COMMENT ON TABLE TILDATEST.FormAnswer IS E'Form answers';
+COMMENT ON COLUMN TILDATEST.FormAnswer."refnum" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.FormAnswer."formRefnum" IS E'The form''s refnum';
+COMMENT ON COLUMN TILDATEST.FormAnswer."field" IS E'question/field id';
+COMMENT ON COLUMN TILDATEST.FormAnswer."value" IS E'answer value';
+COMMENT ON COLUMN TILDATEST.FormAnswer."created" IS E'The timestamp for when the record was created. (TILDATEST.FormAnswer)';
+COMMENT ON COLUMN TILDATEST.FormAnswer."lastUpdated" IS E'The timestamp for when the record was last updated. (TILDATEST.FormAnswer)';
+COMMENT ON COLUMN TILDATEST.FormAnswer."deleted" IS E'The timestamp for when the record was deleted. (TILDATEST.FormAnswer)';
+CREATE UNIQUE INDEX IF NOT EXISTS FormAnswer_FormAnswer ON TILDATEST.FormAnswer ("formRefnum", "field");
+CREATE INDEX IF NOT EXISTS FormAnswer_All ON TILDATEST.FormAnswer ("lastUpdated" ASC);
+delete from TILDA.Key where "name" = 'TILDATEST.FORMANSWER';
+insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated") values ((select COALESCE(max("refnum"),0)+1 from TILDA.Key), 'TILDATEST.FORMANSWER',(select COALESCE(max("refnum"),0)+1 from TILDATEST.FormAnswer), 500, current_timestamp, current_timestamp);
+```
+
+The next step is of course to define the view that will do the pivoting. There are four steps:
 * Join the 2 tables
+* Specify an appropriate sub-where clause (to only select SAT-01 forms)
 * Specify the anchor(s) of the pivot, i.e., the identity of each row
 * specify the resulting pivoted columns and types
 
