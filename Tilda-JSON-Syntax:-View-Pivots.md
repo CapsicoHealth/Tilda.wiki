@@ -287,15 +287,26 @@ COMMENT ON COLUMN TILDATEST.Form_SAT01_PivotView."Q3" IS E'Q3 (pivot of MAX(TILD
 COMMENT ON COLUMN TILDATEST.Form_SAT01_PivotView."Q4" IS E'Q4 (pivot of MAX(TILDATEST.FormAnswer.value) on TILDATEST.FormAnswer.field=''Q4'')';
 ```
 
-As you can see, the generated SQL query is not trivial and a lot of performance-related work went into it (CTE, field filtering in the where-clause and filtered aggregates). The "native" pivoting mechanism provided by extensions, and other mechanisms that are query-based have been considered when arriving at the current form. That being said, there are some obvious things to consider regarding performance:
-* We are filtering the forms data on "type", so having an index is fairly critical if you are handling large data sets. We have defined it as expected when defining the Form table.
-* The FormAnswer table is likely much larger. If we had 1M SAT_01 forms entered, with 5 questions, the answer table would contain 5M rows. Since it's joined on "formRefnum" and pivoted on "field", an index covering those 2 columns is essential for the view to perform.
+As you can see, the generated SQL query is not trivial and a lot of performance-related work went into it (CTE, field filtering in the where-clause and filtered aggregates). The "native" pivoting mechanism provided by extensions, and other mechanisms that are query-based have been considered when arriving at the current form. The separate article [[Scalable Pivoting|Scalable Pivoting]] details this work in much more depth. That being said, there are some obvious things to consider regarding performance given this current implementation:
+* We are filtering the forms data on "type", so having an index is fairly critical if you are handling large data sets. We have defined it as expected when defining the Form table. This is an application-level decision here.
+* The FormAnswer table is likely much larger. If we had 1M SAT_01 forms entered, with 5 questions, the answer table would contain 5M rows. Since it's joined on "formRefnum" and pivoted on "field", an index covering those 2 columns is essential for the view to perform. This is due primarily to the structure of the generated view along with the application's table design.
 
-As an example of what types of data sets we have looked at in our company, we have worked with data sets of various width (number of columns) and length (number of rows):
+Structurally, the view is made out of:
+* a CTE defining a row-based structure of all the anchor columns, the columns pivoted on, and the aggregates.
+  * the column order is significant and creates a datamart-like structure for all required columns (akin to dimensions) and their aggregates (akin to measures).
+  * the join is automatically determined as columns extracted are from tables that have foreign keys defined between them. In particular, the framework knows when to do an inner join, and when to do a left join.
+  * the where-clause is assembled from whatever was specified for the view, ANDed with a filter for the pivoted values requested.
+  * the group-by clause is automatically determined
+* an outer query that takes the output of the CTE and does the actual pivoting
+  * the final columns are automatically generated as specified
+  * Postgres' very convenient and well performing "aggregate filter" feature is used. For other databases, the classic max(case when "field"='Q1' then Tilda.toInt("value") else null end) pattern would be used.
+  * the final group-by clause is automatically determined
+
+As an example of what types of data sets we have looked at in our company, we have dealt with various width (number of columns) and length (number of rows) sizes that albeit may not fall in the big-data space, are nevertheless non trivial.
 * Created a pivot table of [[OASIS-D|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] assessments covering multiple versions of the spec.
   * 500K assessments
   * xxxM question/answer rows
-  * xxx distinct questions across multiple versions of the specs 
+  * xxx distinct questions across multiple versions of the specs
 * Created a pivot table of [[HIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/Hospice-Quality-Reporting/Downloads/HIS_Manual_V201.pdf]] assessments covering multiple versions of the spec.
   * 500K assessments
   * xxx distinct questions across multiple versions of the specs 
