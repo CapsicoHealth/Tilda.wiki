@@ -1,6 +1,6 @@
 <-- [[Object Columns|Tilda JSON Syntax: Object Columns]]
 
-<-- [[View Columns|Tilda JSON Syntax: View Columns]]
+<-- [[Short Expressions|Tilda Short Expressions]]
 
 
 # The Tilda Type System
