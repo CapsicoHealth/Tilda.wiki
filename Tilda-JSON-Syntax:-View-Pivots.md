@@ -51,6 +51,7 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
      ,{ "name":"All"                        , "orderBy": ["lastUpdated"]}
     ]
  }
+
 ,{ "name": "Form"
   ,"description": "User-entered forms"
   ,"columns":[
@@ -67,6 +68,7 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
      ,{ "name": "All"                       , "orderBy": ["lastUpdated"]}
     ]
  }
+
 ,{ "name": "FormAnswer"
   ,"description": "Form answers"
   ,"columns":[
@@ -216,13 +218,22 @@ To create a pivoted view, you must:
 * We then have to specify a where-clause. Because the Form and FormAnswer tables could technically contain many different types of forms, we have to at least specify the form type we are targeting, in this case SAT_01. Other form types may contain completely different question/field sets. We are also filtering out deleted contents using the auto-generated life-cycle column "deleted" on both Form and FormAnswer.
 
 Then comes the Pivot definition itself. The main fields are:
-* **sameAs**: the mandatory source of the column, which could come from a Table or another View. the format is <package_name>.<schema_name>.<table_name|view_name>.<column_name>. If referencing a column in the same schema as the defined view, <package_name>.<schema_name> doesn't need to be specified.
-* **name**: an optional renaming of the column. This is useful if creating a view over multiple tables where there are duplicate column names. See the [[Tilda Naming Convention|Tilda Naming Convention]].
-* **coalesce**: a value to coalesce to in case the original column has a null value. Tilda will check that the value is compatible to the type of the underlying column.
-* **as**: A string, typically of the form "_2" or "_3" that is used to identify which joined table/view to use in case of a naming conflict.
+* **on**: blah.
+* **interleave**: true|false, false by default, specifying the order in which the columns are output for the aggregates.
+* **aggregates**: an array of the aggregate column names being used.
+  * **name**: blah
+  * **prefix**: blah
+  * **suffix**: blah
+* **values**: an array of value definitions for the pivoted columns
+  * **value**: blah
+  * **name**: blah
+  * **description**: blah
+  * **expression**: blah
+  * **type**: blah
 
 
-The SQL generated under the covers looks like:
+
+The SQL generated under the covers should be somewhat self-evident (T in Tilda stands for Transparent but writing a pivoting query is more complex than a straight view) and look like:
 ```sql
 create or replace view TILDATEST.Form_SAT01_PivotView as 
 with T as (
