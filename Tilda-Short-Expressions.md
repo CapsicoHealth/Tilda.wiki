@@ -1,6 +1,7 @@
 <-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
-<-- [[View Columns|Tilda JSON Syntax: View Columns]]
+<-- [[Pivots|Tilda JSON Syntax: View Pivots]]
+
 
 # Tilda Short Expressions
 When defining view columns or pivot columns, you can also define short expressions which is useful to cast results into different types for example, or simply transform some value. The attributes are:
