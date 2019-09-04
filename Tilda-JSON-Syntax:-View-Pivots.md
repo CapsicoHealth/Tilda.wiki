@@ -207,9 +207,15 @@ The next step is of course to define the view that will do the pivoting. There a
  }
 ```
 
-To create a pivoted view, you must list first all the columns that will form your anchor (here, "formRefnum", "formUserRefnum" and "formFillDate)
+To create a pivoted view, you must:
+* First list all the columns that will form your anchor (here, "formRefnum", "formFillDate", "formUserRefnum" and "formUserEmail").
+* Then add the aggregates.
+  * As per the [[View Columns Syntax|Tilda JSON Syntax: View Columns]], aggregates must be defined last and Tilda will assume a group by for the first non-aggregate columns defined (here, the first 4).
+  * In this example, we only have one aggregate, but multiple ones could be defined as we'll see when we expand this example further below.
+  * A trick for simple name/value pair pivoting is to simply use MAX or MIN as an aggregate since we know there is only one answer to a given question. Technically, FIRST or LAST (the other 2 aggregates that yield a single value of the same type as the source column) could also be used but may perform worse than Min or Max. As is always the case with performance, measure what you get.
+* We then have to specify a where-clause. Because the Form and FormAnswer tables could technically contain many different types of forms, we have to at least specify the form type we are targeting, in this case SAT_01. Other form types may contain completely different question/field sets. We are also filtering out deleted contents using the auto-generated life-cycle column "deleted" on both Form and FormAnswer.
 
-The main fields are:
+Then comes the Pivot definition itself. The main fields are:
 * **sameAs**: the mandatory source of the column, which could come from a Table or another View. the format is <package_name>.<schema_name>.<table_name|view_name>.<column_name>. If referencing a column in the same schema as the defined view, <package_name>.<schema_name> doesn't need to be specified.
 * **name**: an optional renaming of the column. This is useful if creating a view over multiple tables where there are duplicate column names. See the [[Tilda Naming Convention|Tilda Naming Convention]].
 * **coalesce**: a value to coalesce to in case the original column has a null value. Tilda will check that the value is compatible to the type of the underlying column.
