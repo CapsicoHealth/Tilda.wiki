@@ -51,12 +51,7 @@ The main fields are:
 
 :balloon: **NOTE**: Column types are inherited from the baseline columns referenced.
 
-You can also define [[Short Expressions|Tilda Short Expressions]].
-You can also define short expressions which is useful to cast results into different types for example, or simply transform some value. The attributes are:
-* **expression**: "?::DATE" where "?" will be substituted for the column referenced. Any SQL fragment resulting in a value is allowed and can therefore make use of database-specific functionality.
-* **type**: A type for the resulting value which may be different from the original column's type. See the [[Tilda Type System|Tilda Type System]].
-
-:balloon: **NOTE**:  Since you can use any valid SQL code in the expression, Tilda can't validate that the type definition is correct. If incorrect, you will get an error when migrating your schema and the view is created, or wose possibly, an error at runtime. Make sure you test properly.
+You can also define [[Short Expressions|Tilda Short Expressions]] for your view columns.
 
 Additionally, you can define aggregate attributes:
 * **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
