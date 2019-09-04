@@ -59,7 +59,7 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
   ,"columns":[
       { "name":"formRefnum", "sameas":"Form.refnum"       , "nullable": false, "invariant": true, "description":"The form's refnum" },
      ,{ "name":"field"     , "type":"STRING", "size": 60  , "nullable": false                   , "description":"question/field id" },
-     ,{ "name":"value"     , "type":"STRING", "size": 4000, "nullable": true                    ,  "description":"answer value" }
+     ,{ "name":"value"     , "type":"STRING", "size": 4000, "nullable": true                    , "description":"answer value" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
   ,"foreign": [
@@ -70,6 +70,15 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
      ,{ "name":"All"       , "columns":[]                     , "orderBy":["lastUpdated"]}
     ]
  }
+```
+
+The next step is of course to define the view that will do the pivoting. There are three steps:
+* Join the 2 tables
+* Specify the anchor(s) of the pivot, i.e., the identity of each row
+* specify the resulting pivoted columns and types
+
+```javascript
+
 ```
 
 The main fields are:
