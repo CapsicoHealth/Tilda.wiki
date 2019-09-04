@@ -105,9 +105,8 @@ The next step is of course to define the view that will do the pivoting. There a
                   ,{ "value":"Q4"                                                      , "description":"Q4" }
                 ]
       }
-        ]
-     }
-
+    ]
+ }
 ```
 
 The main fields are:
