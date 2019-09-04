@@ -35,10 +35,23 @@ A very common task, for online applications as well as analytics one is to trans
 
 This works obviously when you know in advance the columns you want to create. In real life, hopefully, such data is often supported by some meta-data where you know explicitly the questions, types of values and so on. We have worked with some customers where some forms were frequently changed without any thought about versioning, making any type of pivoting, and standardized analytics, hard to achieve. This generally needs to be remediated organizationally.
 
-Let's look at how you'd specify such a setup in Tilda. Let's start with the baseline tables/objects Form and FormAnswer:
+Let's look at how you'd specify such a setup in Tilda. Let's start with the baseline tables/objects User, Form and FormAnswer:
 
 ```javascript
- { "name": "Form"
+ { "name":"User"
+  ,"description":"Users"
+  ,"columns":[
+      { "name":"id"   , "type":"STRING", "size": 40, "nullable":false, "description":"The user's id"    }
+     ,{ "name":"email", "type":"STRING", "size":255, "nullable":false, "description":"The user's email" }
+    ]
+  ,"primary": { "autogen": true, "keyBatch": 500 }
+  ,"indices": [ 
+      { "name":"Id"   , "columns": ["id"   ] }
+     ,{ "name":"Email", "columns": ["email"] }
+     ,{ "name":"All"                        , "orderBy": ["lastUpdated"]}
+    ]
+ }
+,{ "name": "Form"
   ,"description": "User-entered forms"
   ,"columns":[
       { "name":"userRefnum", "sameas":"User.refnum"    , "nullable":false, "description":"The user who created the form" }
@@ -79,6 +92,29 @@ These are pretty vanilla definitions as per the [[Object Syntax|Tilda JSON Synta
 
 The SQL generated under the covers looks like:
 ```sql
+create table if not exists TILDATEST.User -- Users
+ (  "refnum"       bigint        not null   -- The primary key for this record
+  , "id"           varchar(40)   not null   -- The user's id
+  , "email"        varchar(255)  not null   -- The user's email
+  , "created"      timestamptz   not null DEFAULT now()   -- The timestamp for when the record was created. (TILDATEST.User)
+  , "lastUpdated"  timestamptz   not null DEFAULT now()   -- The timestamp for when the record was last updated. (TILDATEST.User)
+  , "deleted"      timestamptz              -- The timestamp for when the record was deleted. (TILDATEST.User)
+  , PRIMARY KEY("refnum")
+ );
+COMMENT ON TABLE TILDATEST.User IS E'Users';
+COMMENT ON COLUMN TILDATEST.User."refnum" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.User."id" IS E'The user''s id';
+COMMENT ON COLUMN TILDATEST.User."email" IS E'The user''s email';
+COMMENT ON COLUMN TILDATEST.User."created" IS E'The timestamp for when the record was created. (TILDATEST.User)';
+COMMENT ON COLUMN TILDATEST.User."lastUpdated" IS E'The timestamp for when the record was last updated. (TILDATEST.User)';
+COMMENT ON COLUMN TILDATEST.User."deleted" IS E'The timestamp for when the record was deleted. (TILDATEST.User)';
+CREATE UNIQUE INDEX IF NOT EXISTS User_Id ON TILDATEST.User ("id");
+CREATE UNIQUE INDEX IF NOT EXISTS User_Email ON TILDATEST.User ("email");
+CREATE INDEX IF NOT EXISTS User_All ON TILDATEST.User ("lastUpdated" ASC);
+delete from TILDA.Key where "name" = 'TILDATEST.USER';
+insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated") values ((select COALESCE(max("refnum"),0)+1 from TILDA.Key), 'TILDATEST.USER',(select COALESCE(max("refnum"),0)+1 from TILDATEST.User), 500, current_timestamp, current_timestamp);
+
+
 create table if not exists TILDATEST.Form -- User-entered forms
  (  "refnum"       bigint        not null   -- The primary key for this record
   , "userRefnum"   bigint        not null   -- The user who created the form
