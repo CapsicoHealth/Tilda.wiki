@@ -287,16 +287,34 @@ COMMENT ON COLUMN TILDATEST.Form_SAT01_PivotView."Q3" IS E'Q3 (pivot of MAX(TILD
 COMMENT ON COLUMN TILDATEST.Form_SAT01_PivotView."Q4" IS E'Q4 (pivot of MAX(TILDATEST.FormAnswer.value) on TILDATEST.FormAnswer.field=''Q4'')';
 ```
 
+As you can see, the generated SQL query is not trivial and a lot of performance-related work went into it (CTE, field filtering in the where-clause and filtered aggregates). The "native" pivoting mechanism provided by extensions, and other mechanisms that are query-based have been considered when arriving at the current form. That being said, there are some obvious things to consider regarding performance:
+* We are filtering the forms data on "type", so having an index is fairly critical if you are handling large data sets. We have defined it as expected when defining the Form table.
+* The FormAnswer table is likely much larger. If we had 1M SAT_01 forms entered, with 5 questions, the answer table would contain 5M rows. Since it's joined on "formRefnum" and pivoted on "field", an index covering those 2 columns is essential for the view to perform.
+
+As an example of what types of data sets we have looked at in our company, we have worked with data sets of various width (number of columns) and length (number of rows):
+* Created a pivot table of [[OASIS-D|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] assessments covering multiple versions of the spec.
+  * 500K assessments
+  * xxxM question/answer rows
+  * xxx distinct questions across multiple versions of the specs 
+* Created a pivot table of [[HIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/Hospice-Quality-Reporting/Downloads/HIS_Manual_V201.pdf]] assessments covering multiple versions of the spec.
+  * 500K assessments
+  * xxx distinct questions across multiple versions of the specs 
+  * xxx question/answer rows
+* Created a pivot table of [[ICC|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/Hospice-Quality-Reporting/Downloads/HIS_Manual_V201.pdf]] wound assessments.
+  * xxx assessments
+  * xxx distinct questions
+  * xxx question/answer rows
+* We processed General physical assessments across an entire health system across multiple years into pivot tables.
+  * xxx assessments
+  * xxx distinct questions
+  * xxx question/answer rows
+
 
 :balloon: **NOTE**: By the way, Tilda's markup represents about 80 lines of JSON definition and just here in terms of SQL generated and managed, we have about 120 lines of code. That SQL code contains full documentation at the column and table/view level, as well as some fairly complex logic in the pivot view itself. If someone enhanced the form to add a Q5 for example, a single line of JSON would be added to the Tilda pivot definition and the view and docs would be updated accordingly. For larger real-life example where a pivot could include dozens of columns, the payoff increases dramatically.
-
-:balloon: **NOTE**: If you then add browsable/searchable HTML documentation and Java code, the power of automation through Tilda is even more dramatic in terms of code automatically generated and managed throughout iterative development cycles.
-
-:balloon: **NOTE**: Tilda understands how the view is composed and can intelligently generate more detailed lineage information for pivoted columns.
-
-:balloon: **NOTE**: You now have a living, breathing, model. After it's initially deployed, adding that Q5 column will be handled through automated migration during iterative deployment cycles.
-
-:balloon: **NOTE**: Finally, with Tilda's [[Realization|Tilda JSON Syntax: View Realization]] feature, such a view can efficiently be written out automatically to a table and maintained as new data is loaded. Automated migration will ensure any updates to the model will be seamless throughout the realization process.
+  * If you then add browsable/searchable HTML documentation and Java code, the power of automation through Tilda is even more dramatic in terms of code automatically generated and managed throughout iterative development cycles.
+  * Tilda understands how the view is composed and can intelligently generate more detailed lineage information for pivoted columns.
+  * You now have a living, breathing, model. After it's initially deployed, adding that Q5 column will be handled through automated migration during iterative deployment cycles.
+  * Finally, with Tilda's [[Realization|Tilda JSON Syntax: View Realization]] feature, such a view can efficiently be written out automatically to a table and maintained as new data is loaded. Automated migration will ensure any updates to the model will be seamless throughout the realization process.
 
 ## More concurrent pivoting
 As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. It may not be obvious at first how useful that becomes. Let's say for example that we now want to work with tests taken by a student where we record the answers, a flag whether the answer was right, and the time it took in milliseconds for the student to answer the question.
