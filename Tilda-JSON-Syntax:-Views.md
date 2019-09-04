@@ -68,8 +68,8 @@ The meat of an View's definition is to define columns, possibly where clauses an
 * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
 
 Advanced features:
-* [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
 * [[Pivots|Tilda JSON Syntax: View Pivots]]
-* [[Time Series|Tilda JSON Syntax: View Time Series]]
 * [[Formulas|Tilda JSON Syntax: View Formulas]]
 * [[Realization|Tilda JSON Syntax: View Realization]]
+* [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
+* [[Time Series|Tilda JSON Syntax: View Time Series]]
