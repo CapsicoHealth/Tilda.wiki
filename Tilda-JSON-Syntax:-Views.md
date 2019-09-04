@@ -18,11 +18,11 @@ Views are defined as follows:
  ,"subWhereX":{
    }
  ,"joins":[
-  ]
+   ]
  ,"pivots":[
-  ]
+   ]
  ,"timeSeries":[
-  ]
+   ]
  ,"importFormulas":[
    ]
  ,"formulaTemplates":[
