@@ -4,10 +4,9 @@
 
 
 # The Tilda Type System
-Many elements in the Tilda definition json syntax can define a type that will be translated to the appropriate type in the database. For example, columns in a table, view columns that are modified with an operator, or formulas.
+Many elements in the Tilda definition json syntax can define a type that will be translated to the appropriate type in the database. For example, columns in a table, or view columns that are modified with a short expression.
 
-* **type**: A type for the column. Tilda uses a generic type system. See the [[Tilda Type System|Tilda Type System]].
-The values can be:
+* **type**: A type for the column where values can be:
   * **STRING**: a string value
       * String values must also define a “**size**” attribute with a value > 1. The framework typically implements a threshold depending on the database to decide whether to store a CHAR of VARCHAR column. In Postgres, that threshold is 8, i.e., STRINGs less than 8 characters are stores as char(n), whereas STRINGs 8 character or more are stored as VARCHAR(n). In SQLServer, that threshold is 20. At this time, this is not changeable.
   * **JSON**: a JSON data structure (which may be stored as a text field in databases that do not support native JSON storage
