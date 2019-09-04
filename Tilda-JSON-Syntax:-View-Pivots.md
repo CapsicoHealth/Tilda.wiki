@@ -73,8 +73,9 @@ Let's look at how you'd specify such a setup in Tilda. Let's start with the base
 ```
 
 These are pretty vanilla definitions as per the [[Object Syntax|Tilda JSON Syntax: Objects]]:
-* Tilda will automatically add a primary key "refnum" that is auto-generated
+* Tilda will automatically add a primary key "refnum" that is auto-generated.
 * Tilda will add life-cycle tracking timestamp columns "created", "lastUpdated" and "deleted".
+* Tilda will add a timezone tracking field fillDateTZ automatically to support the date-time column fillDate.
 
 The SQL generated under the covers looks like:
 ```sql
@@ -104,7 +105,6 @@ CREATE INDEX IF NOT EXISTS Form_Type ON TILDATEST.Form ("type", "fillDate" ASC);
 CREATE INDEX IF NOT EXISTS Form_All ON TILDATEST.Form ("lastUpdated" ASC);
 delete from TILDA.Key where "name" = 'TILDATEST.FORM';
 insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated") values ((select COALESCE(max("refnum"),0)+1 from TILDA.Key), 'TILDATEST.FORM',(select COALESCE(max("refnum"),0)+1 from TILDATEST.Form), 500, current_timestamp, current_timestamp);
-
 
 
 create table if not exists TILDATEST.FormAnswer -- Form answers
