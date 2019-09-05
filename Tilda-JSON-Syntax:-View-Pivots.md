@@ -307,20 +307,20 @@ Structurally, the view is made out of:
 As an example of what types of data sets we have looked at in our company, we have dealt with various width (number of columns) and length (number of rows) sizes that although they do not fall in the big-data space, they are nevertheless non trivial.
 * Created a pivot table of [[OASIS-D|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] assessments covering multiple versions of the spec.
   * 500K assessments
-  * xxxM question/answer rows
-  * xxx distinct questions across multiple versions of the specs
+  * 140M question/answer rows
+  * 590 distinct questions across multiple versions of the specs
 * Created a pivot table of [[HIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/Hospice-Quality-Reporting/Downloads/HIS_Manual_V201.pdf]] assessments covering multiple versions of the spec.
-  * 500K assessments
-  * xxx distinct questions across multiple versions of the specs 
-  * xxx question/answer rows
-* Created a pivot table of [[ICC|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/Hospice-Quality-Reporting/Downloads/HIS_Manual_V201.pdf]] wound assessments.
-  * xxx assessments
-  * xxx distinct questions
-  * xxx question/answer rows
-* We processed General physical assessments across an entire health system across multiple years into pivot tables.
-  * xxx assessments
-  * xxx distinct questions
-  * xxx question/answer rows
+  * 30K assessments
+  * 3M question/answer rows
+  * 150 distinct questions across multiple versions of the specs 
+* Created a pivot table of [[ICC/BWAT|https://www.podiatrytoday.com/blogged/assessing-and-monitoring-wound-progression-bates-jensen-wound-assessment-tool]] wound assessments.
+  * 350K assessments
+  * 54 distinct questions
+  * 6M question/answer rows
+* We processed general physical assessments across an entire health system across multiple years into pivot tables.
+  * 3M assessments
+  * 2000 distinct questions
+  * 170M question/answer rows
 
 
 :balloon: **NOTE**: By the way, Tilda's markup represents about 80 lines of JSON definition and just here in terms of SQL generated and managed, we have about 120 lines of code. That SQL code contains full documentation at the column and table/view level, as well as some fairly complex logic in the pivot view itself. If someone enhanced the form to add a Q5 for example, a single line of JSON would be added to the Tilda pivot definition and the view and docs would be updated accordingly. For larger real-life example where a pivot could include dozens of columns, the payoff increases dramatically.
