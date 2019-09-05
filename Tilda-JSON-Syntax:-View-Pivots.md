@@ -214,6 +214,7 @@ The next step is of course to define the view that will do the pivoting. There a
 
 To create a pivoted view, you must:
 * First list all the columns that will form your anchor (here, "formRefnum", "formFillDate", "formUserRefnum" and "formUserEmail").
+* Note that we did not have to specify any explicit joins as Tilda can figure it all out automatically here. In some cases, an explicit join may need to be specified as per the [[Joins|Tilda JSON Syntax: View Joins]] definition.
 * Then add the aggregates.
   * As per the [[View Columns Syntax|Tilda JSON Syntax: View Columns]], aggregates must be defined last and Tilda will assume a group by for the first non-aggregate columns defined (here, the first 4).
   * In this example, we only have one aggregate, but multiple ones could be defined as we'll see when we expand this example further below.
