@@ -23,6 +23,7 @@ Many elements in the Tilda definition json syntax can define a type that will be
   * **BINARY**: a binary object
   * **BITFIELD**: up to 64 bit values
   * **UUID**: a 128-bit value, universally unique identifier 
+
   Columns can also be defined as collections by appending to the type name “[]” for arrays/lists (sequential values), and “{}” for sets (i.e., unique values, non-sequential).
   * For databases that don’t support arrays, a comma-separated list of values in a text field is used and serialization/deserialization is done in the generated Java code. Any database-level logic (ETL or stored procedures and so on) must implement support appropriately by using stock Tilda functions.
   * For sets, as far as we know, no database support them natively as column types. As such, the “deduping” (removing duplicates), is performed in the generated application code at serialization/deserialization time. Any database-level logic (ETL or stored procedures and so on) must implement support appropriately by using stock Tilda functions.
