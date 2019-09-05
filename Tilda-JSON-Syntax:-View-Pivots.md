@@ -173,11 +173,7 @@ insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated
 ```
 
 ## The pivot view definition
-The next step is of course to define the view that will do the pivoting. There are four steps:
-* Join the 2 tables
-* Specify an appropriate sub-where clause (to only select SAT-01 forms)
-* Specify the anchor(s) of the pivot, i.e., the identity of each row
-* specify the resulting pivoted columns and types
+The next step is of course to define the view that will do the pivoting. For our needs, it would look like this:
 
 ```javascript
  { "name": "Form_SAT01_PivotView"
@@ -213,15 +209,16 @@ The next step is of course to define the view that will do the pivoting. There a
 ```
 
 To create a pivoted view, you must:
-* First list all the columns that will form your anchor (here, "formRefnum", "formFillDate", "formUserRefnum" and "formUserEmail").
-* Note that we did not have to specify any explicit joins as Tilda can figure it all out automatically here. In some cases, an explicit join may need to be specified as per the [[Joins|Tilda JSON Syntax: View Joins]] definition.
-* Then add the aggregates.
-  * As per the [[View Columns Syntax|Tilda JSON Syntax: View Columns]], aggregates must be defined last and Tilda will assume a group by for the first non-aggregate columns defined (here, the first 4).
+* Specify a meaningful name and description for the pivot view. The string "PivotView" in any case format you wish, must end the view name.
+* List first all the columns that will form your anchor (here, "formRefnum", "formFillDate", "formUserRefnum" and "formUserEmail").
+* Add the aggregates.
+  * As per the [[View Columns Syntax|Tilda JSON Syntax: View Columns]], aggregates must be defined last and Tilda will assume a group by for the first non-aggregate columns defined (here, the first 4 forming our anchor).
   * In this example, we only have one aggregate, but multiple ones could be defined as we'll see when we expand this example further below.
-  * A trick for simple name/value pair pivoting is to simply use MAX or MIN as an aggregate since we know there is only one answer to a given question. Technically, FIRST or LAST (the other 2 aggregates that yield a single value of the same type as the source column) could also be used but may perform worse than Min or Max. As is always the case with performance, measure what you get.
-* We then have to specify a where-clause. Because the Form and FormAnswer tables could technically contain many different types of forms, we have to at least specify the form type we are targeting, in this case SAT_01. Other form types may contain completely different question/field sets. We are also filtering out deleted contents using the auto-generated life-cycle column "deleted" on both Form and FormAnswer.
+  * A trick for single name/value pair pivoting is to simply use MAX or MIN as an aggregate since we know there is only one answer to a given question. Technically, FIRST or LAST (the other 2 aggregates that yield a single value of the same type as the source column) could also be used but may not perform as well. As is always the case with performance, measure what you get.
+* Specify a where-clause if applicable. Here, we need to since the Form and FormAnswer tables could technically contain many different types of forms: we have to at least specify the form type we are targeting, in this case 'SAT_01'. Other form types may contain completely different question/field sets. We are also filtering out deleted contents using the auto-generated life-cycle column "deleted" on both Form and FormAnswer.
+* Specify joins if applicable. Here, we did not have to specify any explicit joins as Tilda can figure it all out automatically here. You can check out the [[Joins|Tilda JSON Syntax: View Joins]] definition for more details.
 
-Then comes the Pivot definition itself. The main fields are:
+Then comes an array of one or more Pivot definitions. The main fields are:
 * **on**: The column that will act as the pivot.
 * **aggregates**: an array of the aggregate column names (defined in the main view) being used.
   * **name**: the name of the aggregate column
@@ -240,6 +237,7 @@ Then comes the Pivot definition itself. The main fields are:
 :balloon: **NOTE**: If more than one **aggregate** is specified, at least one of **prefix** or **suffix* must be specified to differentiate the generated columns for each aggregate.
 
 :balloon: **NOTE**: Pivoting can specify type transformations to make the final data easier to use in many scenarios, including analytics. In most cases, a flat table of question/answers would use a generic VARCHAR/STRING data type to hold answer values. But when pivoting, you may know that answer X is a date, answer Y is text, and answer Z is an integer.
+
 
 The SQL generated under the covers should be somewhat self-evident (T in Tilda stands for Transparent but writing a pivoting query is more complex than a straight view) and look like:
 ```sql
