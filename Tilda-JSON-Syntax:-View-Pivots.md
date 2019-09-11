@@ -416,9 +416,9 @@ What are the tricks?
 The results from that view would look like:
 
 |formRefnum|formFillDate|formUserRefnum|formUserEmail|countCorrect|countIncorrect|timeMillisTotal|timeMillisAvg|timeMillisMin|timeMillisMax|QX_correct|QX_timeMillis|QY_correct|QY_timeMillis|QZ_correct|QZ_timeMillis|
-|---|----------|------|----------|--|-|-----|----|----|----|-----|-------------|----------|-------------|----------|-------------|
-|111|2019-09-03|543567|a@some.com|3|0|30000|10000  |5000|15000|1|5000|1|10000|1|15000|
-|222|2019-09-03|634568|b@some.com|2|1|25000|8333.33|5000|10000|0|5000|1|10000|1|10000|
+|---|----------|------|----------|-|-|-----|-----|----|-----|-|----|-|-----|-|-----|
+|111|2019-09-03|543567|a@some.com|3|0|30000|10000|5000|15000|1|5000|1|10000|1|15000|
+|222|2019-09-03|634568|b@some.com|2|1|21000|7000 |3000|10000|0|3000|1|10000|1|8000 |
 
 The SQL generated under the covers is more complex than previously only because we are doing more complex things now. Still, it should be somewhat evident:
 ```sql
