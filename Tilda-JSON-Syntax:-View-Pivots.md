@@ -615,7 +615,55 @@ So let's take our Test_XYZ_PivotView definition and add realization to it:
  - We can re-declare all the relevant FK
 
 ```javascript
-
+,{ "name": "Test_XYZ_PivotView"
+  ,"description": "A pivoted view of SAT_01 forms"
+  ,"columns":[
+      { "sameas": "Form.refnum"  , "name":"formRefnum"     }
+     ,{ "sameas": "Form.type"    , "name":"formType"       }
+     ,{ "sameas": "Form.fillDate", "name":"formFillDate"   }
+     ,{ "sameas": "User.refnum"  , "name":"formUserRefnum" }
+     ,{ "sameas": "User.email"   , "name":"formUserEmail"  }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countCorrect"        , "aggregate":"COUNT", "filter":"correct = true"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countIncorrect"      , "aggregate":"COUNT", "filter":"correct = false"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisTotal", "aggregate":"SUM"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisAvg"  , "aggregate":"AVG"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMin"  , "aggregate":"MIN"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMax"  , "aggregate":"MAX"  }
+     ,{ "sameas": "TestAnswer.correct"                             , "aggregate":"MIN", "joinOnly":true  }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.type = 'XYZ'" 
+               ,"and Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Only look at XYZ forms and answers that have not been deleted."
+                    ]
+    }
+  ,"pivots":[
+      { "on": "TestAnswer.questionId" 
+       ,"aggregates":[
+           { "name":"correct"      , "suffix":"_correct"    }
+          ,{ "name":"timeMillisMax", "suffix":"_timeMillis" }
+         ]
+       ,"values":[ { "value":"QX", "description":"Question X" }
+                  ,{ "value":"QY", "description":"Question Y" }
+                  ,{ "value":"QZ", "description":"Question Z" }
+                ]
+       ,"interleave":true
+      }
+    ]
+  ,"realize":{
+       "primary":{ "columns":["formRefnum"] }
+      ,"foreign":[
+          { "name":"Form" ,  "srcColumns":["formRefnum"    ], "destObject": "Form" }
+         ,{ "name":"User"  , "srcColumns":["formUserRefnum"], "destObject": "User" }
+        ]
+      ,"indices":[
+          { "name":"User", "columns":["formUserRefnum"], "orderBy":["formFillDate desc"] }
+         ,{ "name":"Type", "columns":["formType"      ], "orderBy":["formFillDate desc"] }
+        ]
+    }
+ }
 ```
 
 The fields are:
