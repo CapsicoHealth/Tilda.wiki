@@ -332,43 +332,82 @@ As an example of what types of data sets we have looked at in our company, we ha
 ## More concurrent pivoting
 As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. It may not be obvious at first how useful that becomes. Let's say for example that we now want to work with tests taken by a student where we record the answers, a flag whether the answer was right, and the time it took in milliseconds for the student to answer the question.
 
-Let's review two new tables to capture the data for test definitions and results:
- * **TestQuestionAnswer**: Let's assume there is some meta-data model for tests that essentially boils down to tests, questions and answers. One could build a normalized model with 3 tables, but for simplicity here and the purpose of this example, let's adopt a more analytical approach and build a dimension for a traditional star-schema data warehouse that would be populated by some ETL process. The resulting table therefore doesn't care so much about normalization and is simpler to use at runtime for our purpose.
- * **TestAnswer**: We'll then capture a simple data set for students taking tests and answering questions.
-
+Let's review the new table to capture the data for test results:
 ```javascript
-,{ "name": "TestQuestionAnswer"
-  ,"description": "Questions and answers for multiple-choice tests"
-  ,"columns":[
-      { "name":"type"         , "type":"STRING" , "size":  60, "nullable":false        , "description":"Form template type" }
-     ,{ "name":"questionSeq"  , "type":"INTEGER"             , "nullable":false        , "description":"Sequence of the question for the test" }
-     ,{ "name":"questionId"   , "type":"STRING" , "size":  60, "nullable":false        , "description":"Question id" }
-     ,{ "name":"questionLabel", "type":"STRING" , "size": 256, "nullable":false        , "description":"Question label" }
-     ,{ "name":"answerSeq"    , "type":"INTEGER"             , "nullable":false        , "description":"Sequence of the answer for the question in the test" }
-     ,{ "name":"answerId"     , "type":"STRING" , "size":  60, "nullable":false        , "description":"Answer id" }
-     ,{ "name":"answerLabel"  , "type":"STRING" , "size": 256, "nullable":false        , "description":"Answer label" }
-     ,{ "name":"correct"      , "type":"BOOLEAN"             , "nullable":false        , "description":"Whether the answer is a correct one or not for that question (technically, there could be more than one)" }
-    ]
-  ,"primary": { "autogen": true, "keyBatch": 500 }
-  ,"indices": [ 
-      { "name":"FormAnswer", "columns":["type", "questionId", "answerSeq"] }
-     ,{ "name":"Form"      , "columns":["type"]                          , "orderBy":["questionId", "answerSeq"], "db":false }
-    ]
- }
-
 ,{ "name": "TestAnswer"
   ,"description": "Test answers"
   ,"columns":[
-      { "name":"type"      , "type":"STRING" , "size":  60           , "nullable":false, "description":"Form template type" }
+      { "name":"formRefnum", "sameas":"Form.refnum"                  , "nullable": false, "invariant": true, "description":"The form's refnum" }
      ,{ "name":"questionId", "sameas":"TestQuestionAnswer.questionId", "nullable":false, "description":"Question id" }
      ,{ "name":"answerId"  , "sameas":"TestQuestionAnswer.answerId"  , "nullable":true , "description":"Answer value" }
      ,{ "name":"timeMillis", "type":"INTEGER"                        , "nullable":false, "description":"Time in milliseconds for the time spent answering the question" }
+     ,{ "name":"correct"   , "type":"BOOLEAN"                        , "nullable":false, "description":"Whether the answer is correct or not" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
+  ,"foreign": [
+      { "name":"Form" ,  "srcColumns":["formRefnum"], "destObject": "Form" }
+    ]
   ,"indices": [ 
-      { "name":"FormAnswer", "columns":["type", "questionId"]}
-     ,{ "name":"Form"      , "columns":["type"]              , "orderBy":["questionId"]}
+      { "name":"FormAnswer", "columns":["formRefnum", "questionId"]}
+     ,{ "name":"Form"      , "columns":["formRefnum"]              , "orderBy":["questionId"]}
     ]
  }
 ```
 
+The first thing we want to build is a view to do the pivoting like we did before, but with some extra goodies:
+```javascript
+,{ "name": "Test_XYZ_PivotView"
+  ,"description": "A pivoted view of SAT_01 forms"
+  ,"columns":[
+      { "sameas": "Form.refnum"  , "name":"formRefnum"     }
+     ,{ "sameas": "Form.fillDate", "name":"formFillDate"   }
+     ,{ "sameas": "User.refnum"  , "name":"formUserRefnum" }
+     ,{ "sameas": "User.email"   , "name":"formUserEmail"  }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countCorrect"        , "aggregate":"COUNT", "filter":"correct = true"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countIncorrect"      , "aggregate":"COUNT", "filter":"correct = false"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisTotal", "aggregate":"SUM"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisAvg"  , "aggregate":"AVG"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMin"  , "aggregate":"MIN"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMax"  , "aggregate":"MAX"  }
+     ,{ "sameas": "TestAnswer.correct"                             , "aggregate":"MIN", "joinOnly":true  }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.type = 'XYZ'" 
+               ,"and Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Only look at XYZ forms and answers that have not been deleted."
+                    ]
+    }
+  ,"pivots":[
+      { "on": "TestAnswer.questionId" 
+       ,"aggregates":[
+           { "name":"correct"      , "suffix":"_correct"    }
+          ,{ "name":"timeMillisMax", "suffix":"_timeMillis" }
+         ]
+       ,"values":[ { "value":"QX", "description":"Question X" }
+                  ,{ "value":"QY", "description":"Question Y" }
+                  ,{ "value":"QZ", "description":"Question Z" }
+                ]
+       ,"interleave":true
+      }
+    ]
+ }
+```
+So what did we do here? We are generating a view with a single row per form where we want
+ * The number of correct answers for each form.
+ * the number of incorrect answers for each form.
+ * The total, avg, min and max of 'timeMillis' for each form.
+ * Two columns for the 'timeMills' and 'correct' values for each question listed (i.e., X, Y and Z).
+
+What are the tricks?
+ * The order of the columns matter.
+   * You must first list your anchor columns: 'formRefnum', 'formFillDate', 'formUserRefnum' and 'formUserEmail'.
+   * Then your plain aggregate columns: 'countCorrect', 'countIncorrect', 'timeMillisTotal', 'timeMillisAvg' and 'timeMillisMin'.
+   * Then your pivotted aggregate columns: 'timeMillisMax' and 'correct'
+ * Note that we named our aggregates in a way that makes them sortable easily. That may be of importance to you if you use external tools that typically show columns in a view or a table alphabetically.
+ * Note the use of 'filter' for the "correct" and "incorrect" counts
+ * We are pivoting on the last two aggregates:
+   * "timeMillisMax" makes sense to have in the final view.
+   * The MIN aggregate on "correct" however only makes sense for the pivotting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
+ * Finally, in the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
