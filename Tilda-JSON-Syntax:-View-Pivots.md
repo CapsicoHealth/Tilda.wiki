@@ -333,8 +333,8 @@ As an example of what types of data sets we have looked at in our company, we ha
 As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. It may not be obvious at first how useful that becomes. Let's say for example that we now want to work with tests taken by a student where we record the answers, a flag whether the answer was right, and the time it took in milliseconds for the student to answer the question.
 
 Let's review a new table to capture the test results:
- * Let's assume there is some meta-data model for tests that essentially boils down to tests, questions and answers. One could build a normalized model with 3 tables, but for simplicity here and the purpose of this example, let's adopt a more analytical approach and build a dimension for a traditional star-schema data warehouse that would be populated by some ETL process. The resulting table therefore doesn't care so much about normalization and is simpler to use at runtime for our purpose.
- * We'll then capture a simple data set for students taking tests and answering questions.
+ * **TestQuestionAnswer**: Let's assume there is some meta-data model for tests that essentially boils down to tests, questions and answers. One could build a normalized model with 3 tables, but for simplicity here and the purpose of this example, let's adopt a more analytical approach and build a dimension for a traditional star-schema data warehouse that would be populated by some ETL process. The resulting table therefore doesn't care so much about normalization and is simpler to use at runtime for our purpose.
+ * **TestAnswer**: We'll then capture a simple data set for students taking tests and answering questions.
 
 ```javascript
 ,{ "name": "TestQuestionAnswer"
