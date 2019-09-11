@@ -333,18 +333,21 @@ As an example of what types of data sets we have looked at in our company, we ha
 As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. It may not be obvious at first how useful that becomes. Let's say for example that we now want to work with tests taken by a student where we record the answers, a flag whether the answer was right, and the time it took in milliseconds for the student to answer the question.
 
 Let's review a new table to capture the test results:
+ * Let's assume there is some meta-data model for tests that essentially boils down to tests, questions and answers. One could build a normalized model with 3 tables, but for simplicity here and the purpose of this example, let's adopt a more analytical approach and build a dimension for a traditional star-schema data warehouse that would be populated by some ETL process. The resulting table therefore doesn't care so much about normalization and is simpler to use at runtime for our purpose.
+ * We'll then capture a simple data set for students taking tests and answering questions.
+
 ```javascript
 ,{ "name": "TestQuestionAnswer"
   ,"description": "Questions and answers for multiple-choice tests"
   ,"columns":[
-      { "name":"type"         , "type":"STRING" , "size":  60, "nullable":false, "description":"Form template type" }
-     ,{ "name":"questionSeq"  , "type":"INTEGER"             , "nullable":false                   , "description":"Sequence of the question for the test" }
-     ,{ "name":"questionId"   , "type":"STRING" , "size":  60, "nullable":false                   , "description":"Question id" }
-     ,{ "name":"questionLabel", "type":"STRING" , "size": 256, "nullable":false                   , "description":"Question label" }
-     ,{ "name":"answerSeq"    , "type":"INTEGER"             , "nullable":false                   , "description":"Sequence of the answer for the question in the test" }
-     ,{ "name":"answerId"     , "type":"STRING" , "size":  60, "nullable":false                   , "description":"Answer id" }
-     ,{ "name":"answerLabel"  , "type":"STRING" , "size": 256, "nullable":false                   , "description":"Answer label" }
-     ,{ "name":"correct"      , "type":"BOOLEAN"             , "nullable":false                   , "description":"Whether the answer is a correct one or not for that question (technically, there could be more than one)" }
+      { "name":"type"         , "type":"STRING" , "size":  60, "nullable":false        , "description":"Form template type" }
+     ,{ "name":"questionSeq"  , "type":"INTEGER"             , "nullable":false        , "description":"Sequence of the question for the test" }
+     ,{ "name":"questionId"   , "type":"STRING" , "size":  60, "nullable":false        , "description":"Question id" }
+     ,{ "name":"questionLabel", "type":"STRING" , "size": 256, "nullable":false        , "description":"Question label" }
+     ,{ "name":"answerSeq"    , "type":"INTEGER"             , "nullable":false        , "description":"Sequence of the answer for the question in the test" }
+     ,{ "name":"answerId"     , "type":"STRING" , "size":  60, "nullable":false        , "description":"Answer id" }
+     ,{ "name":"answerLabel"  , "type":"STRING" , "size": 256, "nullable":false        , "description":"Answer label" }
+     ,{ "name":"correct"      , "type":"BOOLEAN"             , "nullable":false        , "description":"Whether the answer is a correct one or not for that question (technically, there could be more than one)" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
   ,"indices": [ 
@@ -357,9 +360,9 @@ Let's review a new table to capture the test results:
   ,"description": "Test answers"
   ,"columns":[
       { "name":"type"      , "type":"STRING" , "size":  60           , "nullable":false, "description":"Form template type" }
-     ,{ "name":"questionId", "sameas":"TestQuestionAnswer.questionId", "nullable":false                   , "description":"Question id" }
-     ,{ "name":"answerId"  , "sameas":"TestQuestionAnswer.answerId"  , "nullable":true                    , "description":"Answer value" }
-     ,{ "name":"timeMillis", "type":"INTEGER"                        , "nullable":false                   , "description":"Time in milliseconds for the time spent answering the question" }
+     ,{ "name":"questionId", "sameas":"TestQuestionAnswer.questionId", "nullable":false, "description":"Question id" }
+     ,{ "name":"answerId"  , "sameas":"TestQuestionAnswer.answerId"  , "nullable":true , "description":"Answer value" }
+     ,{ "name":"timeMillis", "type":"INTEGER"                        , "nullable":false, "description":"Time in milliseconds for the time spent answering the question" }
     ]
   ,"primary": { "autogen": true, "keyBatch": 500 }
   ,"indices": [ 
