@@ -1680,3 +1680,22 @@ select TILDATEST.Test_XYZ_Realized."formRefnum" as "formRefnum" -- The primary k
 
 This is a non-trivial example with complex pivoting views and interesting analytical measures and performance-oriented constructs. The Tilda JSON definition is 150 lines long and just the SQL assets generated represent 500 lines of SQL you wouldn't want to be managing yourself directly.
 
+## ... And One More Thing
+You may have noticed that we sprinkled a lot of descriptions across all our definitions. Documentation is mandatory in Tilda. If this bothers you, just type "Blah..." for dummy fillers. But this is what you'd miss: 
+ > TILDA___Docs.TILDATEST.html
+
+This is VERY significant:
+ * Documentation is automatically generated
+ * Documentation has a dynamic search feature
+ * Dependency semantics are fully understood by Tilda, so dependencies when creating a view, dependencies when creating formulas, dependencies when creating pivots are all managed and surfaced as links throughout the page. From a given view column, you can trace the entire lineage back to the source table column(s) for example.
+ * You can attach attractive simplified ER diagrams to the docs maintained through the Tilda Chrome Extension Tool.
+ * For formulas in particular, the combination if readable SQL fragments and detailed documentation ensures that your code and docs don't get out of sync easily, a real nasty issue in any complex data-oriented project.
+ * Documentation is delivered in the form of self-contained HTML files that are easy to host, distribute as attachments in emails etc...
+
+## Further Readings
+ - We did not delve into the details of the meta-data kept about formulas declared as measures.
+ - We did not discuss the Tilda.KEY table and how primary keys are automatically generated.
+ - We did not look at all at the migration process and the iterative aproach to data work it encourages.
+ - We did not discuss how the structure of the Tilda JSON definition makes managing model assets easy via versioning (in Git for exmaple) compared to other tools where generated assets are not clean.
+ - We did not look at any of the Java code generated and the programming model to access Data through Tilda.
+ - We did not look at how Java compiler-driven assists help iterate and refactor models dramatically while keeping a handle on your application code.
