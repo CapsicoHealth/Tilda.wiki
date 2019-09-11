@@ -1057,7 +1057,8 @@ select TILDATEST.Test_XYZ_Realized."formRefnum" as "formRefnum" -- The primary k
 -- Realized as /*genRealizedColumnList*/"formRefnum" -- COLUMN ,"formType" -- COLUMN ,"formFillDateTZ" -- COLUMN ,"formFillDate" -- COLUMN ,"formUserRefnum" -- COLUMN ,"formUserEmail" -- COLUMN ,"formCountCorrect" -- COLUMN ,"formTimeMillisTotal" -- COLUMN ,"testCount" -- COLUMN ,"testAnswerCountCorrect" -- COLUMN ,"testTimeMillisAvg" -- COLUMN ,"isPassed" -- FORMULA ,"tookLongerThanAverage" -- FORMULA ,"wasChallenging" -- FORMULA
 ;
 ```
-It is somewhat similar to Test_XYZ_Analytics_View in terms of the dolumns defined, but the structure is quite different:
+It is somewhat similar to Test_XYZ_Analytics_View in terms of the columns defined, but the structure is quite different:
+ * The view is generated in the TILDATMP schema and should never be used directly.
  * Instead of joining and using the sub-views Test_XYZ_PivotView and Test_View, it uses the realized tables Test_XYZ_Realized and Test_Realized.
  * A sub-query is created to wrap what would have been the original selects from the views, and joins.
  * Because all the columns have been pre-computed in the realized tables, the SQL fragments for aggregates, pivoting and formulas have disappeared inside the sub-query in favor of reusing the columns from the realized tables directly.
@@ -1071,15 +1072,16 @@ select TILDATEST.Refill_Test_XYZ_Analytics_Realized();
 The order is important in the sense that Test_XYZ and Test must be refilled first before Refill_Test_XYZ_Analytics is refilled. The HTML documentation for each schema will output a dependency graph and an optimal refill order for whatever views you have defined.
 
 
-##Summary
+## Summary
 In this tutorial, we have explored grosso modo 80% of the functionality of Tilda when it comes to defining tables and views and generating/managing SQL assets. We looked at:
- * Defining Tables
- * Defining Views
+ * Defining Tables and columns
+ * Defining Views and columns
  * Joins
  * Aggregates
  * Pivots
  * Formulas
  * Realization
+The whole Tilda json definition is as follows:
 ```javascript
 ,{ "name": "Test_XYZ_PivotView"
   ,"description": "A pivoted view of XYZ forms"
@@ -1160,6 +1162,8 @@ In this tutorial, we have explored grosso modo 80% of the functionality of Tilda
        "primary":{ "columns":["type"] }
     }
  }
+
+
  
 ,{ "name": "Test_XYZ_Analytics_View"
   ,"description": "A view of XYZ forms with analytics"
@@ -1236,12 +1240,10 @@ In this tutorial, we have explored grosso modo 80% of the functionality of Tilda
     }
  }
 ```
+
 Our three views now generate all the following SQL-level assets:
-  - The views
+  - The views Test_XYZ_PivotView, Test_View and Test_XYZ_Analytics_View .
 ```sql
---------------------------------------------------------------------------------------------------
--- Test_XYZ_PivotView 
---------------------------------------------------------------------------------------------------
 create or replace view TILDATEST.Test_XYZ_PivotView as 
 with T as (
 -- 'A pivoted view of XYZ forms'
@@ -1312,9 +1314,7 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QY_timeMillis" IS E'Question Y (
 COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QZ_timeMillis" IS E'Question Z (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QZ'')';
 
 
---------------------------------------------------------------------------------------------------
--- Test_View 
---------------------------------------------------------------------------------------------------
+
 create or replace view TILDATEST.Test_View as 
 -- 'A pivoted view of SAT_01 forms'
 select TILDATEST.Form."type" as "type" -- Form template type
@@ -1354,9 +1354,7 @@ COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMin" IS E'Time in milliseconds 
 COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMax" IS E'Time in milliseconds for the time spent answering the question';
 
 
---------------------------------------------------------------------------------------------------
--- Test_XYZ_Analytics_View 
---------------------------------------------------------------------------------------------------
+
 create or replace view TILDATEST.Test_XYZ_Analytics_View as 
 select /*DoFormulasSuperView*/
 "formRefnum" -- COLUMN
@@ -1397,7 +1395,6 @@ select TILDATEST.Test_XYZ_PivotView."formRefnum" as "formRefnum" -- The primary 
      inner join TILDATEST.Test_View on Test_View."type" = Test_XYZ_PivotView."formType"
 
       ) as T
--- Realized as /*genRealizedColumnList*/"formRefnum" -- COLUMN ,"formType" -- COLUMN ,"formFillDateTZ" -- COLUMN ,"formFillDate" -- COLUMN ,"formUserRefnum" -- COLUMN ,"formUserEmail" -- COLUMN ,"formCountCorrect" -- COLUMN ,"formTimeMillisTotal" -- COLUMN ,"testCount" -- COLUMN ,"testAnswerCountCorrect" -- COLUMN ,"testTimeMillisAvg" -- COLUMN ,"isPassed" -- FORMULA ,"tookLongerThanAverage" -- FORMULA ,"wasChallenging" -- FORMULA
 ;
 
 COMMENT ON VIEW TILDATEST.Test_XYZ_Analytics_View IS E'-- DDL META DATA VERSION 2019-01-09\ncreate or replace view TILDATEST.Test_XYZ_Analytics_View as ...';
@@ -1420,9 +1417,6 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_Analytics_View."wasChallenging" IS E'The ca
 
   - Realized tables Test_XYZ_Realized, Test_Realized, Test_XYZ_Analytics_Realized
 ```sql
---------------------------------------------------------------------------------------------------
--- Test_XYZ_Realized 
---------------------------------------------------------------------------------------------------
 create table if not exists TILDATEST.Test_XYZ_Realized -- Realized table for view TILDATEST.Test_XYZ_PivotView: A pivoted view of XYZ forms
  (  "formRefnum"       bigint            not null   -- The primary key for this record (from TILDATEST.Test_XYZ_PivotView.formRefnum)
   , "formType"         varchar(40)                  -- Form template type (from TILDATEST.Test_XYZ_PivotView.formType)
@@ -1482,9 +1476,7 @@ COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMin" IS E'Time in milliseconds 
 COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMax" IS E'Time in milliseconds for the time spent answering the question';
 
 
---------------------------------------------------------------------------------------------------
--- Test_Realized 
---------------------------------------------------------------------------------------------------
+
 create table if not exists TILDATEST.Test_Realized -- Realized table for view TILDATEST.Test_View: A pivoted view of SAT_01 forms
  (  "type"                  varchar(40)       not null   -- Form template type (from TILDATEST.Test_View.type)
   , "testCount"             bigint                       -- The primary key for this record (from TILDATEST.Test_View.testCount)
@@ -1516,9 +1508,6 @@ COMMENT ON COLUMN TILDATEST.Test_Realized."timeMillisMax" IS E'Time in milliseco
 
 
 
---------------------------------------------------------------------------------------------------
--- Test_XYZ_Analytics_Realized 
---------------------------------------------------------------------------------------------------
 create table if not exists TILDATEST.Test_XYZ_Analytics_Realized -- Realized table for view TILDATEST.Test_XYZ_Analytics_View: A view of XYZ forms with analytics
  (  "formRefnum"              bigint            not null   -- The primary key for this record (from TILDATEST.Test_XYZ_Analytics_View.formRefnum)
   , "formType"                varchar(40)                  -- Form template type (from TILDATEST.Test_XYZ_Analytics_View.formType)
@@ -1556,7 +1545,8 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_Analytics_Realized."wasChallenging" IS E'Fo
 CREATE INDEX IF NOT EXISTS Test_XYZ_Analytics_Realized_User ON TILDATEST.Test_XYZ_Analytics_Realized ("formUserRefnum", "formFillDate" DESC);
 CREATE INDEX IF NOT EXISTS Test_XYZ_Analytics_Realized_Type ON TILDATEST.Test_XYZ_Analytics_Realized ("formType", "formFillDate" DESC);
 ```
-  - Refill functions
+
+  - Refill functions Refill_Test_XYZ_Realized(), Refill_Test_Realized() and Refill_Test_XYZ_Analytics_Realized()
 ```sql
 DROP FUNCTION IF EXISTS TILDATEST.Refill_Test_XYZ_Realized();
 CREATE OR REPLACE FUNCTION TILDATEST.Refill_Test_XYZ_Realized()
@@ -1588,6 +1578,7 @@ END; $$
 LANGUAGE PLPGSQL;
 
 
+
 DROP FUNCTION IF EXISTS TILDATEST.Refill_Test_Realized();
 CREATE OR REPLACE FUNCTION TILDATEST.Refill_Test_Realized()
  RETURNS boolean AS $$
@@ -1611,6 +1602,7 @@ BEGIN
   return true;
 END; $$
 LANGUAGE PLPGSQL;
+
 
 
 DROP FUNCTION IF EXISTS TILDATEST.Refill_Test_XYZ_Analytics_Realized();
@@ -1639,6 +1631,51 @@ BEGIN
 END; $$
 LANGUAGE PLPGSQL;
 ```
-  - _R realized-based parallel views 
+
+  - _R realized-based parallel view TILDATMP.TILDATEST_Test_XYZ_Analytics_View_R 
 ```sql
+create or replace view TILDATMP.TILDATEST_Test_XYZ_Analytics_View_R as 
+select /*DoFormulasSuperView*/
+"formRefnum" -- COLUMN
+     , "formType" -- COLUMN
+     , "formFillDateTZ" -- COLUMN
+     , "formFillDate" -- COLUMN
+     , "formUserRefnum" -- COLUMN
+     , "formUserEmail" -- COLUMN
+     , "formCountCorrect" -- COLUMN
+     , "formTimeMillisTotal" -- COLUMN
+     , "testCount" -- COLUMN
+     , "testAnswerCountCorrect" -- COLUMN
+     , "testTimeMillisAvg" -- COLUMN
+     -- Whether the test was passed or not by answering at least 2 out of the 3 questions.
+     , (coalesce("formCountCorrect", 0) >= 2)::integer as "isPassed"
+     -- Whether the test took longer that the average time spent across all tests.
+     , (coalesce("formTimeMillisTotal", 0) > coalesce("testTimeMillisAvg", 0))::integer as "tookLongerThanAverage"
+     -- Whether the test was challenging in that:<LI>
+     --   <LI>it was passed,</LI>
+     --   <LI>and overall, less than a third of answers across all tests were answered correctly.</LI>
+     -- </UL>
+     , ((coalesce("formCountCorrect", 0) >= 2)::integer=1 AND coalesce("testAnswerCountCorrect", 0) < coalesce("testCount", 0)*3/2)::integer as "wasChallenging"
+
+ from (
+-- 'A view of XYZ forms with analytics'
+select TILDATEST.Test_XYZ_Realized."formRefnum" as "formRefnum" -- The primary key for this record
+     , TILDATEST.Test_XYZ_Realized."formType" as "formType" -- Form template type
+     , TILDATEST.Test_XYZ_Realized."formFillDateTZ" as "formFillDateTZ" -- Generated helper column to hold the time zone ID for 'formFillDate'.
+     , TILDATEST.Test_XYZ_Realized."formFillDate" as "formFillDate" -- The date the form was filled
+     , TILDATEST.Test_XYZ_Realized."formUserRefnum" as "formUserRefnum" -- The primary key for this record
+     , TILDATEST.Test_XYZ_Realized."formUserEmail" as "formUserEmail" -- The user's email
+     , TILDATEST.Test_XYZ_Realized."countCorrect" as "formCountCorrect" -- Whether the answer is correct or not
+     , TILDATEST.Test_XYZ_Realized."timeMillisTotal" as "formTimeMillisTotal" -- Time in milliseconds for the time spent answering the question
+     , TILDATEST.Test_Realized."testCount" as "testCount" -- The primary key for this record
+     , TILDATEST.Test_Realized."answerCountCorrect" as "testAnswerCountCorrect" -- Whether the answer is correct or not
+     , TILDATEST.Test_Realized."timeMillisAvg" as "testTimeMillisAvg" -- Time in milliseconds for the time spent answering the question
+  from TILDATEST.Test_XYZ_Realized
+     inner join TILDATEST.Test_Realized on Test_Realized."type" = Test_XYZ_Realized."formType"
+
+      ) as T
+;
 ```
+
+This is a non-trivial example with complex pivoting views and interesting analytical measures and performance-oriented constructs. The Tilda JSON definition is 150 lines long and just the SQL assets generated represent 500 lines of SQL you wouldn't want to be managing yourself directly.
+
