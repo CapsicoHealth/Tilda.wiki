@@ -1081,6 +1081,7 @@ In this tutorial, we have explored grosso modo 80% of the functionality of Tilda
  * Pivots
  * Formulas
  * Realization
+
 The whole Tilda json definition is as follows:
 ```javascript
 ,{ "name": "Test_XYZ_PivotView"
