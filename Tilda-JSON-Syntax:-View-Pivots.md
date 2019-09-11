@@ -888,9 +888,9 @@ Next, let's work on our 3 formulas:
 
 The elements are:
   * **name**: The mandatory name of the formula that will result in a column definition, so the regular [[Tilda Naming Convention|Tilda Naming Convention]] applies.
-  * **measure: true|false, optional, false by default. Whether the formula is considered a measure. If specified to true, some additional meta-data will be generated to support querying measure information at the database level.
-  * **formula: An array of string defining the formula in plain SQL as per any syntax your database allows as part of a view column definition. Note that columns referenced do not need to be quoted.
-  * **title: The mandatory title for the formula.
-  * **description: The mandatory array of strings for a possibly multi-line description of the formula.
-  * **values: An optional list of values defining the expected outcomes of the formula if enumerated, i.e., a count for example is a value, but a flag often is null, 0 or 1, which means its values are explicitly enumated. This is optional and is used to support documentation where a formula's possible values can be enumerated.
+  * **measure**: true|false, optional, false by default. Whether the formula is considered a measure. If specified to true, some additional meta-data will be generated to support querying measure information at the database level.
+  * **formula**: An array of string defining the formula in plain SQL as per any syntax your database allows as part of a view column definition. Note that columns referenced do not need to be quoted.
+  * **title**: The mandatory title for the formula.
+  * **description**: The mandatory array of strings for a possibly multi-line description of the formula.
+  * **values**: An optional list of values defining the expected outcomes of the formula if enumerated, i.e., a count for example is a value, but a flag often is null, 0 or 1, which means its values are explicitly enumated. This is optional and is used to support documentation where a formula's possible values can be enumerated.
 
