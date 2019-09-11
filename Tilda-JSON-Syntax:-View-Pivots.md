@@ -968,8 +968,160 @@ Again, this should be straightforward to understand. Each formula is tracked as 
 
 Last but not least, we always have to think about performance. As you may have noted, we are joining the 2 views together and we have an index on Type for the Form table. So things should be OK. However, we realized Test_XYZ_PivotView but not Test_View nor Test_XYZ_Analytics_View.
 
-Let's do that for completeness here... Both Test_XYZ_PivotView and Test_View are fairly fundamental datasets upon which a lot of analysis could be performed, so realizing those 2 makes sense. As for Test_XYZ_Analytics_View, it's where we have interesting knowledge now and therefore, likely to be a data source for other analytics processes (a tableau report, exporting the data to a CSV for offline analysis in an environment like SAS or R maybe...).
-
+Let's do that for completeness here... Both Test_XYZ_PivotView and Test_View are fairly fundamental datasets upon which a lot of analysis could be performed, so realizing those 2 makes sense. As for Test_XYZ_Analytics_View, it's where we have interesting knowledge now and therefore, likely to be a data source for other analytics processes (a tableau report, exporting the data to a CSV for offline analysis in an environment like SAS or R maybe...). The Tilda JSON for those 3 views then becomes:
 ```javascript
+,{ "name": "Test_XYZ_PivotView"
+  ,"description": "A pivoted view of XYZ forms"
+  ,"columns":[
+      { "sameas": "Form.refnum"  , "name":"formRefnum"     }
+     ,{ "sameas": "Form.type"    , "name":"formType"       }
+     ,{ "sameas": "Form.fillDate", "name":"formFillDate"   }
+     ,{ "sameas": "User.refnum"  , "name":"formUserRefnum" }
+     ,{ "sameas": "User.email"   , "name":"formUserEmail"  }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countCorrect"        , "aggregate":"COUNT", "filter":"correct = true"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"countIncorrect"      , "aggregate":"COUNT", "filter":"correct = false"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisTotal", "aggregate":"SUM"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisAvg"  , "aggregate":"AVG"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMin"  , "aggregate":"MIN"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMax"  , "aggregate":"MAX"  }
+     ,{ "sameas": "TestAnswer.correct"                             , "aggregate":"MIN", "joinOnly":true  }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.type = 'XYZ'" 
+               ,"and Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Only look at XYZ forms and answers that have not been deleted."
+                    ]
+    }
+  ,"pivots":[
+      { "on": "TestAnswer.questionId" 
+       ,"aggregates":[
+           { "name":"correct"      , "suffix":"_correct"    }
+          ,{ "name":"timeMillisMax", "suffix":"_timeMillis" }
+         ]
+       ,"values":[ { "value":"QX", "description":"Question X" }
+                  ,{ "value":"QY", "description":"Question Y" }
+                  ,{ "value":"QZ", "description":"Question Z" }
+                ]
+       ,"interleave":true
+      }
+    ]
+  ,"realize":{
+       "primary":{ "columns":["formRefnum"] }
+      ,"foreign":[
+          { "name":"Form" ,  "srcColumns":["formRefnum"    ], "destObject": "Form" }
+         ,{ "name":"User"  , "srcColumns":["formUserRefnum"], "destObject": "User" }
+        ]
+      ,"indices":[
+          { "name":"User", "columns":["formUserRefnum"], "orderBy":["formFillDate desc"] }
+         ,{ "name":"Type", "columns":["formType"      ], "orderBy":["formFillDate desc"] }
+        ]
+    }
+ }      
 
+
+
+,{ "name": "Test_View"
+  ,"description": "A pivoted view of SAT_01 forms"
+  ,"columns":[
+      { "sameas": "Form.type"    }
+     ,{ "sameas": "Form.refnum"  , "name":"testCount"   , "aggregate":"COUNT", "distinct":true }
+     ,{ "sameas": "Form.fillDate", "name":"testFirst"   , "aggregate":"MIN"   }
+     ,{ "sameas": "Form.fillDate", "name":"testLast"    , "aggregate":"LAST"  }
+     ,{ "sameas": "User.refnum"  , "name":"userCount"   , "aggregate":"COUNT", "distinct":true }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCount"          , "aggregate":"COUNT"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCountCorrect"   , "aggregate":"COUNT", "filter":"correct = true"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCountIncorrect" , "aggregate":"COUNT", "filter":"correct = false"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisTotal", "aggregate":"SUM"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisAvg"  , "aggregate":"AVG"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMin"  , "aggregate":"MIN"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMax"  , "aggregate":"MAX"  }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Look at all forms and answers that have not been deleted."
+                    ]
+    }
+  ,"realize":{
+       "primary":{ "columns":["type"] }
+    }
+ }
+ 
+,{ "name": "Test_XYZ_Analytics_View"
+  ,"description": "A view of XYZ forms with analytics"
+  ,"columns":[
+      { "sameas": "Test_XYZ_PivotView.formRefnum"      }
+     ,{ "sameas": "Test_XYZ_PivotView.formType"        }
+     ,{ "sameas": "Test_XYZ_PivotView.formFillDate"    }
+     ,{ "sameas": "Test_XYZ_PivotView.formUserRefnum"  }
+     ,{ "sameas": "Test_XYZ_PivotView.formUserEmail"   }
+     ,{ "sameas": "Test_XYZ_PivotView.countCorrect"    , "name":"formCountCorrect"    }
+     ,{ "sameas": "Test_XYZ_PivotView.timeMillisTotal" , "name":"formTimeMillisTotal" }
+     ,{ "sameas": "Test_View.testCount"                }
+     ,{ "sameas": "Test_View.answerCountCorrect"       , "name":"testAnswerCountCorrect" }
+     ,{ "sameas": "Test_View.timeMillisAvg"            , "name":"testTimeMillisAvg"      }
+     
+    ]
+  ,"joins": [
+      { "object": "Test_View"
+      , "joinType": "INNER"
+      , "on": [ { "db":"*", "clause":"Test_View.\"type\" = Test_XYZ_PivotView.\"formType\"" }
+              ]
+      }
+    ]
+ ,"formulaColumns":[
+     { "name": "isPassed"
+      ,"type": "INTEGER"
+      ,"formula":[ 
+          "formCountCorrect >= 2"
+        ]
+      ,"title": "Test Passed"
+      ,"description":[
+          "Whether the test was passed or not by answering at least 2 out of the 3 questions."
+        ]
+     }
+    ,{ "name": "tookLongerThanAverage"
+      ,"type": "INTEGER"
+      ,"formula":[ 
+          "formTimeMillisTotal > testTimeMillisAvg"
+        ]
+      ,"title": "Test Took Longer Than Average"
+      ,"description":[
+          "Whether the test took longer that the average time spent across all tests."
+        ]
+     }
+    ,{ "name": "wasChallenging"
+      ,"type": "INTEGER"
+      ,"formula":[ 
+          "    isPassed=1"
+         ,"AND testAnswerCountCorrect < testCount*3/2"
+        ]
+      ,"title": "Test Was Challenging"
+      ,"description":[
+          "Whether the test was challenging in that:<LI>"
+         ,"  <LI>it was passed,</LI>"
+         ,"  <LI>and overall, less than a third of answers across all tests were answered correctly.</LI>"
+         ,"</UL>"
+        ]
+      ,"values":[
+           { "value":"0", "description":"The test was not challenging" }
+          ,{ "value":"1", "description":"The test was challenging" }
+        ]
+     }
+   ]
+ ,"realize":{
+       "primary":{ "columns":["formRefnum"] }
+      ,"foreign":[
+          { "name":"Form" ,  "srcColumns":["formRefnum"    ], "destObject": "Form" }
+         ,{ "name":"User"  , "srcColumns":["formUserRefnum"], "destObject": "User" }
+        ]
+      ,"indices":[
+          { "name":"User", "columns":["formUserRefnum"], "orderBy":["formFillDate desc"] }
+         ,{ "name":"Type", "columns":["formType"      ], "orderBy":["formFillDate desc"] }
+        ]
+    }
+ }
 ```
