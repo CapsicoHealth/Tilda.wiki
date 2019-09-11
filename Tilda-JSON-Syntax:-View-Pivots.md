@@ -410,4 +410,75 @@ What are the tricks?
  * We are pivoting on the last two aggregates:
    * "timeMillisMax" makes sense to have in the final view.
    * The MIN aggregate on "correct" however only makes sense for the pivotting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
- * Finally, in the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
+ * In the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
+ * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
+
+The SQL generated under the covers is more complex than previously only because we are doing more complex things now. Still, it should be somewhat evident:
+```sql
+create or replace view TILDATEST.Test_XYZ_PivotView as 
+with T as (
+-- 'A pivoted view of SAT_01 forms'
+select TILDATEST.Form."refnum" as "formRefnum" -- The primary key for this record
+     , trim(TILDATEST.Form."fillDateTZ") as "formFillDateTZ" -- Generated helper column to hold the time zone ID for 'fillDate'.
+     , TILDATEST.Form."fillDate" as "formFillDate" -- The date the form was filled
+     , TILDATEST.User."refnum" as "formUserRefnum" -- The primary key for this record
+     , TILDATEST.User."email" as "formUserEmail" -- The user's email
+     , TILDATEST.TestAnswer."questionId" as "questionId" -- Question id
+     , count(TILDATEST.TestAnswer."correct") filter(where correct = true) as "countCorrect" -- Whether the answer is correct or not
+     , count(TILDATEST.TestAnswer."correct") filter(where correct = false) as "countIncorrect" -- Whether the answer is correct or not
+     , sum(TILDATEST.TestAnswer."timeMillis") as "timeMillisTotal" -- Time in milliseconds for the time spent answering the question
+     , avg(TILDATEST.TestAnswer."timeMillis") as "timeMillisAvg" -- Time in milliseconds for the time spent answering the question
+     , min(TILDATEST.TestAnswer."timeMillis") as "timeMillisMin" -- Time in milliseconds for the time spent answering the question
+     , max(TILDATEST.TestAnswer."timeMillis") as "timeMillisMax" -- Time in milliseconds for the time spent answering the question
+  from TILDATEST.Form
+     inner join TILDATEST.User on TILDATEST.Form."userRefnum" = TILDATEST.User."refnum"
+     left  join TILDATEST.TestAnswer on TILDATEST.TestAnswer."formRefnum" = TILDATEST.Form."refnum"
+ where (    TILDATEST.Form."type" = 'XYZ'
+        and TILDATEST.Form."deleted" is null
+        and TILDATEST.TestAnswer."deleted" is null
+       )
+   and ( TILDATEST.TestAnswer."questionId" in ('QX', 'QY', 'QZ')
+       )
+ group by 1, 2, 3, 4, 5, 6
+) select "formRefnum" 
+       , "formFillDateTZ" 
+       , "formFillDate" 
+       , "formUserRefnum" 
+       , "formUserEmail" 
+     , SUM("countCorrect") as "countCorrect"
+     , SUM("countIncorrect") as "countIncorrect"
+     , SUM("timeMillisTotal") as "timeMillisTotal"
+     , AVG("timeMillisAvg") as "timeMillisAvg"
+     , MIN("timeMillisMin") as "timeMillisMin"
+     , MAX("timeMillisMax") as "timeMillisMax"
+     , MIN("correct") as "correct"
+     , MIN("correct") filter (where "questionId"= 'QX')  as "QX_correct"
+     , MAX("timeMillisMax") filter (where "questionId"= 'QX')  as "QX_timeMillis"
+     , MIN("correct") filter (where "questionId"= 'QY')  as "QY_correct"
+     , MAX("timeMillisMax") filter (where "questionId"= 'QY')  as "QY_timeMillis"
+     , MIN("correct") filter (where "questionId"= 'QZ')  as "QZ_correct"
+     , MAX("timeMillisMax") filter (where "questionId"= 'QZ')  as "QZ_timeMillis"
+from T
+     group by 1, 2, 3, 4, 5
+;
+
+
+COMMENT ON VIEW TILDATEST.Test_XYZ_PivotView IS E'-- DDL META DATA VERSION 2019-01-09\ncreate or replace view TILDATEST.Test_XYZ_PivotView as \nwith T as ...';
+
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."formRefnum" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."formFillDateTZ" IS E'Generated helper column to hold the time zone ID for ''fillDate''.';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."formFillDate" IS E'The date the form was filled';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."formUserRefnum" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."formUserEmail" IS E'The user''s email';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."countCorrect" IS E'Whether the answer is correct or not';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."countIncorrect" IS E'Whether the answer is correct or not';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."timeMillisTotal" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."timeMillisAvg" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."timeMillisMin" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QX_correct" IS E'Question X (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QX'')';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QY_correct" IS E'Question Y (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QY'')';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QZ_correct" IS E'Question Z (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QZ'')';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QX_timeMillis" IS E'Question X (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QX'')';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QY_timeMillis" IS E'Question Y (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QY'')';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QZ_timeMillis" IS E'Question Z (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QZ'')';
+```
