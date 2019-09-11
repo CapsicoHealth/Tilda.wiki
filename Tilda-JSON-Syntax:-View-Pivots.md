@@ -587,7 +587,7 @@ If you can aggregate it and/or pivot it, you can find all of that out.
 
 :balloon: **NOTE**: You may think that 80 Vs 120 is not such a big deal, but at scale it counts. Most importantly though, you have a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything else, including automated migration and documentation. Migration in particular can be nasty with views since managing depencies can become quite complex and creating migration scripts impractical at scale.
 
-## Realization
+## Realization and Refills
 One issue with Pivot tables, or any complex view for that matter, is that they tend to be slow. So how do we deal with this? View materialization is an answer most databases have implemented. In analytical environments where data may not change all the time, view materialization is a very good answer. If you are not familiar, materializing a view is as if the database dumped the contents of the view into a table. Fully denormalized, and without any joins, accessing that table becomes MUCH faster in MOST cases. At a high level, it's functionally equivalent to doing
 ```sql
 create table X as select * from X_view
@@ -766,7 +766,7 @@ LANGUAGE PLPGSQL;
 
 As usual, the SQL should be pretty self-explanatory, including the Refill function which simply truncates the table, inserts into the table select * from the view, and then runs analyze. In the near future, if incremental processing is specified with the "upsert" element, more complex and different code will be generated.
 
-:balloon: **NOTE**: An interesting problem to solve is about what happens if a view is created over another view that is realized. For example, let's say you have V1 as a simple view that is realized. Then you define V2, use V1, and realize V2. It would be silly to have V2's refill not take advantage of V1's refill. To achieve this, Tilda maintains a separate hierarchy of views which substitute the appropriate realized table when applicable. Those views exist in a separate schema, are used by the refill functions and are maintained/migrated automatically by Tilda. Those views shouldn't be used ever directly.
+:balloon: **NOTE**: An interesting problem to solve is about what happens if a view is created over another view that is realized. For example, let's say you have V1 as a simple view that is realized. Then you define V2, use V1, and realize V2. It would be silly to have V2's refill not take advantage of V1's refill. To achieve this, Tilda maintains a separate hierarchy of views which substitute the appropriate realized table when applicable. Those views exist in a separate schema, are used by the refill functions and are maintained/migrated automatically by Tilda. Those views shouldn't be used ever directly and there are discussions about eliminating them altogether for a simpler implementation.
 ```
 X_View
    TableA
@@ -783,6 +783,28 @@ Y_View
 --> Y_R
      X_Realized
      TableY
-     TableZ     
+     TableZ
 ---> Refill_Y_Realized uses Y_R
 ```
+
+## Formulas
+If you can get simple logic implemented in the database, then you should for a variety of reasons, in particular, centralization of logic and performance. An example of that are alculations you need to be performed on data that can be embedded in views instead of living somewhere else (e.g., application code, ETL logic). Surprisingly, the threshold where such logic beomes to complicated to be managed in the database is pretty high!
+
+Formulas in Tilda are very powerful and offer many advantages:
+ * Package nuggets of calculations as part of a view definition
+ * Centralizes it in the database for reuse across
+ * Removes logic from more complex system such as ETL, APIs or application code
+ * Help from the Tilda compiler in managing complexity including validation and composition.
+ * Self documenation as in, the code is the documentation and the documentation is the code.
+ * Automated migration
+
+Let's expand on the example we started where we collect test data from users. With Test_XYZ_PivotView and Test_View, we would like to implement some additional fun things:
+ * Implement a simple flag whether the user passed the test if they answered at least 2 out of the 3 questions.
+ * Implement a flag whether a user took the test in a time above or below the average time taken by users on average for the test.
+ * Implement a flag whether passing the test is considered challenging if less than half of the users failed.
+
+To do this, we have to do the following:
+  * Join our two views so we can have test-level aggregates to compare with vs individual user tests
+  * Implement a formula to calculate the "isPassed" flag
+  * Implement a formula to calculate the "tookLongerThanAverage"
+  * Implement a formula that reuses "isPassed" to calculate "wasChallenging"
