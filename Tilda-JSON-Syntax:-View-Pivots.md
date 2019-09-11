@@ -599,14 +599,25 @@ Of course, databases provide some automation, and maintenance etc... so that vie
 
 With Tilda, we encourage the creation of views as they are ideal to encapsulate concepts and/or transformations on your data. This is important because Tilda can be used in environments where some ETL (Extract Transform Load) processes are implemented. Tilda IS NOT an ETL tool, but some simpler view-level transformations, formulas and features like Realization, can often lighten the load on the amount of ETL work you may have to do.
 
-    Making liberal use of views is a key aspect of good SQL database design. Views allow you to encapsulate the
-    details of the structure of your tables, which might change as your application evolves, behind consistent
-    interfaces.
-    – PostgreSQL Documentation - Advanced Features - Views
+ >  Making liberal use of views is a key aspect of good SQL database design. Views allow you to encapsulate the
+ >  details of the structure of your tables, which might change as your application evolves, behind consistent
+ >  interfaces.
+ >  – PostgreSQL Documentation - Advanced Features - Views
 
+Tilda has a feature called "Realization" (to make it close to, but different from the term "Materialization") that helps make the process more efficient, especially at scale. It allows to dump the contents of a view into a target table but do this so that:
+ - The semantics of your choice from the underlying tables are "ported" to the target table.
+ - The process can be customized (in limited ways today) to, for example, implement incremental updates which are critical for scalability.
+ - The target table exists implicitly in the Tilda model which makes further views or other contructs possible on top of a performing version of the data.
 
-Tilda has a feature called "Realization" (to make it close to, but different from the term "Materialization") that helps make the process more efficient, especially at scale.
+So let's take our Test_XYZ_PivotView definition and add realization to it:
+``javascript
 
-
-
-
+```
+The fields are:
+ * **name**: blah...
+ * **primary**: blah...
+ * **foreign**: blah...
+ * **indices**: blah...
+ * **upsert**: blah...
+    * **upsertTS**: blah...
+    * **deleteTS**: blah...
