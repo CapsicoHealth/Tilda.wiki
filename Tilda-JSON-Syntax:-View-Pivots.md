@@ -357,7 +357,7 @@ Let's review the new table to capture the data for test results:
 The first thing we want to build is a view to do the pivoting like we did before, but with some extra goodies:
 ```javascript
 ,{ "name": "Test_XYZ_PivotView"
-  ,"description": "A pivoted view of SAT_01 forms"
+  ,"description": "A pivoted view of XYZ forms"
   ,"columns":[
       { "sameas": "Form.refnum"  , "name":"formRefnum"     }
      ,{ "sameas": "Form.fillDate", "name":"formFillDate"   }
@@ -424,7 +424,7 @@ The SQL generated under the covers is more complex than previously only because 
 ```sql
 create or replace view TILDATEST.Test_XYZ_PivotView as 
 with T as (
--- 'A pivoted view of SAT_01 forms'
+-- 'A pivoted view of XYZ forms'
 select TILDATEST.Form."refnum" as "formRefnum" -- The primary key for this record
      , trim(TILDATEST.Form."fillDateTZ") as "formFillDateTZ" -- Generated helper column to hold the time zone ID for 'fillDate'.
      , TILDATEST.Form."fillDate" as "formFillDate" -- The date the form was filled
@@ -497,7 +497,7 @@ Structurally, the view is identical to what we had for the simpler example. The 
 Another interesting view we'd want to create over this data is to aggregate information over all tests:
 ```javascript
  { "name": "Test_View"
-  ,"description": "A pivoted view of SAT_01 forms"
+  ,"description": "A view of aggregate stats over all forms"
   ,"columns":[
       { "sameas": "Form.type"    }
      ,{ "sameas": "Form.refnum"  , "name":"testCount"   , "aggregate":"COUNT", "distinct":true }
@@ -532,7 +532,7 @@ which would generate the following SQL:
 
 ```sql
 create or replace view TILDATEST.Test_View as 
--- 'A pivoted view of SAT_01 forms'
+-- 'A view of aggregate stats over all forms'
 select TILDATEST.Form."type" as "type" -- Form template type
      , count(distinct TILDATEST.Form."refnum") as "testCount" -- The primary key for this record
      , min(TILDATEST.Form."fillDate") as "testFirst" -- The date the form was filled
@@ -555,7 +555,7 @@ select TILDATEST.Form."type" as "type" -- Form template type
 ;
 
 
-COMMENT ON VIEW TILDATEST.Test_View IS E'-- DDL META DATA VERSION 2019-01-09\ncreate or replace view TILDATEST.Test_View as \n-- ''A pivoted view of SAT_01 forms''\nselect TILDATEST.Form."type" as "type" -- Form template type\n     , count(distinct TILDATEST.Form."refnum") as "testCount" -- The primary key for this record\n     , min(TILDATEST.Form."fillDate") as "testFirst" -- The date the form was filled\n     , last(TILDATEST.Form."fillDate") as "testLast" -- The date the form was filled\n     , count(distinct TILDATEST.User."refnum") as "userCount" -- The primary key for this record\n     , count(TILDATEST.TestAnswer."correct") as "answerCount" -- Whether the answer is correct or not\n     , count(TILDATEST.TestAnswer."correct") filter(where correct = true) as "answerCountCorrect" -- Whether the answer is correct or not\n     , count(TILDATEST.TestAnswer."correct") filter(where correct = false) as "answerCountIncorrect" -- Whether the answer is correct or not\n     , sum(TILDATEST.TestAnswer."timeMillis") as "timeMillisTotal" -- Time in milliseconds for the time spent answering the question\n     , avg(TILDATEST.TestAnswer."timeMillis") as "timeMillisAvg" -- Time in milliseconds for the time spent answering the question\n     , min(TILDATEST.TestAnswer."timeMillis") as "timeMillisMin" -- Time in milliseconds for the time spent answering the question\n     , max(TILDATEST.TestAnswer."timeMillis") as "timeMillisMax" -- Time in milliseconds for the time spent answering the question\n  from TILDATEST.Form\n     inner join TILDATEST.User on TILDATEST.Form."userRefnum" = TILDATEST.User."refnum"\n     left  join TILDATEST.TestAnswer on TILDATEST.TestAnswer."formRefnum" = TILDATEST.Form."refnum"\n where (    TILDATEST.Form."deleted" is null\n        and TILDATEST.TestAnswer."deleted" is null\n       )\n     group by 1\n;\n\n';
+COMMENT ON VIEW TILDATEST.Test_View IS E'-- DDL META DATA VERSION 2019-01-09\ncreate or replace view TILDATEST.Test_View as...';
 
 COMMENT ON COLUMN TILDATEST.Test_View."type" IS E'Form template type';
 COMMENT ON COLUMN TILDATEST.Test_View."testCount" IS E'The primary key for this record';
@@ -610,14 +610,14 @@ Tilda has a feature called "Realization" (to make it close to, but different fro
  - The process can be customized (in limited ways today) to, for example, implement incremental updates which are critical for scalability.
  - The target table exists implicitly in the Tilda model which makes further views or other contructs possible on top of a performing version of the data.
 
-So let's take our Test_XYZ_PivotView definition and add realization to it:
+The process of realizing a view is called a "refill". So let's take our Test_XYZ_PivotView definition and add realization to it:
  - We have one row per Form, so formRefnum is the grain for this table and can be made its PK
  - We can create indices over users as well
  - We can re-declare all the relevant FK
 
 ```javascript
 ,{ "name": "Test_XYZ_PivotView"
-  ,"description": "A pivoted view of SAT_01 forms"
+  ,"description": "A pivoted view of XYZ forms"
   ,"columns":[
       { "sameas": "Form.refnum"  , "name":"formRefnum"     }
      ,{ "sameas": "Form.type"    , "name":"formType"       }
@@ -678,10 +678,113 @@ The fields are:
 
 :balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work, could look up their corresponding view without having to look at docs. On the other hand, we faced a few scenarios where the target table was intended for users outside of our group who dictated the names of the tables they wanted to look at. One way would have been to simple create a .* view over the realized table, but that seemed like a weird thing to do (i.e., a view generates a table which we then re-wrap into a view). In the end, too many customers of the data we were preparing requested that feature.
 
-:balloon: **NOTE**: The "upsert" feature is still being worked on with no ETA as of Sept 2019. The information above is therefore tentative and will be updated when the feature lands. In the meantime, Realization processes the entire data from the View and is therefore not incremental.
+:balloon: **NOTE**: The "upsert" feature is still being worked on with no ETA as of Sept 2019. The information above is therefore tentative and will be updated when the feature lands. In the meantime, Realization processes, i.e. Refills, go over the entire data from the View and is therefore not incremental.
   * **THIS IS RECOGNIZED AS AN ISSUE AND A KEY FEATURE TO MAKE REALIZATION TRULY SCALABLE**.
   * In the project mentioned above, we pivotted 590 columns over 500K assessments and 140M question/answers for the [[OASIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] spec.
     * That pivotting view took about 15mn to realize nightly on a system with 32GB memory, 16 cores and SSDs.
     * Postgres is also quite efficient with views so we are able to realize multiple pivot tables concurrently: The HIS, OASIS, ICC and Physical Assessment example mentioned above above concurrently take under 20mn altogether, which was very acceptable for this project where the ETL is run nightly.
     * A prototype implementation of the upsert version of realization takes < 1mn assuming about 2.5K assessments are created every day, 7.5K are modified, and low 100's are deleted.
+
+The realization will create and maintain 2 assets:
+- A definition for a new table both for the database, as well as in-memory for the application (as if you had manually created such a table in the Tilda JSON). In this case, we didn't specify a name, so the table is named automatically to Test_XYZ_Realized.
+- A database function to do the "refill" (i.e., realize the view): Refill_Test_XYZ_Realized().
+
+```sql
+create table if not exists TILDATEST.Test_XYZ_Realized -- Realized table for view TILDATEST.Test_XYZ_PivotView: A pivoted view of XYZ forms
+ (  "formRefnum"       bigint            not null   -- The primary key for this record (from TILDATEST.Test_XYZ_PivotView.formRefnum)
+  , "formType"         varchar(40)                  -- Form template type (from TILDATEST.Test_XYZ_PivotView.formType)
+  , "formFillDateTZ"   varchar(10)                  -- Generated helper column to hold the time zone ID for 'formFillDate'. (from TILDATEST.Test_XYZ_PivotView.formFillDateTZ)
+  , "formFillDate"     timestamptz                  -- The date the form was filled (from TILDATEST.Test_XYZ_PivotView.formFillDate)
+  , "formUserRefnum"   bigint                       -- The primary key for this record (from TILDATEST.Test_XYZ_PivotView.formUserRefnum)
+  , "formUserEmail"    varchar(255)                 -- The user's email (from TILDATEST.Test_XYZ_PivotView.formUserEmail)
+  , "countCorrect"     bigint                       -- Whether the answer is correct or not (from TILDATEST.Test_XYZ_PivotView.countCorrect)
+  , "countIncorrect"   bigint                       -- Whether the answer is correct or not (from TILDATEST.Test_XYZ_PivotView.countIncorrect)
+  , "timeMillisTotal"  bigint                       -- Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisTotal)
+  , "timeMillisAvg"    double precision             -- Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisAvg)
+  , "timeMillisMin"    integer                      -- Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisMin)
+  , "QX_correct"       boolean                      -- Question X (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId='QX') (from TILDATEST.Test_XYZ_PivotView.QX_correct)
+  , "QX_timeMillis"    integer                      -- Question X (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId='QX') (from TILDATEST.Test_XYZ_PivotView.QX_timeMillis)
+  , "QY_correct"       boolean                      -- Question Y (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId='QY') (from TILDATEST.Test_XYZ_PivotView.QY_correct)
+  , "QY_timeMillis"    integer                      -- Question Y (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId='QY') (from TILDATEST.Test_XYZ_PivotView.QY_timeMillis)
+  , "QZ_correct"       boolean                      -- Question Z (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId='QZ') (from TILDATEST.Test_XYZ_PivotView.QZ_correct)
+  , "QZ_timeMillis"    integer                      -- Question Z (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId='QZ') (from TILDATEST.Test_XYZ_PivotView.QZ_timeMillis)
+  , PRIMARY KEY("formRefnum")
+  , CONSTRAINT fk_Test_XYZ_Realized_Form FOREIGN KEY ("formRefnum") REFERENCES TILDATEST.Form ON DELETE restrict ON UPDATE cascade
+  , CONSTRAINT fk_Test_XYZ_Realized_User FOREIGN KEY ("formUserRefnum") REFERENCES TILDATEST.User ON DELETE restrict ON UPDATE cascade
+ );
+COMMENT ON TABLE TILDATEST.Test_XYZ_Realized IS E'Realized table for view TILDATEST.Test_XYZ_PivotView: A pivoted view of XYZ forms';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formRefnum" IS E'The primary key for this record (from TILDATEST.Test_XYZ_PivotView.formRefnum)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formType" IS E'Form template type (from TILDATEST.Test_XYZ_PivotView.formType)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formFillDateTZ" IS E'Generated helper column to hold the time zone ID for ''formFillDate''. (from TILDATEST.Test_XYZ_PivotView.formFillDateTZ)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formFillDate" IS E'The date the form was filled (from TILDATEST.Test_XYZ_PivotView.formFillDate)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formUserRefnum" IS E'The primary key for this record (from TILDATEST.Test_XYZ_PivotView.formUserRefnum)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."formUserEmail" IS E'The user''s email (from TILDATEST.Test_XYZ_PivotView.formUserEmail)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."countCorrect" IS E'Whether the answer is correct or not (from TILDATEST.Test_XYZ_PivotView.countCorrect)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."countIncorrect" IS E'Whether the answer is correct or not (from TILDATEST.Test_XYZ_PivotView.countIncorrect)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."timeMillisTotal" IS E'Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisTotal)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."timeMillisAvg" IS E'Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisAvg)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."timeMillisMin" IS E'Time in milliseconds for the time spent answering the question (from TILDATEST.Test_XYZ_PivotView.timeMillisMin)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QX_correct" IS E'Question X (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QX'') (from TILDATEST.Test_XYZ_PivotView.QX_correct)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QX_timeMillis" IS E'Question X (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QX'') (from TILDATEST.Test_XYZ_PivotView.QX_timeMillis)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QY_correct" IS E'Question Y (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QY'') (from TILDATEST.Test_XYZ_PivotView.QY_correct)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QY_timeMillis" IS E'Question Y (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QY'') (from TILDATEST.Test_XYZ_PivotView.QY_timeMillis)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QZ_correct" IS E'Question Z (pivot of MIN(TILDATEST.TestAnswer.correct) on TILDATEST.TestAnswer.questionId=''QZ'') (from TILDATEST.Test_XYZ_PivotView.QZ_correct)';
+COMMENT ON COLUMN TILDATEST.Test_XYZ_Realized."QZ_timeMillis" IS E'Question Z (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QZ'') (from TILDATEST.Test_XYZ_PivotView.QZ_timeMillis)';
+CREATE INDEX IF NOT EXISTS Test_XYZ_Realized_User ON TILDATEST.Test_XYZ_Realized ("formUserRefnum", "formFillDate" DESC);
+CREATE INDEX IF NOT EXISTS Test_XYZ_Realized_Type ON TILDATEST.Test_XYZ_Realized ("formType", "formFillDate" DESC);
+
+
+DROP FUNCTION IF EXISTS TILDATEST.Refill_Test_XYZ_Realized();
+CREATE OR REPLACE FUNCTION TILDATEST.Refill_Test_XYZ_Realized()
+ RETURNS boolean AS $$
+BEGIN
+  TRUNCATE TILDATEST.Test_XYZ_Realized;
+  INSERT INTO TILDATEST.Test_XYZ_Realized ("formRefnum", "formType", "formFillDateTZ", "formFillDate", "formUserRefnum", "formUserEmail", "countCorrect", "countIncorrect", "timeMillisTotal", "timeMillisAvg", "timeMillisMin", "QX_correct", "QX_timeMillis", "QY_correct", "QY_timeMillis", "QZ_correct", "QZ_timeMillis")
+     SELECT /*genRealizedColumnList*/"formRefnum" -- COLUMN
+          ,"formType" -- COLUMN
+          ,"formFillDateTZ" -- COLUMN
+          ,"formFillDate" -- COLUMN
+          ,"formUserRefnum" -- COLUMN
+          ,"formUserEmail" -- COLUMN
+          ,"countCorrect" -- COLUMN
+          ,"countIncorrect" -- COLUMN
+          ,"timeMillisTotal" -- COLUMN
+          ,"timeMillisAvg" -- COLUMN
+          ,"timeMillisMin" -- COLUMN
+          , "QX_correct" -- PIVOT COLUMN
+          , "QX_timeMillis" -- PIVOT COLUMN
+          , "QY_correct" -- PIVOT COLUMN
+          , "QY_timeMillis" -- PIVOT COLUMN
+          , "QZ_correct" -- PIVOT COLUMN
+          , "QZ_timeMillis" -- PIVOT COLUMN
+     FROM TILDATEST.Test_XYZ_PivotView;
+  ANALYZE TILDATEST.Test_XYZ_Realized;
+  return true;
+END; $$
+LANGUAGE PLPGSQL;
+```
+
+As usual, the SQL should be pretty self-explanatory, including the Refill function which simply truncates the table, inserts into the table select * from the view, and then runs analyze. In the near future, if incremental processing is specified with the "upsert" element, more complex and different code will be generated.
+
+:balloon: **NOTE**: An interesting problem to solve is about what happens if a view is created over another view that is realized. For example, let's say you have V1 as a simple view that is realized. Then you define V2, use V1, and realize V2. It would be silly to have V2's refill not take advantage of V1's refill. To achieve this, Tilda maintains a separate hierarchy of views which substitute the appropriate realized table when applicable.
+```
+X_View
+   TableA
+   TableB
+   TableC
+--> X_Realized
+--> Refill_X_Realizes uses X_View
+
+Y_View
+   X_View
+   TableY
+   TableZ
+--> Y_Realized
+--> Y_R
+     X_Realized
+     TableY
+     TableZ     
+---> Refill_Y_Realized uses Y_R
+```
+
 
