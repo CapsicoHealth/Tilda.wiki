@@ -414,6 +414,7 @@ What are the tricks?
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
 
 The results from that view would look like:
+
 |formRefnum|formFillDate|formUserRefnum|formUserEmail|countCorrect|countIncorrect|timeMillisTotal|timeMillisAvg|timeMillisMin|timeMillisMax|QX_correct|QX_timeMillis|QY_correct|QY_timeMillis|QZ_correct|QZ_timeMillis|
 |---|----------|------|----------|--|-|-----|----|----|----|-----|-------------|----------|-------------|----------|-------------|
 |111|2019-09-03|543567|a@some.com|3|0|30000|10000  |5000|15000|1|5000|1|10000|1|15000|
