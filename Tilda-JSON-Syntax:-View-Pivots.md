@@ -1012,7 +1012,7 @@ Let's do that for completeness here... Both Test_XYZ_PivotView and Test_View are
 
 Test_XYZ_PivotView and Test_XYZ_Analytics_View are similar in that they share the same grain (formRefnum) and similar columns (userRefnum...). As such, their realize sections are pretty much identical. As for Test_View, it's a fairly simple construct (akin to a Fact table in a data warehouse) where we accumulated some measures per form type, so the realize section is trivial.
 
-Finally, as discussed previously, something interesting happens when you layer multiple views that are realized: a parallel hierarchy is created of equivalent views that go against their realized dependencies.
+Finally, as discussed previously, something interesting happens when you layer multiple views that are realized: a parallel hierarchy is created of equivalent views that go against their realized dependencies. Since Test_XYZ_Analytics_View is (1) realized and (2) reuses other realized views, a _R parallel view will be generated:
 ```sql
 create or replace view TILDATMP.TILDATEST_Test_XYZ_Analytics_View_R as 
 select /*DoFormulasSuperView*/
