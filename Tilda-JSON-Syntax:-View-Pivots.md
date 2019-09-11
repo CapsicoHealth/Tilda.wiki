@@ -413,6 +413,7 @@ What are the tricks?
  * In the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
 
+
 The SQL generated under the covers is more complex than previously only because we are doing more complex things now. Still, it should be somewhat evident:
 ```sql
 create or replace view TILDATEST.Test_XYZ_PivotView as 
@@ -482,3 +483,7 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QX_timeMillis" IS E'Question X (
 COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QY_timeMillis" IS E'Question Y (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QY'')';
 COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QZ_timeMillis" IS E'Question Z (pivot of MAX(TILDATEST.TestAnswer.timeMillis) on TILDATEST.TestAnswer.questionId=''QZ'')';
 ```
+
+Structurally, the view is identical to what we had for the simpler example. The main differences are due to the fact thay we are using more varried aggregates:
+ * Understand that in the first layer of the view (the CTE), the aggregates only execute over a single value since we have a single row per question in the data source.
+ * The framework is smart enough to now for example that if we did a COUNT in the CTE, we should to a SUM in the final view.
