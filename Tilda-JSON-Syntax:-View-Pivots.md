@@ -571,4 +571,42 @@ COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMin" IS E'Time in milliseconds 
 COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMax" IS E'Time in milliseconds for the time spent answering the question';
 ```
 
-That example is much simpler than the previous Pivot example but highlights again the simplicity of defining what you want and letting Tilda do the rest. Of course, this is a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything lse, including automated migration and documentation.
+That example is much simpler than the previous Pivot example but highlights again the simplicity of defining what you want and letting Tilda do the rest.
+
+As an exercise to the reader, you can do a lot of creative work here in terms of analytics, for example:
+ - What are the easiest and most difficult questions in terms of the number of correct answers overall?
+ - What are the questions people spend the most or least amount of time on?
+ - What are the most and least poopular tests in terms of the number of times they were taken?
+ - Who are the users who took the most tests?
+ - Who are the users who took tests more than once?
+ - Which tests are taken most often by the same users?
+
+If you can aggregate it and/or pivot it, you can find all of that out.
+
+:balloon: **NOTE**: By the way, that extra Tilda JSON markup for TestAnswer, Test_XYZ_PivotView and Test_View added an extra 80 lines. That generated an extra 130 lines of SQL and comments. Of course, we are focusing on the SQL/Schema management aspects of Tilda and under the covers, many more assets such as Java, JavaScript and documentation is generated as we'll see in a follow up tutorial.
+
+:balloon: **NOTE**: You may think that 80 Vs 120 is not such a big deal, but at scale it counts. Most importantly though, you have a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything else, including automated migration and documentation. Migration in particular can be nasty with views since managing depencies can become quite complex and creating migration scripts impractical at scale.
+
+## Realization
+One issue with Pivot tables, or any complex view for that matter, is that they tend to be slow. So how do we deal with this? View materialization is an answer most databases have implemented. In analytical environments where data may not change all the time, view materialization is a very good answer. If you are not familiar, materializing a view is as if the database dumped the contents of the view into a table. Fully denormalized, and without any joins, accessing that table becomes MUCH faster in MOST cases. At a high level, it's functionally equivalent to doing
+```sql
+create table X as select * from X_view
+```
+Of course, databases provide some automation, and maintenance etc... so that view materialization is often better than the quick and dirty SQL above. However, is some analytical cases, it might not be the best answer:
+ * A view ay be rather complex and refreshing the materialized table under the covers may not be trivial, sometimes requiring the entire view to be recomputed.
+ * The resulting underlying table loses many of the semantics from the tables that made up the view such as foreign keys, indices and so on.
+ * Sometimes, you know the data better and could do a materialization better.
+
+With Tilda, we encourage the creation of views as they are ideal to encapsulate concepts and/or transformations on your data. This is important because Tilda can be used in environments where some ETL (Extract Transform Load) processes are implemented. Tilda IS NOT an ETL tool, but some simpler view-level transformations, formulas and features like Realization, can often lighten the load on the amount of ETL work you may have to do.
+
+    Making liberal use of views is a key aspect of good SQL database design. Views allow you to encapsulate the
+    details of the structure of your tables, which might change as your application evolves, behind consistent
+    interfaces.
+    – PostgreSQL Documentation - Advanced Features - Views
+
+
+Tilda has a feature called "Realization" (to make it close to, but different from the term "Materialization") that helps make the process more efficient, especially at scale.
+
+
+
+
