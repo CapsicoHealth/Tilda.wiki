@@ -15,6 +15,7 @@ In most cases, Tilda will be able to automatically deduce which joins are needed
           , "on": [ { "db":"*", "clause":"Visit.\"patientRefnum\" = Patient.\"refnum\"" }
                   ]
           }
+        ]
 ```
 
 The main fields are:
