@@ -588,7 +588,7 @@ If you can aggregate it and/or pivot it, you can find all of that out.
 :balloon: **NOTE**: You may think that 80 Vs 120 is not such a big deal, but at scale it counts. Most importantly though, you have a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything else, including automated migration and documentation. Migration in particular can be nasty with views since managing depencies can become quite complex and creating migration scripts impractical at scale.
 
 ## Realization and Refills
-One issue with Pivot tables, or any complex view for that matter, is that they tend to be slow. So how do we deal with this? View materialization is an answer most databases have implemented. In analytical environments where data may not change all the time, view materialization is a very good answer. If you are not familiar, materializing a view is as if the database dumped the contents of the view into a table. Fully denormalized, and without any joins, accessing that table becomes MUCH faster in MOST cases. At a high level, it's functionally equivalent to doing
+One issue with Pivot tables, or any complex view for that matter, is that they tend to be slow if you are dealing with more complex joins and millions of records. So how do we deal with this? View materialization is an answer most databases have implemented. In analytical environments where data may not change all the time, view materialization is a very good answer. If you are not familiar, materializing a view is as if the database dumped the contents of the view into a table. Fully denormalized, and without any joins, accessing that table becomes MUCH faster in MOST cases. At a high level, it's functionally equivalent to doing
 ```sql
 create table X as select * from X_view
 ```
@@ -894,3 +894,8 @@ The elements are:
   * **description**: The mandatory array of strings for a possibly multi-line description of the formula.
   * **values**: An optional list of values defining the expected outcomes of the formula if enumerated, i.e., a count for example is a value, but a flag often is null, 0 or 1, which means its values are explicitly enumated. This is optional and is used to support documentation where a formula's possible values can be enumerated.
 
+:balloon: **NOTE**: A formula's description can include HTML tags for formatting in the final generated HTML documentation. Tilda doesn't check if that HTML is valid or not.
+
+:balloon: **NOTE**: A formula's implementation is not explicitly checked by Tilda at build-time (during Gen) since it's open to any syntax supported by the underlying database. As such, it is only checked during Migration when the formula is incorporated into the view and the view is declared in the database. Tilda defines a few common database utility functions (see [[Common Helper Database Functions|Tilda Common Helper Database Functions]]).
+
+:balloon: **NOTE**: Most formulas we have seen
