@@ -602,6 +602,7 @@ With Tilda, we encourage the creation of views as they are ideal to encapsulate 
  >  Making liberal use of views is a key aspect of good SQL database design. Views allow you to encapsulate the
  >  details of the structure of your tables, which might change as your application evolves, behind consistent
  >  interfaces.
+ >
  >  – PostgreSQL Documentation - Advanced Features - Views
 
 Tilda has a feature called "Realization" (to make it close to, but different from the term "Materialization") that helps make the process more efficient, especially at scale. It allows to dump the contents of a view into a target table but do this so that:
