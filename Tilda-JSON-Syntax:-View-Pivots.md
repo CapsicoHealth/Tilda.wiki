@@ -487,3 +487,82 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_PivotView."QZ_timeMillis" IS E'Question Z (
 Structurally, the view is identical to what we had for the simpler example. The main differences are due to the fact thay we are using more varried aggregates:
  * Understand that in the first layer of the view (the CTE), the aggregates only execute over a single value since we have a single row per question in the data source.
  * The framework is smart enough to now for example that if we did a COUNT in the CTE, we should to a SUM in the final view.
+
+Another interesting view we'd want to create over this data is to aggregate information over all tests:
+```javascript
+ { "name": "Test_View"
+  ,"description": "A pivoted view of SAT_01 forms"
+  ,"columns":[
+      { "sameas": "Form.type"    }
+     ,{ "sameas": "Form.refnum"  , "name":"testCount"   , "aggregate":"COUNT", "distinct":true }
+     ,{ "sameas": "Form.fillDate", "name":"testFirst"   , "aggregate":"MIN"   }
+     ,{ "sameas": "Form.fillDate", "name":"testLast"    , "aggregate":"LAST"  }
+     ,{ "sameas": "User.refnum"  , "name":"userCount"   , "aggregate":"COUNT", "distinct":true }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCount"          , "aggregate":"COUNT"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCountCorrect"   , "aggregate":"COUNT", "filter":"correct = true"   }
+     ,{ "sameas": "TestAnswer.correct"   , "name":"answerCountIncorrect" , "aggregate":"COUNT", "filter":"correct = false"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisTotal", "aggregate":"SUM"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisAvg"  , "aggregate":"AVG"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMin"  , "aggregate":"MIN"  }
+     ,{ "sameas": "TestAnswer.timeMillis", "name":"timeMillisMax"  , "aggregate":"MAX"  }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Look at all forms and answers that have not been deleted."
+                    ]
+    }
+ }      
+```
+To note:
+  * We use "distinct" for the counts of forms and users since the data this view encompasses has a grain down to a single question/answer row.
+  * The COUNT on "correct" to count the total number of answers may seem counter intuitive, but COUNT(someCol) is the same as count(*) if that column has no null values. We could as easily have sone a COUNT on FormAnswer.refnum which would have been more intuitive, but not serve as a good example for a common trick.
+```javascript
+  ,{ "sameas": "TestAnswer.refnum"    , "name":"answerCount"          , "aggregate":"COUNT"   }
+```
+
+which would generate the following SQL:
+
+```sql
+create or replace view TILDATEST.Test_View as 
+-- 'A pivoted view of SAT_01 forms'
+select TILDATEST.Form."type" as "type" -- Form template type
+     , count(distinct TILDATEST.Form."refnum") as "testCount" -- The primary key for this record
+     , min(TILDATEST.Form."fillDate") as "testFirst" -- The date the form was filled
+     , last(TILDATEST.Form."fillDate") as "testLast" -- The date the form was filled
+     , count(distinct TILDATEST.User."refnum") as "userCount" -- The primary key for this record
+     , count(TILDATEST.TestAnswer."correct") as "answerCount" -- Whether the answer is correct or not
+     , count(TILDATEST.TestAnswer."correct") filter(where correct = true) as "answerCountCorrect" -- Whether the answer is correct or not
+     , count(TILDATEST.TestAnswer."correct") filter(where correct = false) as "answerCountIncorrect" -- Whether the answer is correct or not
+     , sum(TILDATEST.TestAnswer."timeMillis") as "timeMillisTotal" -- Time in milliseconds for the time spent answering the question
+     , avg(TILDATEST.TestAnswer."timeMillis") as "timeMillisAvg" -- Time in milliseconds for the time spent answering the question
+     , min(TILDATEST.TestAnswer."timeMillis") as "timeMillisMin" -- Time in milliseconds for the time spent answering the question
+     , max(TILDATEST.TestAnswer."timeMillis") as "timeMillisMax" -- Time in milliseconds for the time spent answering the question
+  from TILDATEST.Form
+     inner join TILDATEST.User on TILDATEST.Form."userRefnum" = TILDATEST.User."refnum"
+     left  join TILDATEST.TestAnswer on TILDATEST.TestAnswer."formRefnum" = TILDATEST.Form."refnum"
+ where (    TILDATEST.Form."deleted" is null
+        and TILDATEST.TestAnswer."deleted" is null
+       )
+     group by 1
+;
+
+
+COMMENT ON VIEW TILDATEST.Test_View IS E'-- DDL META DATA VERSION 2019-01-09\ncreate or replace view TILDATEST.Test_View as \n-- ''A pivoted view of SAT_01 forms''\nselect TILDATEST.Form."type" as "type" -- Form template type\n     , count(distinct TILDATEST.Form."refnum") as "testCount" -- The primary key for this record\n     , min(TILDATEST.Form."fillDate") as "testFirst" -- The date the form was filled\n     , last(TILDATEST.Form."fillDate") as "testLast" -- The date the form was filled\n     , count(distinct TILDATEST.User."refnum") as "userCount" -- The primary key for this record\n     , count(TILDATEST.TestAnswer."correct") as "answerCount" -- Whether the answer is correct or not\n     , count(TILDATEST.TestAnswer."correct") filter(where correct = true) as "answerCountCorrect" -- Whether the answer is correct or not\n     , count(TILDATEST.TestAnswer."correct") filter(where correct = false) as "answerCountIncorrect" -- Whether the answer is correct or not\n     , sum(TILDATEST.TestAnswer."timeMillis") as "timeMillisTotal" -- Time in milliseconds for the time spent answering the question\n     , avg(TILDATEST.TestAnswer."timeMillis") as "timeMillisAvg" -- Time in milliseconds for the time spent answering the question\n     , min(TILDATEST.TestAnswer."timeMillis") as "timeMillisMin" -- Time in milliseconds for the time spent answering the question\n     , max(TILDATEST.TestAnswer."timeMillis") as "timeMillisMax" -- Time in milliseconds for the time spent answering the question\n  from TILDATEST.Form\n     inner join TILDATEST.User on TILDATEST.Form."userRefnum" = TILDATEST.User."refnum"\n     left  join TILDATEST.TestAnswer on TILDATEST.TestAnswer."formRefnum" = TILDATEST.Form."refnum"\n where (    TILDATEST.Form."deleted" is null\n        and TILDATEST.TestAnswer."deleted" is null\n       )\n     group by 1\n;\n\n';
+
+COMMENT ON COLUMN TILDATEST.Test_View."type" IS E'Form template type';
+COMMENT ON COLUMN TILDATEST.Test_View."testCount" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.Test_View."testFirst" IS E'The date the form was filled';
+COMMENT ON COLUMN TILDATEST.Test_View."testLast" IS E'The date the form was filled';
+COMMENT ON COLUMN TILDATEST.Test_View."userCount" IS E'The primary key for this record';
+COMMENT ON COLUMN TILDATEST.Test_View."answerCount" IS E'Whether the answer is correct or not';
+COMMENT ON COLUMN TILDATEST.Test_View."answerCountCorrect" IS E'Whether the answer is correct or not';
+COMMENT ON COLUMN TILDATEST.Test_View."answerCountIncorrect" IS E'Whether the answer is correct or not';
+COMMENT ON COLUMN TILDATEST.Test_View."timeMillisTotal" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_View."timeMillisAvg" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMin" IS E'Time in milliseconds for the time spent answering the question';
+COMMENT ON COLUMN TILDATEST.Test_View."timeMillisMax" IS E'Time in milliseconds for the time spent answering the question';
+```
+
+That example is much simpler than the previous Pivot example but highlights again the simplicity of defining what you want and letting Tilda do the rest. Of course, this is a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything lse, including automated migration and documentation.
