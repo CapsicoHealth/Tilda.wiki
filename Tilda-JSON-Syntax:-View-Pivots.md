@@ -680,7 +680,8 @@ The fields are:
 
 :balloon: **NOTE**: The "upsert" feature is still being worked on with no ETA. The information above is tentative at this time and will be updated when needed. In the meantime, Realization processes the entire data from the View and is therefore not incremental.
   * **THIS IS RECOGNIZED AS AN ISSUE AND A KEY FEATURE TO MAKE REALIZATION TRULY SCALABLE**.
-  * We have dealt with the examples above and in particular, the [[OASIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] case where we pivotted 590 columns over 500K assessments and 140M question/answers.
-  * That pivotting view takes about 15mn to realize on a system with 32GB memory, 16 cores and SSDs.
-  * A prototype implementation of the upsert version of realization takes < 1mn assuming about 2.5K assessments are created every day, 7.5K are modified, and low 100's are deleted.
+  * In the project mentioned above, we pivotted 590 columns over 500K assessments and 140M question/answers for the [[OASIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] spec.
+    * That pivotting view took about 15mn to realize nightly on a system with 32GB memory, 16 cores and SSDs.
+    * Postgres is also quite efficient with views so we are able to realize multiple pivot tables concurrently: The HIS, OASIS, ICC and Physical Assessment example mentioned above above concurrently take under 20mn altogether, which was very acceptable for this project where the ETL is run nightly.
+    * A prototype implementation of the upsert version of realization takes < 1mn assuming about 2.5K assessments are created every day, 7.5K are modified, and low 100's are deleted.
 
