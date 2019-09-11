@@ -610,14 +610,28 @@ Tilda has a feature called "Realization" (to make it close to, but different fro
  - The target table exists implicitly in the Tilda model which makes further views or other contructs possible on top of a performing version of the data.
 
 So let's take our Test_XYZ_PivotView definition and add realization to it:
-``javascript
+ - We have one row per Form, so formRefnum is the grain for this table and can be made its PK
+ - We can create indices over users as well
+ - We can re-declare all the relevant FK
+
+```javascript
 
 ```
+
 The fields are:
- * **name**: blah...
- * **primary**: blah...
- * **foreign**: blah...
- * **indices**: blah...
- * **upsert**: blah...
-    * **upsertTS**: blah...
-    * **deleteTS**: blah...
+ * **name**: An optional name for the target table. If not provided, the name of the view will be used where the "View" or "PivotView" suffixes will be replaced by "Realized".
+ * **primary**: Defines a primary key, if applicable. 
+ * **foreign**: Defines one or more foreign keys, if applicable. 
+ * **indices**: Defines one or more indices, if applicable. 
+ * **upsert**: Define the columns used for tracking the last time data was touched or deleted in order to support incremental realization.
+    * **upsertTS**: One or more timestamp columns (LEAST will be used) that would indicate data has been updated.
+    * **deleteTS**: A timestamp columns that would indicate data has been marked for deletion.
+
+:balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work, could look up their corresponding view without having to look at docs. On the other hand, we faced a few scenarios where the target table was intended for users outside of our group who dictated the names of the tables they wanted to look at. One way would have been to simple create a .* view over the realized table, but that seemed like a weird thing to do (i.e., a view generates a table which we then re-wrap into a view). In the end, too many customers of the data we were preparing requested that feature.
+
+:balloon: **NOTE**: The "upsert" feature is still being worked on with no ETA. The information above is tentative at this time and will be updated when needed. In the meantime, Realization processes the entire data from the View and is therefore not incremental.
+  * **THIS IS RECOGNIZED AS AN ISSUE AND A KEY FEATURE TO MAKE REALIZATION TRULY SCALABLE**.
+  * We have dealt with the examples above and in particular, the [[OASIS|https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/HomeHealthQualityInits/Downloads/draft-OASIS-D-Guidance-Manual-7-2-2018.pdf]] case where we pivotted 590 columns over 500K assessments and 140M question/answers.
+  * That pivotting view takes about 15mn to realize on a system with 32GB memory, 16 cores and SSDs.
+  * A prototype implementation of the upsert version of realization takes < 1mn assuming about 2.5K assessments are created every day, 7.5K are modified, and low 100's are deleted.
+
