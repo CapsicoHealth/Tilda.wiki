@@ -10,6 +10,7 @@ Objects are defined as follows:
  ,"occ":true
  ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
  ,"lc":"NORMAL"
+ ,"tenantInit":true|false
  ,"description": "blah blah"
  ,"columns":[
    ],
@@ -36,6 +37,7 @@ The fields are:
   * **NORMAL**: expecting to be able to read, write and delete any row.
   * **READONLY**: the table behaves like a view with read-only capabilities.
   * **WORM**: Write-Once-Read-Many, the table can be written to, but rows cannot be updated or deleted.
+* **tenantInit**: optional, false by default, indicating whether initialization logic provided by the application should be run only once (false), or once per tenant (true).
 * **description**: HTML-based description field to document the table. This field is mandatory: models must be documented in Tilda.
 * **columns**: a list of column definitions (see next section for details).
 * **primary**: definition of the primary key, if applicable (see next section for details).
