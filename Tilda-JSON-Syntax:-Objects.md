@@ -7,11 +7,14 @@ Objects are essentially mapped to database tables for relational systems, but ov
 Objects are defined as follows:
 ```javascript
 { "name":"Organization"
+ ,"description": "blah blah"
+ ,"cloneAs":[
+      { "name":"xxx", "description":""
+   ]
  ,"occ":true
  ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
  ,"lc":"NORMAL"
  ,"tenantInit":true|false
- ,"description": "blah blah"
  ,"columns":[
    ],
  ,"primary": { "autogen":false, "columns": ["id"] }
@@ -28,6 +31,10 @@ Objects are defined as follows:
 
 The fields are:
 * **name**: the name of the object, mapping effectively to the name of the Table in the database.
+* **description**: HTML-based description field to document the table. This field is mandatory: models must be documented in Tilda.
+* **cloneAs**: an optional array describing the names and descriptions of objects which should be cloned from the one currently being defined.
+  * **name**: the name that will be appended to the main object's name, so that if a main object is called "Organization" and a clone is defined as "xxx", the new cloned object will be called "Organizations_xxx".
+  * **description**: a mandatory description for the cloned object. The placer "?{}" can be used to copy the description of the main object, so that if the main object's description is "blah blah" and the clone defined "?{} - And re-blah", then the cloned object's description will be "blah blah - And re-blah". This is useful to reuse base descriptions, yet customize the final description that is relevant to the cloned object.
 * **occ**: optional, true by default, indicates that the table has automated lice-cycle management with columns such as “created”, “lastUpdated” and “deleted” that will be generated automatically.
 * **mode**: optional, NORMAL by default, indicating how code is generated at the application and database level.
   * **NORMAL**: generates ALL artifacts, at the database level as well as the application level.
@@ -38,7 +45,6 @@ The fields are:
   * **READONLY**: the table behaves like a view with read-only capabilities.
   * **WORM**: Write-Once-Read-Many, the table can be written to, but rows cannot be updated or deleted.
 * **tenantInit**: optional, false by default, indicating whether initialization logic provided by the application should be run only once (false), or once per tenant (true).
-* **description**: HTML-based description field to document the table. This field is mandatory: models must be documented in Tilda.
 * **columns**: a list of column definitions (see next section for details).
 * **primary**: definition of the primary key, if applicable (see next section for details).
 * **foreign**: definition of foreign keys if applicable (see next section for details).
