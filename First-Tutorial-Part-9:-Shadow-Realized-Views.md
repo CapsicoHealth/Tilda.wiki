@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 8\| First Tutorial Part 8: Formulas]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 10 -->\| First Tutorial Part 10: Summary]]|
+
+
 # Realizing All The Views
 
 Last but not least, we always have to think about performance. As you may have noted, we are joining the 2 views together and we have an index on Type for the Form table. So things should be OK. However, we realized Test_XYZ_PivotView but not Test_View nor Test_XYZ_Analytics_View.
@@ -105,3 +110,7 @@ select Refill_Test_Realized();
 select TILDATEST.Refill_Test_XYZ_Analytics_Realized();
 ```
 The order is important in the sense that Test_XYZ and Test must be refilled first before Refill_Test_XYZ_Analytics is refilled. The HTML documentation for each schema will output a dependency graph and an optimal refill order for whatever views you have defined.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 8\| First Tutorial Part 8: Formulas]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 10 -->\| First Tutorial Part 10: Summary]]|
