@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 3\| First Tutorial Part 3: Table Definition]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 5 -->\| First Tutorial Part 5: More Advanced Scenario]]|
+
+
 # Pivot View
 
 Once the base-line tables are defined, the next step is to define the view that will do the pivoting. For our needs, it would look like this:
@@ -150,3 +155,7 @@ As an example of what types of data sets we have looked at in our company, we ha
   * Tilda understands how the view is composed and can intelligently generate more detailed lineage information for pivoted columns.
   * You now have a living, breathing, model. After it's initially deployed, adding that Q5 column will be handled through automated migration during iterative deployment cycles.
   * Finally, with Tilda's [[Realization|Tilda JSON Syntax: View Realization]] feature, such a view can efficiently be written out automatically to a table and maintained as new data is loaded. Automated migration will ensure any updates to the model will be seamless throughout the realization process.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 3\| First Tutorial Part 3: Table Definition]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 5 -->\| First Tutorial Part 5: More Advanced Scenario]]|
