@@ -1,3 +1,7 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 11\| First Tutorial Part 11: One More Thing...]] | [[Main\|Exploring Tilda: A 4-way Path]] | |
+
 # One Last Thing
 
 If you have just been reading this tutorial and not followed through the video, you may have missed a very important aspect of the process: Iteration, the 'I' in Tilda. Every step of the way, we were able to simply migrate the database with our latest changes automatically. This process is scalable in that it effectively removes the process-oriented job of a DBA:
@@ -13,3 +17,6 @@ If you have just been reading this tutorial and not followed through the video, 
 
 No matter what, you still need someone who understands schema design reviewing model changes, but we have seen teams with very junior elements take to Tilda easily and lighten the overall process load from the Architect in terms of updating the model definition and deploying it. As a result, the function of a DBA much less critical.
 
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 11\| First Tutorial Part 11: One More Thing...]] | [[Main\|Exploring Tilda: A 4-way Path]] | |
