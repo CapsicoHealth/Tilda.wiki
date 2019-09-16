@@ -53,6 +53,12 @@ To create a pivoted view, you must:
 
 :balloon: **NOTE**: Pivoting can specify type transformations to make the final data easier to use in many scenarios, including analytics. In most cases, a flat table of question/answers would use a generic VARCHAR/STRING data type to hold answer values. But when pivoting, you may know that answer X is a date, answer Y is text, and answer Z is an integer.
 
+The result should simply look like this:
+|formRefnum|formFillDate|formUserRefnum|formUserEmail|Q1 |Q2 |Q3 |Q4     |
+|----------|------------|--------------|---|---|---|-------|
+|111       |2019-09-03  |543567        |a@a.com|10 |8  |8  |Blah...|
+|222       |2019-09-03  |634568        |b@b.com|9  |7  |7  |Bleh...|
+
 
 The SQL generated under the covers should be somewhat self-evident (T in Tilda stands for Transparent but writing a pivoting query is more complex than a straight view) and look like:
 ```sql
