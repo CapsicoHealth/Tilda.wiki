@@ -6,6 +6,9 @@
 * [[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]
 * [[Exploring Tilda: A 4-way Path|Exploring Tilda: A 4-way Path]]
   * [[An Expanded Beginner's Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
+  * Java Applications
+  * View Patterns
+  * Datamarts
 * [[JSON Syntax|Tilda JSON Syntax]]
   * [[Tilda Naming Convention|Tilda Naming Convention]]
   * [[Tilda Type System|Tilda Type System]]
