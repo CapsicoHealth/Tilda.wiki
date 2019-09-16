@@ -27,8 +27,6 @@ We aim to demonstrate the power of Tilda and highlight through examples what we 
 We recognize that Tilda is a very young project and hope to also demonstrate that the risk of adopting it is low because all its assets are plain SQL and could easily be used in another environment.
 
 
-
-
 # Further Readings
 In this introductory tutorial:
  - We did not delve into the details of the meta-data kept about formulas declared as measures.
@@ -37,3 +35,9 @@ In this introductory tutorial:
  - We did not discuss how the structure of the Tilda JSON definition makes managing model assets easy via versioning (in Git for example) compared to other tools where generated assets are not clean. This is more clearly demonstrated in the video.
  - We did not look at any of the Java code generated and the programming model to access Data through Tilda.
  - We did not look at how Java compiler-driven assists help iterate and refactor models dramatically while keeping a handle on your application code.
+
+
+<-- [[Main|Exploring Tilda: A 4-way Path]]
+
+--> [[Next: Part 2: Basic Scenario|First Tutorial Part 2: Basic Scenario]]
+
