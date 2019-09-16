@@ -1,7 +1,25 @@
 # This Tutorial
-In this tutorial, we'll cover a simple but non trivial set of scenarios and explore about 80% of the functionality provided by Tilda. We will focus on Pivoting and simple Analytics scenarios with a focus on performance, iterative development and transparency of assets generated and managed under the covers.
+In this tutorial, we'll cover a simple but non trivial set of scenarios and explore about 80% of the functionality provided by Tilda. We will focus on Pivoting and simple Analytics scenarios with a focus on performance, iterative development and transparency of assets generated and managed under the covers. We will cover:
+* Defining Tables And Columns
+* Defining Views And Columns
+* Joins
+* Aggregates
+* Pivots
+* Formulas
+* Realization And Refills
 
-We aim to demonstrate  
+We aim to demonstrate the power of Tilda and highlight through examples what we believe are the strongest points of the framework:
+* The 'T' in Tilda stands for 'Transparent' and the SQL assets it generates should be mostly obvious to someone who understands SQL, but not critical in using the framework.
+* The 'I' in Tilda stands for 'Iterative' and the development process supported by the framework encourages an agile approach to model development:
+  * The Migrate utility allows automates many of the tasks that are typically handled by a DBA
+  * Tilda models are living breathing models
+  * The structure of how models are defined in JSON enable much more team concurrency in maintaining the model
+* Tilda is performance-conscious and implements many patterns that can handle large datasets.
+* Tilda is easy to adopt by a junior team of data engineers with modest database skills
+
+We recognize that Tilda is a very young project and hope to also demonstrate that the risk of adopting it is low because all its assets are plain SQL and could easily be used in another environment.
+
+
 
 
 # Further Readings
