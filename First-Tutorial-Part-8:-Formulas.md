@@ -1,3 +1,7 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 7\| First Tutorial Part 7: Realization And Refills]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 9 -->\| First Tutorial Part 9: Shadow Realized Views]]|
+
 # Formulas And Measures
 
 If you can get simple logic implemented in the database, then you should for a variety of reasons, in particular, centralization of logic and performance. An example of that are alculations you need to be performed on data that can be embedded in views instead of living somewhere else (e.g., application code, APIs or ETL logic). Surprisingly, the threshold where such logic becomes too complicated to be managed in the database is pretty high!
@@ -177,3 +181,8 @@ COMMENT ON COLUMN TILDATEST.Test_XYZ_Analytics_View."wasChallenging" IS E'The ca
 Again, this should be straightforward to understand. Each formula is tracked as a view column, and validation, migration and documentation are automated. The only tricks are:
  * The columns used in the formulas, if they match any of the known columns from the tables and subviews used, will be escaped. If you were to embed a subselect for example to another query, you will want to quote identifiers as appropriate.
  * The compiler knows that you can convert a boolean (the type of the expression) to an integer, and since the formula was defined as an Integer, the generated code does that automatically (using Postgres :: type conversation notation).
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 7\| First Tutorial Part 7: Realization And Refills]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 9 -->\| First Tutorial Part 9: Shadow Realized Views]]|
+
