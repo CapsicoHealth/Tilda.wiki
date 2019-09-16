@@ -605,4 +605,4 @@ select TILDATEST.Test_XYZ_Realized."formRefnum" as "formRefnum" -- The primary k
 ;
 ```
 
-This is a non-trivial example with complex pivoting views and interesting analytical measures and performance-oriented constructs. The Tilda JSON definition is 150 lines long and just the SQL assets generated represent 500 lines of SQL you wouldn't want to be managing yourself directly.
+In this tutorial, we covered a non-trivial example with complex pivoting views, interesting analytical measures and performance-oriented constructs. The Tilda JSON definition is 150 lines long and just the SQL assets generated represent 500 lines of SQL you wouldn't want to be managing yourself directly.
