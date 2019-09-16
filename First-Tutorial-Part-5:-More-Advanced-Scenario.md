@@ -24,4 +24,4 @@ Let's first review the new table to capture the data for test results:
  }
 ```
 
-It's similar to the 
+It's similar to the FormAnswer table we defined previously, but with 2 additional fields.
