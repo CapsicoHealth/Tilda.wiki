@@ -8,6 +8,8 @@ In this tutorial, we'll cover a simple but non trivial set of scenarios and expl
 * Formulas
 * Realization And Refills
 
+We expect someone to take about 45mn to get through this 12-parts material, and an accompanying video that shows an actual development session takes between 60 and 90mn to go through.
+
 We aim to demonstrate the power of Tilda and highlight through examples what we believe are the strongest points of the framework:
 * The 'T' in Tilda stands for 'Transparent' and the SQL assets it generates should be mostly obvious to someone who understands SQL, but not critical in using the framework.
 * The 'I' in Tilda stands for 'Iterative' and the development process supported by the framework encourages an agile approach to model development:
