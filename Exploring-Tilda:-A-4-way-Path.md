@@ -5,12 +5,20 @@ Tilda is a broad and comprehensive data framework that can be used in many ways,
 * Data warehouse, formula and Modeling patterns: advanced generative capabilities allows Tilda to be used to generate data access code for complex data consumption, rich formulas that self document, and straight forward and optimized data optimizations.
 
 We will cover each of those, from simple to complex, in separate articles:
-* Scalable Iterative And Transparent Data Model Development
-  * [[Benefits Of The Transparent Model-Driven Approach|Benefits Of The Transparent Model-Driven Approach]]
-  * [[Simple Table Definition|Simple Table Definition]]
-  * [[Simple View Definition|Simple View Definition]]
-  * [[Automated Multi-Tenant Deployments|Automated Multi-Tenant Deployments]]
-  * [[Refactoring And Inheritance Patterns|Refactoring And Inheritance Patterns]]
+* Scalable Iterative And Transparent Data Model Development: An Expanded Beginner's Tutorial
+  * [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach|Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
+  * [[First Tutorial Part 2: Basic Scenario|First Tutorial Part 2: Basic Scenario]]
+  * [[First Tutorial Part 3: Table Definition|First Tutorial Part 3: Table Definition]]
+  * [[First Part 4: Pivot View Definition|First Tutorial Part 4: View Definition]]
+  * [[First Part 5: More Advanced Scenario|First Tutorial Part 5: More Advanced Scenario]]
+  * [[First Tutorial Part 6: Multi-Pivot View Definition|First Tutorial Part 6: Multi-Pivot View Definition]]
+  * [[First Tutorial Part 7: Analytics View Definition|First Tutorial Part 7: Analytics View Definition]]
+  * [[First Tutorial Part 8: Realization And Refills|First Tutorial Part 8: Realization And Refills]]
+  * [[First Tutorial Part 9: Formulas|First Tutorial Part 9: Formulas]]
+  * [[First Tutorial Part 10: Summary|First Tutorial Part 10: Summary]]
+  * [[First Tutorial Part 11: One More Thing...|First Tutorial Part 11: One More Thing...]]
+  * [[First Tutorial Part 12: One Last Thing...|First Tutorial Part 12: One Last Thing...]]
+    * Automated Multi-Tenant Deployments
 * Powerful Secure Web-Oriented Applications
   * [[A Simple Servlet|A Simple Servlet]]
   * [[Factories And Entities For Clean Data Access|Factories And Entities For Clean Data Access]]
@@ -25,4 +33,3 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[Formulas And Measures|Formulas And Measures]]
   * [[Realization|Realization]]
   * [[ETL Integration|ETL Integration]]
-
