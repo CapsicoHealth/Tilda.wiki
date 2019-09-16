@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 9\| First Tutorial Part 9: Shadow Realized Views]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 11 -->\| First Tutorial Part 11: One More Thing...]]|
+
+
 # Wrap Up
 
 In this tutorial, we have explored grosso modo 80% of the functionality of Tilda when it comes to defining tables and views and generating/managing SQL assets. We looked at:
@@ -606,3 +611,7 @@ select TILDATEST.Test_XYZ_Realized."formRefnum" as "formRefnum" -- The primary k
 ```
 
 In this tutorial, we covered a non-trivial example with complex pivoting views, interesting analytical measures and performance-oriented constructs. The Tilda JSON definition is 150 lines long and just the SQL assets generated represent 500 lines of SQL you wouldn't want to be managing yourself directly.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 9\| First Tutorial Part 9: Shadow Realized Views]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 11 -->\| First Tutorial Part 11: One More Thing...]]|
