@@ -1,3 +1,9 @@
+<-- [[Main|Exploring Tilda: A 4-way Path]]
+
+<-- [[Previous: Part 1|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
+
+--> [[Next: Part 3|First Tutorial Part 3: Table Definition]]
+
 # A Survey Application
 
 Let’s start with a simple application that tracks surveys filled by people online. In this tutorial, we initially look at a fictitious satisfaction survey SAT_01 consisting of three questions (Q1 through Q3) with values from 1 to 10 (from least to most satisfied) and one question, Q4, with free form text for comments. The following tables are a very common representation of that data, where formId is a foreign key to another table containing form-level details such as for example, the data the form was entered, the user who entered the form etc...
@@ -30,3 +36,9 @@ Conceptually, the simplest way to think about Pivoting is as rotating your data 
 
 
 This works obviously when you know in advance the columns you want to create. In real life, hopefully, such data is often supported by some meta-data where you know explicitly the questions, types of values and so on. We have worked with some customers where some forms were frequently changed without any thought about versioning, making any type of pivoting, and standardized analytics, hard to achieve. This generally needs to be remediated organizationally.
+
+<-- [[Main|Exploring Tilda: A 4-way Path]]
+
+<-- [[Previous: Part 1|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
+
+--> [[Next: Part 3|First Tutorial Part 3: Table Definition]]
