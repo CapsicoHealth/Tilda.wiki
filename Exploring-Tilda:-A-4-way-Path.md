@@ -25,9 +25,10 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[Simple Custom Queries|Simple Custom Queries]]
   * [[Complex Custom Queries|Complex Custom Queries]]
 * Pushing Boundaries For View Patterns
-  * [[Scalable Pivoting|Scalable Pivoting]]
+  * [[Complex Views| Complex Views]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
   * [[Time Series|Time Series]]
+  * [[Distinct On|Distinct On]]
   * [[Multi Joins|Multi Joins]]
 * Complex Datamart Definitions
   * [[Formulas And Measures|Formulas And Measures]]
