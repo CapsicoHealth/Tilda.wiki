@@ -1,8 +1,6 @@
-<-- [[Main|Exploring Tilda: A 4-way Path]]
 
-<-- [[Previous: Part 1|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
-
---> [[Next: Part 3|First Tutorial Part 3: Table Definition]]
+| :--- | :---: | ---: |
+|<-- [[Previous: Part 1|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] | [[Main|Exploring Tilda: A 4-way Path]] | --> [[Next: Part 3|First Tutorial Part 3: Table Definition]]|
 
 # A Survey Application
 
