@@ -18,7 +18,6 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[First Tutorial Part 10: Summary]]
   * [[First Tutorial Part 11: One More Thing...]]
   * [[First Tutorial Part 12: One Last Thing...]]
-    * Automated Multi-Tenant Deployments
 * Applications
   * [[A Simple Servlet|A Simple Servlet]]
   * [[Factories And Entities|Factories And Entities]]
