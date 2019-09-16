@@ -1,3 +1,7 @@
+<-- [[Main|Exploring Tilda: A 4-way Path]]
+ --> [[Next: Part 2: Basic Scenario|First Tutorial Part 2: Basic Scenario]]
+
+
 # This Tutorial
 In this tutorial, we'll cover a simple but non trivial set of scenarios and explore about 80% of the functionality provided by Tilda. We will focus on Pivoting and simple Analytics scenarios with a focus on performance, iterative development and transparency of assets generated and managed under the covers. We will cover:
 * Defining Tables And Columns
