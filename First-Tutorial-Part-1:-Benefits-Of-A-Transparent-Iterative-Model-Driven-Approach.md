@@ -1,4 +1,4 @@
-||Main|Next|
+|Previous|Main|Next|
 | :--- | :---: | ---: |
 |  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 2 -->\|First Tutorial Part 2: Basic Scenario]]|
 
@@ -37,7 +37,7 @@ In this introductory tutorial:
  - We did not look at how Java compiler-driven assists help iterate and refactor models dramatically while keeping a handle on your application code.
 
 
-||Main|Next|
+|Previous|Main|Next|
 | :--- | :---: | ---: |
 |  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 2 -->\|First Tutorial Part 2: Basic Scenario]]|
 
