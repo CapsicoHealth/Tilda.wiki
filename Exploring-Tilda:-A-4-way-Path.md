@@ -30,7 +30,7 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[Complex Views| Complex Views]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
   * [[Time Series|Time Series]]
-  * [[Distinct On|Distinct On]]
+  * [[Distinct On]]
   * [[Multi Joins|Multi Joins]]
 * Complex Datamart Definitions
   * [[Formulas And Measures|Formulas And Measures]]
