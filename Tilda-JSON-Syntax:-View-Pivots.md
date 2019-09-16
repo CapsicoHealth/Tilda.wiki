@@ -134,7 +134,7 @@ The view definition would look like this:
 So what did we do here? We are generating a view with a single row per form where we want
  * The number of correct answers for each form.
  * The total, avg of 'timeMillis' for each form.
- * Two columns for the 'timeMills' and 'correct' values for each question listed (i.e., X, Y and Z).
+ * Two columns for the 'timeMills' and 'correct' values for each question listed (i.e., A, B...).
 
 What are the tricks?
  * The order of the columns matter.
@@ -148,3 +148,12 @@ What are the tricks?
    * The MIN aggregate on "correct" however only makes sense for the pivotting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
  * In the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
+ * Adding the pivoting for QC and QD should be obvious by adding extra lines in the values section:
+```javascript
+       ,"values":[ { "value":"QA", "description":"Question A" }
+                  ,{ "value":"QB", "description":"Question B" }
+                  ,{ "value":"QC", "description":"Question C" }
+                  ,{ "value":"QD", "description":"Question D" }
+                ]
+```
+
