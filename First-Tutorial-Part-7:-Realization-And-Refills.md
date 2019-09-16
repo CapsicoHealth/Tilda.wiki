@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 6\| First Tutorial Part 6: Multi-Pivot And Analytics Views]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 8 -->\| First Tutorial Part 8: Formulas]]|
+
+
 # Flat Datamarts and Performance
 
 One issue with Pivot tables, or any complex view for that matter, is that they tend to be slow if you are dealing with more complex joins and millions of records. So how do we deal with this? View materialization is an answer most databases have implemented. In analytical environments where data may not change all the time, view materialization is a very good answer. If you are not familiar, materializing a view is as if the database dumped the contents of the view into a table. Fully denormalized, and without any joins, accessing that table becomes MUCH faster in MOST cases. At a high level, it's functionally equivalent to doing
@@ -199,3 +204,8 @@ Y_View
      TableZ
 ---> Refill_Y_Realized uses Y_R
 ```
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 6\| First Tutorial Part 6: Multi-Pivot And Analytics Views]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 8 -->\| First Tutorial Part 8: Formulas]]|
+
