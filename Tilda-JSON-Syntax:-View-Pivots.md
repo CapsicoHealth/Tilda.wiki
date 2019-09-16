@@ -6,10 +6,10 @@ Pivoting data is one of the most powerful data preparation processes. A lot of d
 Conceptually, the simplest way to think about Pivoting is as rotating your data 90 degrees so that rows become columns. In the following example, we look at a fictitious satisfaction survey consisting of 4 questions (Q1 through Q3) with values from 1 to 10 (from least to most satisfied) and one question, Q4, with free form text for comments. The following table is a very common representation of that data, where formId is a foreign key to another table containing form-level details such as for example, the data the form was entered, the user who entered the form etc...
 
 
-|refnum|type      |fillDate   |userRefnum|
-|------|----------|-----------|----------|
-|111   |SAT_01    |2019-09-03 |543567    |
-|222   |SAT_01    |2019-09-03 |634568    |
+|refnum|fillDate   |userRefnum|
+|------|-----------|----------|
+|111   |2019-09-03 |543567    |
+|222   |2019-09-03 |634568    |
 
 
 |formRefnum|field|value|
@@ -26,7 +26,7 @@ Conceptually, the simplest way to think about Pivoting is as rotating your data 
 A very common task, for online applications as well as analytics scenarios, is to transform that data by pivoting it in the following way:
 
 |formRefnum|formFillDate|Q1 |Q2 |Q3 |Q4     |
-|----------|------------|--------------|---|---|---|-------|
+|----------|------------|---|---|---|-------|
 |111       |2019-09-03  |10 |8  |8  |Blah...|
 |222       |2019-09-03  |9  |7  |7  |Bleh...|
 
