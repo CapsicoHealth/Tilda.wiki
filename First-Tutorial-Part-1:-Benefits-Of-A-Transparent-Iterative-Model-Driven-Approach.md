@@ -1,5 +1,6 @@
 <-- [[Main|Exploring Tilda: A 4-way Path]]
- --> [[Next: Part 2: Basic Scenario|First Tutorial Part 2: Basic Scenario]]
+
+--> [[Next: Part 2: Basic Scenario|First Tutorial Part 2: Basic Scenario]]
 
 
 # This Tutorial
