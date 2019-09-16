@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 5\| First Tutorial Part 5: More Advanced Scenario]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 7 -->\| First Tutorial Part 7: Realization And Refills]]|
+
+
 # Multi-Pivot View
 
 We now want to exploit that new table and build a view to do the pivoting like we did before, but with some extra goodies:
@@ -236,3 +241,7 @@ If you can aggregate it and/or pivot it, you can find all of that out.
 :balloon: **NOTE**: By the way, that extra Tilda JSON markup for TestAnswer, Test_XYZ_PivotView and Test_View added an extra 80 lines. That generated an extra 130 lines of SQL and comments. Of course, we are focusing on the SQL/Schema management aspects of Tilda and under the covers, many more assets such as Java, JavaScript and documentation is generated as we'll see in a follow up tutorial.
 
 :balloon: **NOTE**: You may think that 80 Vs 130 is not such a big deal, but at scale it counts. More complex models add even more advantages in terms of maintainability. Most importantly, you have a living breathing model, and as you iterate through your development work, adding new columns, new pivots, new aggregates becomes trivial, and Tilda handles everything else, including automated migration and documentation. Migration in particular can be nasty with views since managing dependencies can become quite complex and creating migration scripts impractical at scale.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 5\| First Tutorial Part 5: More Advanced Scenario]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 7 -->\| First Tutorial Part 7: Realization And Refills]]|
