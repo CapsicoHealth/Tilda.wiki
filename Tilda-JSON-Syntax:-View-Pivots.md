@@ -83,7 +83,7 @@ Then comes an array of one or more Pivot definitions. The main fields are:
 :balloon: **NOTE**: Pivoting can specify type transformations to make the final data easier to use in many scenarios, including analytics. In most cases, a flat table of question/answers would use a generic VARCHAR/STRING data type to hold answer values. But when pivoting, you may know that answer X is a date, answer Y is text, and answer Z is an integer.
 
 # Multiple Pivots
-As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. Let's assume a richer forms data table:
+As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. Let's assume a richer forms data table where we have an extra 2 columns to keep track of whether the answer was the correct one, and the time it took to answer the question:
 
 |formRefnum|field|value|correct|timeMillis|
 |----------|-----|-----|-------|----------|
@@ -99,9 +99,9 @@ As you noticed in the pivoting definition JSON elements, we indicated that you c
 We want a pivot like this:
 
 |formRefnum|formFillDate|countCorrect|timeMillisTotal|timeMillisAvg|QA_correct|QA_timeMillis|QB_correct|QB_timeMillis|
-|---|----------|-|-----|----|-|----|-|----|-|----|
-|111|2019-09-03|3|23000|5750|1|4500|1|6000|0|9500|
-|222|2019-09-03|3|14500|3625|1|4000|0|3000|1|4000|
+|---|----------|---|-----|----|---|----|---|----|
+|111|2019-09-03|3  |23000|5750|1  |4500|1  |6000|
+|222|2019-09-03|3  |14500|3625|1  |4000|0  |3000|
 
 The view definition would look like this:
 ```javascript
@@ -148,4 +148,3 @@ What are the tricks?
    * The MIN aggregate on "correct" however only makes sense for the pivotting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
  * In the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
-
