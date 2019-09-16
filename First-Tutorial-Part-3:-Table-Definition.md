@@ -1,3 +1,7 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|First Tutorial Part 2: Basic Scenario]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|First Tutorial Part 4: Pivot View Definition]]|
+
 # Base-Line Tables
 
 Let's look at how you'd specify the base-line tables User, Form and FormAnswer in Tilda.
@@ -134,3 +138,8 @@ CREATE INDEX IF NOT EXISTS FormAnswer_All ON TILDATEST.FormAnswer ("lastUpdated"
 delete from TILDA.Key where "name" = 'TILDATEST.FORMANSWER';
 insert into TILDA.Key ("refnum", "name", "max", "count", "created", "lastUpdated") values ((select COALESCE(max("refnum"),0)+1 from TILDA.Key), 'TILDATEST.FORMANSWER',(select COALESCE(max("refnum"),0)+1 from TILDATEST.FormAnswer), 500, current_timestamp, current_timestamp);
 ```
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|First Tutorial Part 2: Basic Scenario]] | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|First Tutorial Part 4: Pivot View Definition]]|
+
