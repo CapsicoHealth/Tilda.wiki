@@ -84,6 +84,7 @@ Then comes an array of one or more Pivot definitions. The main fields are:
 
 # Multiple Pivots
 As you noticed in the pivoting definition JSON elements, we indicated that you could list multiple aggregates. Let's assume a richer forms data table:
+
 |formRefnum|field|value|correct|timeMillis|
 |----------|-----|-----|-------|----------|
 |111       |QA   |5    |1      |4500|
