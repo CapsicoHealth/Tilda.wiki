@@ -1,6 +1,6 @@
 # Base-Line Tables
 
-Let's look at how you'd specify such a setup in Tilda. Let's start with the baseline tables/objects User, Form and FormAnswer:
+Let's look at how you'd specify the base-line tables User, Form and FormAnswer in Tilda.
 
 ```javascript
  { "name":"User"
