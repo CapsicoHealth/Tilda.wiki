@@ -1,13 +1,13 @@
 # Wrap Up
 
 In this tutorial, we have explored grosso modo 80% of the functionality of Tilda when it comes to defining tables and views and generating/managing SQL assets. We looked at:
- * Defining Tables and columns
- * Defining Views and columns
+ * Defining Tables And Columns
+ * Defining Views And Columns
  * Joins
  * Aggregates
  * Pivots
  * Formulas
- * Realization
+ * Realization And Refills
 
 The whole Tilda json definition is as follows:
 ```javascript
