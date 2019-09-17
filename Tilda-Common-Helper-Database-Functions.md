@@ -11,7 +11,6 @@ The features provided are:
 - [[Array Converters|Tilda Database functions: Array Converters]]
 - [[Schema/DDL Management|Tilda Database functions: Schema/DDL Management]]
 - [[Sizing|Tilda Database functions: Sizing]]
-- [Helpers](#sizing-helpers)
 
 Additionally, Tilda provides some additional table-based features to support some of its activities:
 - Key Management
