@@ -17,13 +17,12 @@ order by "dateOfBirth" desc
 ```
 
 ## Array Concatenation
-
+Postgres support powerful arrays and so, when you use it, you may want to aggregate arrays together. The standard aggregate returns an array of arrays. This one returns a flat array that contains all the elements from the aggregated arrays.
 ```sql
 select company
-     , FIRST("dateOfBirth") as "eldestDob"
-     , LAST("dateOfBirth) "youngestDob"
+     , ARRAY_CAT_AGG(distinct "hireDates") as "hireDates"
   from Employee
 group by company
-order by "dateOfBirth" desc
+order by "hireDates" desc
 ```
 
