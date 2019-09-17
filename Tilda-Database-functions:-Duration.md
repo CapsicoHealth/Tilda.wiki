@@ -3,6 +3,7 @@
 Source code in [PostgreSQL.helpers-start.sql](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/stores/PostgreSQL.helpers-start.sql)
 
 # Duration Helpers
+A set of database helper functions to easily compute various durations between 2 date/time points.
 
 ## Tilda.age
 This function takes 2 timestamps with time zone parameters for a start and end and returns a double precision number representing the number of years, including fraction. For example, an 18-month old infant will have an age of 1.5y.
@@ -21,7 +22,7 @@ select Tilda.age('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.00273972
 ```
 :balloon: **NOTE**: As demonstrated above, the resolution of date/time comparisons is daily.
 
-:balloon: **NOTE**: The function works with 'timestamp with time zone' types, so beware of timezone issues when dealing with fractional years. Comparing a timestamp in the EST timezone between February 15th and May15th for the same time will give exactly .25 (a quarter) vs what some may expect, i.e., one extra hour due to strong time forward change.
+:balloon: **NOTE**: The function works with 'timestamp with time zone' types, so beware of timezone issues when dealing with fractional years. Comparing a timestamp in the EST timezone between February 15th and May15th for the same time will give exactly .25 (a quarter) vs what some may expect, i.e., one extra hour due to daylight savings time forward change.
 ```sql
 select Tilda.age('2019-02-15 14:20:10', '2019-05-15 14:20:11'); -- 0.25
 ```
@@ -131,3 +132,4 @@ select Tilda.age         ('2017-01-10 14:20:10', '2019-01-11 14:20:11'); -- 2.00
 ```
 
 :balloon: **NOTE**: Note that this function is the same as Tilda.age in every way except for its name.
+
