@@ -1,3 +1,5 @@
+[[<-- Command-Line Utilities|Tilda Command-Line Utilities]]
+
 # Gen
 
 This utility is central to Tilda as it takes the JSON files that define your models and generate a variety of artifacts, including Java code for ORM functionality, JSON and CSV import and export code generation, SQL scripts, a Security layer, Migration scripts, as well as fully browsable and searchable documentation.
