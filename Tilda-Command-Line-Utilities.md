@@ -16,12 +16,12 @@ Tilda provides a number of command-line utilities to manage various processes in
 =================================================================================
 ```
 The utilities are as follows:
- - [Gen](#gen): Generates all code artifacts from data model definitions in Tilda json files.
- - [Migrate](#migrate): Migrates a database to match the model defined in the runtime.
- - [Docs](#docs): Generates browsable HTML docs SQL DDL files from the data models. 
- - [Reverse](#reverse): Generates Tilda json files from database schemas.
- - [Load](#load): Load CSV files.
- - [Import](#import): Load rich json data files matching data model structures.
+ - [[Gen|Tilda Command Line Utilities: Gen]]: Generates all code artifacts from data model definitions in Tilda json files.
+ - [[Migrate|Tilda Command Line Utilities: Migrate]]: Migrates a database to match the model defined in the runtime.
+ - [[Docs|Tilda Command Line Utilities: Docs]]: Generates browsable HTML docs SQL DDL files from the data models. 
+ - [[Reverse|Tilda Command Line Utilities: Reverse]]: Generates Tilda json files from database schemas.
+ - [[Load |Tilda Command Line Utilities: Load]]: Load CSV files.
+ - [[Import |Tilda Command Line Utilities: Import]]: Load rich json data files matching data model structures.
 
 # Main Utilities
 ## Gen
