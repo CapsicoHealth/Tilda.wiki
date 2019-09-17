@@ -44,5 +44,8 @@ The utility will export an HTML file TILDA___Docs.[schema_name].html and TILDA__
 index.html
 TILDA___Docs.SCHEMA1.html
 TILDA___PostgreSQL.SCHEMA1.sql
+TILDA___Docs.SCHEMA2.html
+TILDA___PostgreSQL.SCHEMA2.sql
+...
 ```
 
