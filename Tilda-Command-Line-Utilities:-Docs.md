@@ -12,9 +12,32 @@ For example:
  * Export docs and SQL for the Tilda schemas listed in the master configuration file and their dependencies, grouped as defined, and found in the classpath. 
    * `tilda.Docs C:\projects\docs\ tilda.master.blah.json`
  * Export docs and SQL for the Tilda schemas Schema1 and Schema2 (and their dependencies), found in the classpath. 
-   * tilda.Docs C:\projects\docs\ Schema1 Schema2
+   * `tilda.Docs C:\projects\docs\ Schema1 Schema2`
 
 The master configuration file is a JSON-based file:
+```javascript
+ { "title": "Sample Database Master Index"
+  ,"description":[
+     "This database includes tables that represent operational and datamart capabilities of the main database."
+    ]
+  ,"groups":[
+      { "name":"Group 1 Operational"
+       ,"schemas":["Schema1", "Schema2"]
+       ,"description":[
+           "The Main 2 schemas, and automatically, their dependencies,"
+          ,"for the first group"
+         ]
+      }
+     ,{ "name":"Group 2 Datamarts"
+       ,"schemas":["DMPatients", "DMFinancials", "DMClinicals"]
+       ,"description":[
+           "The datamart schemas and their related \"*Realized\" tables."
+          ,"Blah blah blah"
+         ]
+      }
+    ]
+ }
+```
 
 The utility will export an HTML file TILDA___Docs.[schema_name].html and TILDA___[db_type].[schema_name].sql, and a master index file index.html. For example:
 ```
