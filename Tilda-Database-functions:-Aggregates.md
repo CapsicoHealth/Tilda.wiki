@@ -15,3 +15,15 @@ select company
 group by company
 order by "dateOfBirth" desc
 ```
+
+## Array Concatenation
+
+```sql
+select company
+     , FIRST("dateOfBirth") as "eldestDob"
+     , LAST("dateOfBirth) "youngestDob"
+  from Employee
+group by company
+order by "dateOfBirth" desc
+```
+
