@@ -2,7 +2,7 @@
 
 # Docs
 
-This utility extracts HTML documentation and SQL scripts from an environment (via resources like JARs in the class path). The utility can take 1 or more parameters:
+I wish we could have found an acronym that linked the 'D' in Tilda to 'Documentation'. Documentation is mandatory throughout Tilda model definitions and the way **Gen** implements the 'Transparency' and **Migrate** implements the 'Iterative' parts of Tilda, **Docs** handles generating detailed documentation from models. It extracts HTML documentation and SQL scripts from an environment (via resources like JARs in the class path). The utility can take 1 or more parameters:
  * A mandatory path to the folder where to put the documentation files from active Tilda schemas in the classpath.
  * An optional path to a tilda.master.xxx.json file, or a list of schema names, to extract a subset of the documentation for specified schemas.
 
@@ -11,8 +11,6 @@ For example:
    * `tilda.Docs C:\projects\docs\`
  * Export docs and SQL for the Tilda schemas listed in the master configuration file and their dependencies, grouped as defined, and found in the classpath. 
    * `tilda.Docs C:\projects\docs\ tilda.master.blah.json`
- * Export docs and SQL for the Tilda schemas Schema1 and Schema2 (and their dependencies), found in the classpath. 
-   * `tilda.Docs C:\projects\docs\ Schema1 Schema2`
 
 The master configuration file is a JSON-based file:
 ```javascript
@@ -48,4 +46,3 @@ TILDA___Docs.SCHEMA2.html
 TILDA___PostgreSQL.SCHEMA2.sql
 ...
 ```
-
