@@ -2,7 +2,7 @@
 
 # Docs
 
-I wish we could have found an acronym that linked the 'D' in Tilda to 'Documentation'. Documentation is mandatory throughout Tilda model definitions and the way **Gen** implements the 'Transparency' and **Migrate** implements the 'Iterative' parts of Tilda, **Docs** handles generating detailed documentation from models. It extracts HTML documentation and SQL scripts from an environment (via resources like JARs in the class path). The utility can take 1 or more parameters:
+I wish we could have found an acronym that linked the 'D' in Tilda to 'Documentation'. Here is an official call to the community to help us fix that because Documentation is mandatory throughout Tilda model definitions and the same way **Gen** implements the 'Transparency' and **Migrate** implements the 'Iterative' parts of Tilda, **Docs** handles generating detailed documentation from models. It extracts HTML documentation and SQL scripts from an environment (via resources like JARs in the class path). The utility can take 1 or more parameters:
  * A mandatory path to the folder where to put the documentation files from active Tilda schemas in the classpath.
  * An optional path to a tilda.master.xxx.json file, or a list of schema names, to extract a subset of the documentation for specified schemas.
 
