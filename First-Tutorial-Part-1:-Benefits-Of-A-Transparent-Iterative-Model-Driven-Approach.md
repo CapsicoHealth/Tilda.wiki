@@ -39,10 +39,10 @@ We aim to demonstrate the power of Tilda and highlight through examples what we 
 We recognize that Tilda is a very young project and hope to also demonstrate that the risk of adopting it is low because all its assets are plain SQL and could easily be used in another environment.
 
 # Pre-requisites
-- You should have your development environment ready. See [Getting Started](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx).
-  - Have installed on your system Java, PostgreSQL, Eclipse and possibly Apache Tomcat. 
-  - Have your Eclipse configured and initialized with a base project
-  - Have set up the tutorial project
+You should have your development environment ready. See [Getting Started](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx).
+- Have installed on your system Java, PostgreSQL, Eclipse and possibly Apache Tomcat. 
+- Have your Eclipse workspace configured and initialized with a base project.
+- Have set up the tutorial project.
 
 # Further Readings
 In this introductory tutorial:
