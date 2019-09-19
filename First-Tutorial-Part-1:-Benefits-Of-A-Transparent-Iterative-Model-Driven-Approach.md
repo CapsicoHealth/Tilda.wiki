@@ -13,7 +13,19 @@ In this tutorial, we'll cover a simple but non trivial set of scenarios and expl
 * Formulas
 * Realization And Refills
 
-We expect someone to take about 45mn to get through this 12-parts material, and an accompanying video that shows an actual development session takes between 60 and 90mn to go through.
+We expect someone to take about 45mn to get through this 12-parts material, and an accompanying video that shows an actual development session takes between 60 and 90mn to go through. The parts are:
+  * First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach
+  * [[First Tutorial Part 2: Basic Scenario]]
+  * [[First Tutorial Part 3: Table Definition]]
+  * [[First Tutorial Part 4: Pivot View Definition]]
+  * [[First Tutorial Part 5: More Advanced Scenario]]
+  * [[First Tutorial Part 6: Multi-Pivot And Analytics Views]]
+  * [[First Tutorial Part 7: Realization And Refills]]
+  * [[First Tutorial Part 8: Formulas]]
+  * [[First Tutorial Part 9: Shadow Realized Views]]
+  * [[First Tutorial Part 10: Summary]]
+  * [[First Tutorial Part 11: One More Thing...]]
+  * [[First Tutorial Part 12: One Last Thing...]]
 
 We aim to demonstrate the power of Tilda and highlight through examples what we believe are the strongest points of the framework:
 * The 'T' in Tilda stands for 'Transparent' and the SQL assets it generates should be mostly obvious to someone who understands SQL, but not critical in using the framework.
@@ -26,6 +38,11 @@ We aim to demonstrate the power of Tilda and highlight through examples what we 
 
 We recognize that Tilda is a very young project and hope to also demonstrate that the risk of adopting it is low because all its assets are plain SQL and could easily be used in another environment.
 
+# Pre-requisites
+- You should have your development environment ready. See [Getting Started](https://capsicohealth.github.io/Tilda/documentation/Tilda - Getting Started.pptx).
+  - Have installed on your system Java, PostgreSQL, Eclipse and possibly Apache Tomcat. 
+  - Have your Eclipse configured and initialized with a base project
+  - Have set up the tutorial project
 
 # Further Readings
 In this introductory tutorial:
