@@ -235,18 +235,110 @@ Create a new folder “scripts” for the run configurations we will create.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.047.run configurations.jpg]]
 
+Create a new run configuration for Gen called “Gen Tilda Tutorial” with the Project set as “TildaTutorialWeb” and the main class set as “tilda.Gen”.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.048.run configurations.jpg]]
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.049.run configurations.jpg]]
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.050.run configurations.jpg]]
 
+Parameters should be set to `${project_loc:TildaTutorial}/src/tilda_tutorial/data/_tilda.TildaTutorial.json`.
 
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.051.run configurations.jpg]]
 
+Save to the scripts folder you just created.
 
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.052.run configurations.jpg]]
 
-Then create a folder `tilda_tutorial/data`.
+If you run “Gen” at this time, you will get an error since we haven’t created the Tilda definition file for the tutorial yet.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.036.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.053.run configurations.jpg]]
 
+Next, you need to repeat the process to create a second Run Configuration for Migrate. Create a new run configuration for Migrate called “Migrate Tilda Tutorial”, Project is “TildaTutorialWeb”, main class is “tilda.Migrate”, no parameters needed. Save to the scripts folder.
 
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.054.run configurations.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.055.run configurations.jpg]]
+
+If you run “Migrate” at this time, the utility will hang because we haven’t created a database yet.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.056.run configurations.jpg]]
+
+From now on, the 2 run configurations are available through the shortcuts off the menu.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.056b.run configurations.jpg]]
+
+# Tilda Definition
+Finally, we'll create a skeleton Tilda definition file and kick start the initial version of the database. Create your project’s folder structure as “/tilda_tutorial/data”. Copy the file `_tilda.TildaTutorial.json` from the samples file folder https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057.tilda definition.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057b.tilda definition.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057c.tilda definition.jpg]]
+
+Now run Gen again and get a Woohoo!
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.058.tilda definition.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059.tilda definition.jpg]]
+
+Once complete, Gen has generated several artifacts. Refresh your workspace so generated files are picked up.
+* Make sure no node is selected in the Navigator. Simply click on any node and then Ctrl-Click it again to unselect it
+* Right click on a white space in the navigator and select “Refresh”
+* Every Gen requires a Refresh
+
+You can see a new _Tilda sub-folder has been created with files in there.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059b.tilda definition.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059c.tilda definition.jpg]]
+
+# Create The Initial Database
+Create the TildaTutorial database using your favorite DB tool (e.g., PGAdmin, Toad, Azure Studio or DBeaver). Here we use [[DBeaver|https://dbeaver.io/]].
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.060.tilda definition.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.061.tilda definition.jpg]]
+
+You can now run Migrate and get a Woohoo!
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.062.tilda definition.jpg]]
+
+The logs are rich about what's going on and are essentially composed of 6 parts. The initialization, for the first time, will show some errors since the database is effectively empty. Those errors can be ignored.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063.tilda definition.jpg]]
+
+The utility prompts to start the analysis and warns you about having a backup. Although the Migrate utility is designed to not be destructive (it won't drop tables or columns for example), there is always a risk for any migration that something may go wrong, so having a backup is simply a good practice. Press ‘y’ followed by enter.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063b.tilda definition.jpg]]
+
+A second warning will show up if you are using a superadmin account (e.g., postgres). For Dev, it’s OK to run with the “postgres” admin account, but the utility flags this as a risk. In prod, you would not use a super user account.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063c.tilda definition.jpg]]
+
+The analysis yields a number of migration steps for your review. Type “yes” and enter to start the migration proper. Note how so far we only have an empty schema for the TildaTutorial app. Two supporting schemas TILDA and TILDATMP are created to support the database-level runtime portion of Tilda. See [[The Tilda Common Helper Database Functions|https://github.com/CapsicoHealth/Tilda/wiki/Tilda-Common-Helper-Database-Functions]] for example of what is provided.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063d.tilda definition.jpg]]
+
+Migrate also manages the necessary roles in the database for further work.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063e.tilda definition.jpg]]
+
+And in the end, you should get a happy Woohoo!
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063f.tilda definition.jpg]]
+
+You can check the DB to see the new schemas and tables created.
+
+# Conclusion
+At this point, you have the infrastructure in place to do your development with Tilda
+* We have used eclipse here, but any java IDE with the ability to run command-like tools can work.
+* We have done a Root/Jar/Web configuration of projects, but other configurations and approaches are entirely doable as well: Tilda doesn’t dictate any of this.
+* Some people use notepad++ and the command line for their work
+* You can use whatever DB tool you like to work against the database.
+
+There are two tutorials which build on this “getting started” guide in the Wiki.
+* [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] 
+* [[Second Tutorial Part 1: Compile-time Java Code Generation]]
