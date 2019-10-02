@@ -37,4 +37,5 @@ We expect someone to take about 60mn to get through this 10-parts material, and 
   * [[Second Tutorial Part 8: JSON and CSV Export]]
   * [[Second Tutorial Part 9: JDBCHelper And Custom Queries]]
   * [[Second Tutorial Part 10: Behavior Customization]]
-
+  * [[Second Tutorial Part 11: One More Thing...]]
+  * [[Second Tutorial Part 12: One Last Thing...]]
