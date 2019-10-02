@@ -2,7 +2,7 @@
 
 In this tutorial, we'll follow the steps needed for you to get started with Tilda, and in particular, get set up for the tutorials available such as [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and [[Second Tutorial Part 1: Compile-time Java Code Generation]].
 
-This material is also available as a [PowerPoint presentation](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx) or a [PDF document](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pdf) and should take anywhere between 30mn and 60mn depending on your environment and your level of experience with the tools we recommend. We'll cover the following:
+This material is also available as a [PowerPoint presentation](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx) or a <a href="https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pdf" target="_blank">PDF document</a> and should take anywhere between 30mn and 60mn depending on your environment and your level of experience with the tools we recommend. We'll cover the following:
 * Set up your development environment with Java, Eclipse, Tomcat and Postgres
 * Create the baseline projects
 * Hook up Tilda's command line utilities
