@@ -1,7 +1,7 @@
 # Welcome to the Tilda Wiki!
 
 ## Documentation of Tilda
-* Main Features
+* *Main Features**
 * **[[Get started]]**
 * **[[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]**
 * **[[Exploring Tilda: A 4-way Path|Exploring Tilda: A 4-way Path]]**
@@ -31,14 +31,14 @@
     * [[Realization|Tilda JSON Syntax: View Realization]]
     * [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
     * [[Time Series|Tilda JSON Syntax: View Time Series]]
-* [[Command-Line Utilities|Tilda Command-Line Utilities]]
+* **[[Command-Line Utilities|Tilda Command-Line Utilities]]**
   - [[Gen|Tilda Command Line Utilities: Gen]]
   - [[Migrate|Tilda Command Line Utilities: Migrate]]
   - [[Docs|Tilda Command Line Utilities: Docs]]
   - [[Reverse|Tilda Command Line Utilities: Reverse]]
   - [[Load |Tilda Command Line Utilities: Load]]
   - [[Import |Tilda Command Line Utilities: Import]]
-* [[Common Helper Database Functions|Tilda Common Helper Database Functions]]
+* **[[Common Helper Database Functions|Tilda Common Helper Database Functions]]**
   - [[Multi Like|Tilda Database functions: Multi Like]]
   - [[Array In|Tilda Database functions: Array In]]
   - [[Type Conversion|Tilda Database functions: Type Conversion]]
@@ -47,4 +47,3 @@
   - [[Array Converters|Tilda Database functions: Array Converters]]
   - [[Schema/DDL Management|Tilda Database functions: Schema/DDL Management]]
   - [[Sizing|Tilda Database functions: Sizing]]
-* Examples
