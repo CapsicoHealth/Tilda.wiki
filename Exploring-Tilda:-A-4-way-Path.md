@@ -5,7 +5,7 @@ Tilda is a broad and comprehensive data framework that can be used in many ways,
 * Data warehouse, formula and Modeling patterns: advanced generative capabilities allows Tilda to be used to generate data access code for complex data consumption, rich formulas that self document, and straight forward and optimized data optimizations.
 
 We will cover each of those, from simple to complex, in separate articles:
-* Scalable Iterative And Transparent Data Model Development: An Expanded Beginner's Tutorial
+* **Scalable Iterative And Transparent Data Model Development: An Expanded Beginner's Tutorial**
   * [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
   * [[First Tutorial Part 2: Basic Scenario]]
   * [[First Tutorial Part 3: Table Definition]]
@@ -18,15 +18,27 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[First Tutorial Part 10: Summary]]
   * [[First Tutorial Part 11: One More Thing...]]
   * [[First Tutorial Part 12: One Last Thing...]]
-* Java Applications
+* **Java Applications**
   * [[Second Tutorial Part 1: Compile-time Java Code Generation]]
-* Pushing Boundaries For View Patterns
+  * [[Second Tutorial Part 2: Basic Scenario]]
+  * [[Second Tutorial Part 3: Reading And Writing Data]]
+  * [[Second Tutorial Part 4: Indices and Queries]]
+  * [[Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]
+  * [[Second Tutorial Part 6: Record Processors]]
+  * [[Second Tutorial Part 7: Servlets]]
+  * [[Second Tutorial Part 8: JSON and CSV Export]]
+  * [[Second Tutorial Part 9: Logging And Performance Monitoring]]
+  * [[Second Tutorial Part 10: Behavior Customization]]
+  * [[Second Tutorial Part 11: One More Thing...]]
+  * [[Second Tutorial Part 12: One Last Thing...]
+* **Pushing Boundaries For View Patterns**
   * [[Complex Views| Complex Views]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
   * [[Time Series|Time Series]]
   * [[Distinct On]]
   * [[Multi Joins|Multi Joins]]
-* Complex Datamart Definitions
+* **Complex Datamart Definitions**
   * [[Formulas And Measures|Formulas And Measures]]
   * [[Realization|Realization]]
   * [[ETL Integration|ETL Integration]]
+
