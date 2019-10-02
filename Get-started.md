@@ -2,7 +2,7 @@
 
 In this tutorial, we'll follow the steps needed for you to get started with Tilda, and in particular, get set up for the tutorials available such as [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and [[Second Tutorial Part 1: Compile-time Java Code Generation]].
 
-This material is also available as a [PowerPoint presentation](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx) or a [PDF document](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pdf) and should take anywhere between 45mn and 90mn depending on your environment and your level of experience with the tools we recommend. We'll cover the following:
+This material is also available as a [PowerPoint presentation](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx) or a [PDF document](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pdf) and should take anywhere between 30mn and 60mn depending on your environment and your level of experience with the tools we recommend. We'll cover the following:
 * Set up your development environment with Java, Eclipse, Tomcat and Postgres
 * Create the baseline projects
 * Hook up Tilda's command line utilities
@@ -130,9 +130,38 @@ Right-click on the "Root" project, Select "New" and add a “lib” folder.
 Download the **latest** Tilda release from [[https://github.com/CapsicoHealth/Tilda/releases]] (v0.8.3 as of this writing).
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.022.setup-tilda.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.023.setup-tilda.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.024.setup-tilda.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.025.setup-tilda.jpg]]
 
+Then right click on “RootProject”, select “Properties”, “Java Build Path”, “Libraries”, “Add JARs”.
 
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.026.setup-tilda.jpg]]
 
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.027.setup-tilda.jpg]]
+
+Export all, Apply and close.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.028.setup-tilda.jpg]]
+
+# First Tilda Project
+In this section, we are going to be creating a bit of infrastructure:
+* A Java project to hold our Tutorial sample
+  * A Dynamic Web project to serve as our runtime baseline and which we’ll build upon in a follow-up tutorial for Java-based usages of Tilda.
+  * Configuration files log4j2.xml and tilda.config.json
+  * Setting up “Run Configurations” for Gen and Migrate
+  * Skeleton _tilda.TildaTutorial.json file
+  * Running Gen
+  * Creating the TildaTutorial database
+  * Running Migrate
+* These steps are typically a one-time affair for any new project and take a few minutes to set up.
+
+We want to set up a simple relationship hierarchy of projects where in the future:
+* It’s easy to add new dependencies in the Root project that automatically percolate across the entire project
+* Each “component” of the tutorial is packaged as a JAR and we can add more in the future
+* The Web project provides an overall runtime for execution.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.029b.tutorial project.jpg]]
