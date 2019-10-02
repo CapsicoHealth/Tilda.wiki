@@ -46,4 +46,18 @@ Be aware that
 * If you are a seasoned developer, then you might want to skim through this section very quickly to get set up.
 This is really targeted at beginners, younger new employees and so on…
 
+After you have installed the baseline stack and fired up Eclipse, you are presented with a default workspace.
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.001.eclipse-bare-workspace.jpg]]
+We want to apply some simple customizations to get started. These are highly personal, but you might find some of the suggestions below useful:
+* I have never found a use for the Task List and Outline views, so i prefer to remove them and maximize the screen real estate for the editor.
+* The “Project Explorer” is nice, but I also like the “Navigator” as it gives you a view of projects that mirrors more closely the actual file system layout.
+* The “Console” view will be critical for us as we use many command-line utilities
+* Eclipse supports perspectives where you can customize the views you want. I have found this to not be as useful and like for example to have the “debugger” view in the main perspective
+* We’ll configure Tomcat and so we also need the “Servers” view.
+
+For the Views in your workspace, you can add new views via the “Window” menu, select “other…” to find the other views we like, and then drag and drop your views according to taste.
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.002.extra-views.jpg]]
+You then get this:
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.003.eclipse-customized-workspace.jpg]]
+
 
