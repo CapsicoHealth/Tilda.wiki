@@ -183,4 +183,70 @@ First, create a new Java project “TildaTutorial”.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.031.tutorial project.jpg]]
 
+Make sure that “module-info.java” is unchecked and in the Projects tab, select “Classpath” and add “RootProject”.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.032.tutorial project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.033.tutorial project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.034.tutorial project.jpg]]
+
+In the “Order and Export” tab, make sure all are exported.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.035.tutorial project.jpg]]
+
+# Web Project
+Create a new Dynamic Web Project “TildaTutorialWeb”, and then select “Generate web.xml deployment descriptor”.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.036.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.037.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.038.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.039.web project.jpg]]
+
+Copy the files `log4j2.xml` and `tilda.config.json` from the sample files folder https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files into your project’s src folder.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.040.web project.jpg]]
+
+Configure “log-path” and your database connection details to match your environment
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.041.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.042.web project.jpg]]
+
+Configure the project’s java build path properties, select the “Project” tab and add “TildaTutorial” to the Classpath.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.043.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.044.web project.jpg]]
+
+Configure the Web Deployment Assembly details and add the 2 projects we have created previously.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.045.web project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.046.web project.jpg]]
+
+# Run Configurations
+Tilda provides command-line utilities that are easy to integrate into any IDE. In Eclipse, this is achieved via Run Configurations.
+
+Create a new folder “scripts” for the run configurations we will create.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.047.run configurations.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.048.run configurations.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.049.run configurations.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.050.run configurations.jpg]]
+
+
+
+
+
+Then create a folder `tilda_tutorial/data`.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.036.tutorial project.jpg]]
+
 
