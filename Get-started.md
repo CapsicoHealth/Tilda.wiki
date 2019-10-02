@@ -39,7 +39,7 @@ Be aware that
 * Java 8 is the minimum requirement, but we like to use the latest and greatest
 * Postgres 9.6 is the minimum required, but we like to use the latest and greatest (soon to be V12 as of this writing).
 
-# A Beginner's Project
+# A Beginner's Eclipse Project
 * Different organizations have different standards in how they set up their Java-based projects.
 * We like to set up a base-line project where dependencies and environment configurations are set up and inherited from other projects where application code lives
 * The application will be composed of a few JARs and a really basic Web application
@@ -47,7 +47,7 @@ Be aware that
 This is really targeted at beginners, younger new employees and so on…
 
 After you have installed the baseline stack and fired up Eclipse, you are presented with a default workspace.
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.001.eclipse-bare-workspace.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.001.eclipse-bare-workspace.jpg]]
 We want to apply some simple customizations to get started. These are highly personal, but you might find some of the suggestions below useful:
 * I have never found a use for the Task List and Outline views, so i prefer to remove them and maximize the screen real estate for the editor.
 * The “Project Explorer” is nice, but I also like the “Navigator” as it gives you a view of projects that mirrors more closely the actual file system layout.
@@ -56,8 +56,8 @@ We want to apply some simple customizations to get started. These are highly per
 * We’ll configure Tomcat and so we also need the “Servers” view.
 
 For the Views in your workspace, you can add new views via the “Window” menu, select “other…” to find the other views we like, and then drag and drop your views according to taste.
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.002.extra-views.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.002.extra-views.jpg]]
 You then get this:
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial.003.eclipse-customized-workspace.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.003.eclipse-customized-workspace.jpg]]
 
 
