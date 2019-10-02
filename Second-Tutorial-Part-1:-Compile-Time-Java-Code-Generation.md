@@ -12,8 +12,8 @@ For some other projects however, you may want to access the data through an appl
 * Tilda can reverse engineer schemas and generate models, which in turn will be used to stand up Java applications.
 * Tilda generates all your POJOs and JDBC wrapper code from the model: no need to write tedious access code to stand up an application against a model.
 * Documentation and migration are built in from the start.
-* Logging and performance monitoring is built in from the start.
-* Tilda understands JSON or CSV and patterns such as "sync" and thus is a perfect solution for web services that manage sync'ed data sets from mobile or offline applications.
+* Logging and performance monitoring are built in from the start.
+* Tilda understands JSON or CSV and patterns such as "sync" and thus is a good solution for web services that manage sync'ed data sets from mobile or offline applications for example.
 * Tilda generates compile-time artifacts which makes iterative development and model refactoring a natural part of the development process, aided with standard features of your favorite IDE and compiler.
 
 In this tutorial, we'll cover the basic architecture of the Java code Tilda generates and how to use them, in particular:
