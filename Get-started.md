@@ -108,14 +108,31 @@ Then right click on “RootProject” and select “Properties”, “Java Build
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.016.setup-tomcat.jpg]]
 
-Select Tomcat 9 (if that's what you are using), Export, Apply And Close.
+Select Tomcat 9 (if that's what you are using).
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.017.setup-tomcat.jpg]]
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.018.setup-tomcat.jpg]]
 
+Export, Apply And Close.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.019.setup-tomcat.jpg]]
 
 # Set up the Tilda libraries
+In this section, we'll add the Tilda JAR file and its dependencies. We assume here no special build infrastructure such as Maven or an Ant script for example and rely on the simple base line support in Eclipse for JAR libraries. Obviously again, your environment may call for something different, and that's fine.
+
+Right-click on the "Root" project, Select "New" and add a “lib” folder.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.020.setup-tilda.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.021.setup-tilda.jpg]]
+
+Download the **latest** Tilda release from [[https://github.com/CapsicoHealth/Tilda/releases]] (v0.8.3 as of this writing).
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.022.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.023.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.024.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.025.setup-tilda.jpg]]
+
 
 
