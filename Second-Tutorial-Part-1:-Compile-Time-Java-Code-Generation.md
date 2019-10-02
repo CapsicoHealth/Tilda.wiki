@@ -14,6 +14,8 @@ For some other projects however, you may want to access the data through an appl
 * Custom where-clauses
 * Custom queries
 
-We expect someone to take about 45mn to get through this 12-parts material, and an accompanying video that shows an actual development session takes between 60 and 90mn to go through. The parts are:
-  * First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach
-  * [[First Tutorial Part 2: Basic Scenario]]
+We expect someone to take about 60mn to get through this xxx-parts material, and an accompanying video that shows an actual development session. The parts are:
+  * Second Tutorial Part 1: Compile Time Java Code Generation
+  * [[Second Tutorial Part 2: Basic Scenario]]
+
+
