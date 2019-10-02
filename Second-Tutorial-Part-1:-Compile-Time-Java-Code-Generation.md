@@ -19,8 +19,10 @@ In this tutorial, we'll cover the basic architecture of the Java code Tilda gene
 * Reading and writing from tables
 * Reading from views
 * Methods of access via indices and queries
-* Data export capabilities in JSON and CSV
+* Record Processors
 * Custom where-clauses
+* Servlet bindings
+* Data export capabilities in JSON and CSV
 * Custom queries
 * Code customization with hidden fields and pre-write/post-read handlers.
 
