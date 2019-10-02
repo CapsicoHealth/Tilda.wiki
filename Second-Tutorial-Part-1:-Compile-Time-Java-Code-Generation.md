@@ -58,4 +58,5 @@ You should have your development environment ready. See [Getting Started](https:
 - Have installed on your system Java, PostgreSQL, Eclipse and possibly Apache Tomcat. 
 - Have your Eclipse workspace configured and initialized with a base project.
 - Have set up the tutorial project.
-This second tutorial builds upon the scenario explained through the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and therefore, you should be familiar with it as well.
+
+This second tutorial also builds upon the scenario explained through the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and therefore, you should be familiar with it as well.
