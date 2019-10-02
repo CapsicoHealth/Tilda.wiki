@@ -3,7 +3,7 @@
 |[[<-- Part 1\|Second Tutorial Part 1: Compile Time Java Code Generation]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 3 -->\|Second Tutorial Part 3: Reading And Writing Data]]|
 
 # Basic Scenario
-If you haven't already gone through the first tutorial, we recommend you check out the [[basic scenario|First Tutorial Part 2: Basic Scenario]] we laid out there. At a high level, we are building a system where we are tracking students taking multiple-choice tests. We have defined as part of that first tutorial the following tables and views:
+If you haven't already gone through the first tutorial, we recommend you check out the [[basic scenario|First Tutorial Part 2: Basic Scenario]] and [[advanced scenario|First Tutorial Part 5: More Advanced Scenario]] we laid out there. At a high level, we are building a system where we are tracking students taking multiple-choice tests. We have defined as part of that first tutorial the following tables and views:
 * User
 * Form
 * TestQuestionAnswer
