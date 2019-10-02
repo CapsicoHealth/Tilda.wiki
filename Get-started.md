@@ -70,7 +70,7 @@ Set the project's name to “RootProject”, set the root path to `C:\Projects\T
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.006.create-jar-project.jpg]]
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.007.create-jar-project.jpg]]
 
-Export the JRE
+Export the JRE.
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.008.create-jar-project.jpg]]
 
 Don’t switch perspective. This is a personal thing and i prefer to work out of a single perspective, but your mileage may obviously vary.
