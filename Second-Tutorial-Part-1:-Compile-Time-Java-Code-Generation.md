@@ -12,6 +12,7 @@ For some other projects however, you may want to access the data through an appl
 * Tilda can reverse engineer schemas and generate models, which in turn will be used to stand up Java applications.
 * Tilda generates all your POJOs and JDBC wrapper code from the model: no need to write tedious access code to stand up an application against a model.
 * Documentation and migration are built in from the start.
+* Logging and performance monitoring is built in from the start.
 * Tilda understands JSON or CSV and patterns such as "sync" and thus is a perfect solution for web services that manage sync'ed data sets from mobile or offline applications.
 * Tilda generates compile-time artifacts which makes iterative development and model refactoring a natural part of the development process, aided with standard features of your favorite IDE and compiler.
 
@@ -31,11 +32,30 @@ We expect someone to take about 60mn to get through this 10-parts material, and 
   * [[Second Tutorial Part 2: Basic Scenario]]
   * [[Second Tutorial Part 3: Reading And Writing Data]]
   * [[Second Tutorial Part 4: Indices and Queries]]
-  * [[Second Tutorial Part 5: QueryHelper And Custom Where Clauses]]
+  * [[Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]
   * [[Second Tutorial Part 6: Record Processors]]
   * [[Second Tutorial Part 7: Servlets]]
   * [[Second Tutorial Part 8: JSON and CSV Export]]
-  * [[Second Tutorial Part 9: JDBCHelper And Custom Queries]]
+  * [[Second Tutorial Part 9: Logging And Performance Monitoring]]
   * [[Second Tutorial Part 10: Behavior Customization]]
   * [[Second Tutorial Part 11: One More Thing...]]
   * [[Second Tutorial Part 12: One Last Thing...]]
+
+We aim to demonstrate the power of Tilda and highlight through examples what we believe are the strongest points of the framework:
+* The 'T' in Tilda stands for 'Transparent' and the SQL and Java assets it generates should be mostly obvious to someone who understands SQL and basic JDBC, but not critical in using the framework.
+* The 'I' in Tilda stands for 'Iterative' and the development process supported by the framework encourages an agile approach to development:
+  * The Migrate utility automates many of the tasks that are typically handled by a DBA
+  * Tilda models are living breathing models
+  * The structure of how models are defined in JSON enable much more team concurrency in maintaining the model
+  * The compile-time nature of the generated code helps promote refactoring patterns key to iterative agile development.
+* Tilda is performance-conscious and implements many patterns that can handle large datasets and drives JDBC APIs at the lowest level.
+* Tilda is easy to adopt by a junior team of Java engineers with modest database skills.
+
+We recognize that Tilda is a very young project and hope to also demonstrate that the risk of adopting it is low because all its assets are plain SQL and Java and could easily be used mixed in another environment.
+
+# Pre-requisites
+You should have your development environment ready. See [Getting Started](https://capsicohealth.github.io/Tilda/documentation/Tilda%20-%20Getting%20Started.pptx).
+- Have installed on your system Java, PostgreSQL, Eclipse and possibly Apache Tomcat. 
+- Have your Eclipse workspace configured and initialized with a base project.
+- Have set up the tutorial project.
+This second tutorial builds upon the scenario explained through the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and therefore, you should be familiar with it as well.
