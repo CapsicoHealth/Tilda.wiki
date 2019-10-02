@@ -47,6 +47,7 @@ Be aware that
 This is really targeted at beginners, younger new employees and so on…
 
 After you have installed the baseline stack and fired up Eclipse, you are presented with a default workspace.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.001.eclipse-bare-workspace.jpg]]
 
 We want to apply some simple customizations to get started. These are highly personal, but you might find some of the suggestions below useful:
@@ -57,44 +58,62 @@ We want to apply some simple customizations to get started. These are highly per
 * We’ll configure Tomcat and so we also need the “Servers” view.
 
 For the Views in your workspace, you can add new views via the “Window” menu, select “other…” to find the other views we like, and then drag and drop your views according to taste.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.002.extra-views.jpg]]
 
 You then get this:
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.003.eclipse-customized-workspace.jpg]]
 
 Next, create a "root" project, i.e., a project with your main dependencies that actual application projects will depend on. This helps centralize dependency maintenance and other general configurations of your environment. Right-click in the Navigator.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.004.create-jar-project.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.005.create-jar-project.jpg]]
 
 Set the project's name to “RootProject”, set the root path to `C:\Projects\TildaTutorial` for example, and disable the `module-info.java` file.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.006.create-jar-project.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.007.create-jar-project.jpg]]
 
 Export the JRE.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.008.create-jar-project.jpg]]
 
 Don’t switch perspective. This is a personal thing and i prefer to work out of a single perspective, but your mileage may obviously vary.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.009.create-jar-project.jpg]]
 
 You should then see the Root project in the Navigator (or the Project Explorer).
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.010.create-jar-project.jpg]]
 
 # Set up tomcat
 As mentioned earlier, Tomcat is optional and is needed if you are building Java Web apps. Even then, you may want to use another Servlet container and that is all fine. Tilda uses standard Servlet APIs and does not require heavier services from the Java EE platform.
 
 On the “Servers” view, add a new server and pick where you installed Tomcat.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.011.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.012.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.013.setup-tomcat.jpg]]
 
 Then right click on “RootProject” and select “Properties”, “Java Build Path”, “Libraries”, “Add Library”.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.014.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.015.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.016.setup-tomcat.jpg]]
 
 Select Tomcat 9 (if that's what you are using), Export, Apply And Close.
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.017.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.018.setup-tomcat.jpg]]
+
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.019.setup-tomcat.jpg]]
 
 # Set up the Tilda libraries
