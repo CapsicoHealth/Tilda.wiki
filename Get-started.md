@@ -165,3 +165,22 @@ We want to set up a simple relationship hierarchy of projects where in the futur
 * The Web project provides an overall runtime for execution.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.029b.tutorial project.jpg]]
+
+Sample files we'll use here are available as:
+* https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files
+
+Documentation for Gen can be found in
+* https://github.com/CapsicoHealth/Tilda/wiki/Tilda-Command-Line-Utilities%3A-Gen
+
+Documentation for Migrate can be found in
+ * https://github.com/CapsicoHealth/Tilda/wiki/Tilda-Command-Line-Utilities%3A-Migrate
+
+First, create a new Java project “TildaTutorial”.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.029.tutorial project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.030.tutorial project.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.031.tutorial project.jpg]]
+
+
