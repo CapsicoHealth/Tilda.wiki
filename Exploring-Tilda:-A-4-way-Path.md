@@ -20,8 +20,6 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[First Tutorial Part 12: One Last Thing...]]
 * Java Applications
   * [[Second Tutorial Part 1: Compile-time Java Code Generation]]
-  * [[Second Tutorial Part 2: Reading data from a table]]
-  * [[Second Tutorial Part 3: Writing data from a table]]
 * Pushing Boundaries For View Patterns
   * [[Complex Views| Complex Views]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
