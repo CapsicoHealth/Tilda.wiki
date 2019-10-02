@@ -30,7 +30,7 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[Second Tutorial Part 9: Logging And Performance Monitoring]]
   * [[Second Tutorial Part 10: Behavior Customization]]
   * [[Second Tutorial Part 11: One More Thing...]]
-  * [[Second Tutorial Part 12: One Last Thing...]
+  * [[Second Tutorial Part 12: One Last Thing...]]
 * **Pushing Boundaries For View Patterns**
   * [[Complex Views| Complex Views]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
