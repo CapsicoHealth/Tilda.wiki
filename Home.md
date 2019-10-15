@@ -2,6 +2,7 @@
 
 ## Documentation of Tilda
 * **Main Features**
+* **Roadmap**
 * **[[Get started]]**
 * **[[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]**
 * **[[Exploring Tilda: A 4-way Path|Exploring Tilda: A 4-way Path]]**
