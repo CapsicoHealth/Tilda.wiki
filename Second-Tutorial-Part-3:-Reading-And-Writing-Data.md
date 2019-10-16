@@ -26,7 +26,7 @@ public class Sample {
 
 		try {
 			C = ConnectionPool.get("MAIN");
-			LOG.info("===== TEST 1 =================================================================");
+			LOG.info("===== TEST 1 ===============================================================================");
 			if (Test1(C) == true)
 				C.commit();
 			else
@@ -47,6 +47,7 @@ public class Sample {
 	private static boolean Test1(Connection C) throws Exception {
 		return false;
 	}
+
 }
 ```
 
