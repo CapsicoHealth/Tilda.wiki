@@ -39,6 +39,17 @@ Be aware that
 * Java 8 is the minimum requirement, but we like to use the latest and greatest
 * Postgres 9.6 is the minimum required, but we like to use the latest and greatest (soon to be V12 as of this writing).
 
+We'll cover the following steps:
+* Creating A New Workspace And Eclipse Project
+* Setting Up Tomcat
+* Setting Up The Tilda libraries
+* First Tilda Project
+* Web Project
+* 'Run' Configurations
+* Skeleton Tilda Definition File
+* Creating An Initial Database
+
+
 # A Beginner's Eclipse Project
 * Different organizations have different standards in how they set up their Java-based projects.
 * We like to set up a base-line project where dependencies and environment configurations are set up and inherited from other projects where application code lives
