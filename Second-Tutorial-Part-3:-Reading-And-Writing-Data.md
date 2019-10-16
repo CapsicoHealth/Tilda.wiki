@@ -6,8 +6,7 @@
 Tilda wraps the standard JDBC Connection objects and adds a few extras. We also reuse the 
 [Apache Commons DBCP2 library](https://commons.apache.org/proper/commons-dbcp/) to do pooling. The main classes are:
 * tilda.db.Connection ([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/Connection.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/Connection.java)) builds upon [java.sql.Connection](https://www.google.com/search?q=java.sql.Connection).
-* tilda.db.ConnectionPool([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/ConnectionPool.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/ConnectionPool.java)) builds upon [org.apache.commons.dbcp2.BasicDataSource](https://www.google.com/search?q=org.apache.commons.dbcp2.BasicDataSource).
-
+* tilda.db.ConnectionPool ([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/ConnectionPool.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/ConnectionPool.java)) builds upon [org.apache.commons.dbcp2.BasicDataSource](https://www.google.com/search?q=org.apache.commons.dbcp2.BasicDataSource).
 
 ```java
 package tilda_tutorial;
@@ -84,6 +83,9 @@ public class Sample
 # Reading And Writing Data
 Let's start with the top of the pyramid and then explore deeper as needed. With the model as currently defined, Tilda generates a number of Java classes that can be used to access data. The code is simple and hopefully obvious.
 
+The JavaDocs generated show the main information about that class, and its underlying table definition:
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.005.create-jar-project.jpg]]
 
 
 # Basic main class
