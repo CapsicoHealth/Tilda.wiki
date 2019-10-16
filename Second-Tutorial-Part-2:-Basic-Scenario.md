@@ -13,5 +13,5 @@ If you haven't already gone through the first tutorial, we recommend you check o
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_02_modeling/tutorial_02.001.model.jpg]]
 
-In this scenario, we'll create some simple bits of Java code to populate those tables with some data, and create a very simple servlet to return data to a very simple browser page.
+In this scenario, we'll create some simple bits of Java code to populate those tables with some data, and create a very simple servlet to return data to a very simple browser page. The purpose of this tutorial is to highlight the Java developer features of Tilda and the APIs generated, rather than built a spiffy complete application which is out of scope of this tutorial.
 
