@@ -48,7 +48,7 @@ This is really targeted at beginners, younger new employees and so on…
 
 After you have installed the baseline stack and fired up Eclipse, you are presented with a default workspace.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.001.eclipse-bare-workspace.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.001.eclipse-bare-workspace.jpg]]
 
 We want to apply some simple customizations to get started. These are highly personal, but you might find some of the suggestions below useful:
 * I have never found a use for the Task List and Outline views, so i prefer to remove them and maximize the screen real estate for the editor.
@@ -59,93 +59,93 @@ We want to apply some simple customizations to get started. These are highly per
 
 For the Views in your workspace, you can add new views via the “Window” menu, select “other…” to find the other views we like, and then drag and drop your views according to taste.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.002.extra-views.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.002.extra-views.jpg]]
 
 You then get this:
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.003.eclipse-customized-workspace.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.003.eclipse-customized-workspace.jpg]]
 
 Next, create a "root" project, i.e., a project with your main dependencies that actual application projects will depend on. This helps centralize dependency maintenance and other general configurations of your environment. Right-click in the Navigator.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.004.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.004.create-jar-project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.005.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.005.create-jar-project.jpg]]
 
 Set the project's name to “RootProject”, set the root path to `C:\Projects\TildaTutorial` for example, and disable the `module-info.java` file.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.006.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.006.create-jar-project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.007.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.007.create-jar-project.jpg]]
 
 Export the JRE.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.008.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.008.create-jar-project.jpg]]
 
 Don’t switch perspective. This is a personal thing and i prefer to work out of a single perspective, but your mileage may obviously vary.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.009.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.009.create-jar-project.jpg]]
 
 You should then see the Root project in the Navigator (or the Project Explorer).
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.010.create-jar-project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.010.create-jar-project.jpg]]
 
 # Set up tomcat
 As mentioned earlier, Tomcat is optional and is needed if you are building Java Web apps. Even then, you may want to use another Servlet container and that is all fine. Tilda uses standard Servlet APIs and does not require heavier services from the Java EE platform.
 
 On the “Servers” view, add a new server and pick where you installed Tomcat.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.011.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.011.setup-tomcat.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.012.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.012.setup-tomcat.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.013.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.013.setup-tomcat.jpg]]
 
 Then right click on “RootProject” and select “Properties”, “Java Build Path”, “Libraries”, “Add Library”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.014.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.014.setup-tomcat.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.015.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.015.setup-tomcat.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.016.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.016.setup-tomcat.jpg]]
 
 Select Tomcat 9 (if that's what you are using).
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.017.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.017.setup-tomcat.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.018.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.018.setup-tomcat.jpg]]
 
 Export, Apply And Close.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.019.setup-tomcat.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.019.setup-tomcat.jpg]]
 
 # Set up the Tilda libraries
 In this section, we'll add the Tilda JAR file and its dependencies. We assume here no special build infrastructure such as Maven or an Ant script for example and rely on the simple base line support in Eclipse for JAR libraries. Obviously again, your environment may call for something different, and that's fine.
 
 Right-click on the "Root" project, Select "New" and add a “lib” folder.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.020.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.020.setup-tilda.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.021.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.021.setup-tilda.jpg]]
 
 Download the **latest** Tilda release from [[https://github.com/CapsicoHealth/Tilda/releases]] (v0.8.3 as of this writing).
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.022.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.022.setup-tilda.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.023.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.023.setup-tilda.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.024.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.024.setup-tilda.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.025.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.025.setup-tilda.jpg]]
 
 Then right click on “RootProject”, select “Properties”, “Java Build Path”, “Libraries”, “Add JARs”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.026.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.026.setup-tilda.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.027.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.027.setup-tilda.jpg]]
 
 Export all, Apply and close.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.028.setup-tilda.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.028.setup-tilda.jpg]]
 
 # First Tilda Project
 In this section, we are going to be creating a bit of infrastructure:
@@ -164,7 +164,7 @@ We want to set up a simple relationship hierarchy of projects where in the futur
 * Each “component” of the tutorial is packaged as a JAR and we can add more in the future
 * The Web project provides an overall runtime for execution.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.029b.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.029b.tutorial project.jpg]]
 
 Sample files we'll use here are available as:
 * https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files
@@ -177,112 +177,112 @@ Documentation for Migrate can be found in
 
 First, create a new Java project “TildaTutorial”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.029.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.029.tutorial project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.030.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.030.tutorial project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.031.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.031.tutorial project.jpg]]
 
 Make sure that “module-info.java” is unchecked and in the Projects tab, select “Classpath” and add “RootProject”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.032.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.032.tutorial project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.033.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.033.tutorial project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.034.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.034.tutorial project.jpg]]
 
 In the “Order and Export” tab, make sure all are exported.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.035.tutorial project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.035.tutorial project.jpg]]
 
 # Web Project
 Create a new Dynamic Web Project “TildaTutorialWeb”, and then select “Generate web.xml deployment descriptor”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.036.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.036.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.037.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.037.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.038.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.038.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.039.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.039.web project.jpg]]
 
 Copy the files `log4j2.xml` and `tilda.config.json` from the sample files folder https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files into your project’s src folder.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.040.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.040.web project.jpg]]
 
 Configure “log-path” and your database connection details to match your environment
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.041.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.041.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.042.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.042.web project.jpg]]
 
 Configure the project’s java build path properties, select the “Project” tab and add “TildaTutorial” to the Classpath.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.043.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.043.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.044.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.044.web project.jpg]]
 
 Configure the Web Deployment Assembly details and add the 2 projects we have created previously.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.045.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.045.web project.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.046.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046.web project.jpg]]
 
 # Run Configurations
 Tilda provides command-line utilities that are easy to integrate into any IDE. In Eclipse, this is achieved via Run Configurations.
 
 Create a new folder “scripts” for the run configurations we will create.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.047.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.047.run configurations.jpg]]
 
 Create a new run configuration for Gen called “Gen Tilda Tutorial” with the Project set as “TildaTutorialWeb” and the main class set as “tilda.Gen”.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.048.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.048.run configurations.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.049.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.049.run configurations.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.050.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.050.run configurations.jpg]]
 
 Parameters should be set to `${project_loc:TildaTutorial}/src/tilda_tutorial/data/_tilda.TildaTutorial.json`.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.051.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.051.run configurations.jpg]]
 
 Save to the scripts folder you just created.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.052.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.052.run configurations.jpg]]
 
 If you run “Gen” at this time, you will get an error since we haven’t created the Tilda definition file for the tutorial yet.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.053.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.053.run configurations.jpg]]
 
 Next, you need to repeat the process to create a second Run Configuration for Migrate. Create a new run configuration for Migrate called “Migrate Tilda Tutorial”, Project is “TildaTutorialWeb”, main class is “tilda.Migrate”, no parameters needed. Save to the scripts folder.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.054.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.054.run configurations.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.055.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.055.run configurations.jpg]]
 
 If you run “Migrate” at this time, the utility will hang because we haven’t created a database yet.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.056.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.056.run configurations.jpg]]
 
 From now on, the 2 run configurations are available through the shortcuts off the menu.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.056b.run configurations.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.056b.run configurations.jpg]]
 
 # Tilda Definition
 Finally, we'll create a skeleton Tilda definition file and kick start the initial version of the database. Create your project’s folder structure as “/tilda_tutorial/data”. Copy the file `_tilda.TildaTutorial.json` from the samples file folder https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.057.tilda definition.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057b.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.057b.tilda definition.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.057c.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.057c.tilda definition.jpg]]
 
 Now run Gen again and get a Woohoo!
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.058.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.058.tilda definition.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.059.tilda definition.jpg]]
 
 Once complete, Gen has generated several artifacts. Refresh your workspace so generated files are picked up.
 * Make sure no node is selected in the Navigator. Simply click on any node and then Ctrl-Click it again to unselect it
@@ -291,44 +291,44 @@ Once complete, Gen has generated several artifacts. Refresh your workspace so ge
 
 You can see a new _Tilda sub-folder has been created with files in there.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059b.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.059b.tilda definition.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.059c.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.059c.tilda definition.jpg]]
 
 # Create The Initial Database
 Create the TildaTutorial database using your favorite DB tool (e.g., PGAdmin, Toad, Azure Studio or DBeaver). Here we use [[DBeaver|https://dbeaver.io/]].
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.060.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.060.tilda definition.jpg]]
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.061.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.061.tilda definition.jpg]]
 
 You can now run Migrate and get a Woohoo!
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.062.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.062.tilda definition.jpg]]
 
 The logs are rich about what's going on and are essentially composed of 6 parts. The initialization, for the first time, will show some errors since the database is effectively empty. Those errors can be ignored.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063.tilda definition.jpg]]
 
 The utility prompts to start the analysis and warns you about having a backup. Although the Migrate utility is designed to not be destructive (it won't drop tables or columns for example), there is always a risk for any migration that something may go wrong, so having a backup is simply a good practice. Press ‘y’ followed by enter.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063b.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063b.tilda definition.jpg]]
 
 A second warning will show up if you are using a superadmin account (e.g., postgres). For Dev, it’s OK to run with the “postgres” admin account, but the utility flags this as a risk. In prod, you would not use a super user account.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063c.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063c.tilda definition.jpg]]
 
 The analysis yields a number of migration steps for your review. Type “yes” and enter to start the migration proper. Note how so far we only have an empty schema for the TildaTutorial app. Two supporting schemas TILDA and TILDATMP are created to support the database-level runtime portion of Tilda. See [[The Tilda Common Helper Database Functions|https://github.com/CapsicoHealth/Tilda/wiki/Tilda-Common-Helper-Database-Functions]] for example of what is provided.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063d.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063d.tilda definition.jpg]]
 
 Migrate also manages the necessary roles in the database for further work.
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063e.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063e.tilda definition.jpg]]
 
 And in the end, you should get a happy Woohoo!
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial/tutorial.063f.tilda definition.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063f.tilda definition.jpg]]
 
 You can check the DB to see the new schemas and tables created.
 
