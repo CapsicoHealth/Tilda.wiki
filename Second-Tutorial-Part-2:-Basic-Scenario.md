@@ -7,10 +7,11 @@ If you haven't already gone through the first tutorial, we recommend you check o
 * User
 * Form
 * TestQuestionAnswer
-* TestAnswer
 * Test_XYZ_PivotView
 * Test_View
 * Test_XYZ_Analytics_View
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_02_modeling/tutorial_02.001.model.jpg]]
 
 In this scenario, we'll create some simple bits of Java code to populate those tables with some data, and create a very simple servlet to return data to a very simple browser page.
 
