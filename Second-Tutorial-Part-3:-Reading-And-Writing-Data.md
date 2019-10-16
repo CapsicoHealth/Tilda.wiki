@@ -3,7 +3,8 @@
 |[[<-- Part 2\|Second Tutorial Part 2: Basic Scenario]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|Second Tutorial Part 4: Indices and Queries]]|
 
 # Connection Management
-Tilda wraps the standard JDBC Connection objects and adds a few extras. See 
+Tilda wraps the standard JDBC Connection objects and adds a few extras. The main classes are:
+* tilda.db.Connection ([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/Connection.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/Connection.java))
 
 ```java
 package tilda_tutorial;
