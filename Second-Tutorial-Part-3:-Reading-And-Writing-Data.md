@@ -24,16 +24,20 @@ public class Sample
     public static void main(String[] args)
       {
 
-        // The tilda.db.Connection class wraps the standard JDBC Connection class
-        // and is expected to behave the same way while offering additional capabilities.
+        // The tilda.db.Connection class wraps the standard JDBC Connection
+        // class and is expected to behave the same way while offering 
+        // additional capabilities.
         Connection C = null;
 
         try
           {
-            // The tilda.db.ConnectionPool class manages initialization-time aspects of Tilda, 
-            // and builds on top of org.apache.commons.dbcp2.BasicDataSource.
+            // The tilda.db.ConnectionPool class manages initialization
+            // time aspects of Tilda, and builds on top of 
+            // org.apache.commons.dbcp2.BasicDataSource.
             C = ConnectionPool.get("MAIN");
-            LOG.info("===== TEST 1 ===============================================================================");
+
+            LOG.info("===== TEST 1 ============================================");
+
             // Calling our logic and committing or rollbacking as appropriate.   
             if (Test1(C) == true)
               C.commit();
@@ -51,8 +55,9 @@ public class Sample
                 {
                   // Resource cleanup with a rollback by default.
                   C.rollback();
-                  // The connection is managed by th econnection pool, so close implicitly returns
-                  // the connection to the pool.
+
+                  // The connection is managed by th econnection pool, so 
+                  // close() implicitly returns the connection to the pool.
                   C.close();
                 }
               catch (SQLException E)
