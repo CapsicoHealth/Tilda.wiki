@@ -18,36 +18,35 @@ import tilda.db.ConnectionPool;
 
 public class Sample {
 
-	protected static final Logger LOG = LogManager.getLogger(Sample.class.getName());
+    protected static final Logger LOG = LogManager.getLogger(Sample.class.getName());
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		Connection C = null;
+        Connection C = null;
 
-		try {
-			C = ConnectionPool.get("MAIN");
-			LOG.info("===== TEST 1 ===============================================================================");
-			if (Test1(C) == true)
-				C.commit();
-			else
-				C.rollback();
-		} catch (Exception E) {
-			LOG.error("An exception occurred\n", E);
-		} finally {
-			if (C != null)
-				try {
-					C.rollback();
-					C.close();
-				} catch (SQLException E) {
-				}
-		}
+        try {
+            C = ConnectionPool.get("MAIN");
+            LOG.info("===== TEST 1 ===============================================================================");
+            if (Test1(C) == true)
+                C.commit();
+            else
+                C.rollback();
+        } catch (Exception E) {
+            LOG.error("An exception occurred\n", E);
+        } finally {
+            if (C != null)
+                try {
+                    C.rollback();
+                    C.close();
+                } catch (SQLException E) {
+                }
+        }
 
-	}
+    }
 
-	private static boolean Test1(Connection C) throws Exception {
-		return false;
-	}
-
+    private static boolean Test1(Connection C) throws Exception {
+        return false;
+    }
 }
 ```
 
