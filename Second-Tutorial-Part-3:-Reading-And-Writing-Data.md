@@ -85,8 +85,7 @@ Let's start with the top of the pyramid and then explore deeper as needed. With 
 
 The JavaDocs generated show the main information about that class, and its underlying table definition:
 
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.005.create-jar-project.jpg]]
-
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_02_java_app/tutorial_03.001.part3.jpg]]
 
 # Basic main class
 
