@@ -3,7 +3,8 @@
 |[[<-- Part 2\|Second Tutorial Part 2: Basic Scenario]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|Second Tutorial Part 4: Indices and Queries]]|
 
 # Connection Management
-Tilda wraps the standard JDBC Connection objects and adds a few extras. The main classes are:
+Tilda wraps the standard JDBC Connection objects and adds a few extras. We also reuse the 
+[Apache Commons DBCP2 library](https://commons.apache.org/proper/commons-dbcp/) to do pooling. The main classes are:
 * tilda.db.Connection ([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/Connection.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/Connection.java)) builds upon [java.sql.Connection](https://www.google.com/search?q=java.sql.Connection).
 * tilda.db.ConnectionPool([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/ConnectionPool.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/ConnectionPool.java)) builds upon [org.apache.commons.dbcp2.BasicDataSource](https://www.google.com/search?q=org.apache.commons.dbcp2.BasicDataSource).
 
