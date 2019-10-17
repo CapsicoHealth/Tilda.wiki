@@ -240,6 +240,23 @@ Configure the Web Deployment Assembly details and add the 2 projects we have cre
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046.web project.jpg]]
 
+We are not done yet though. If you now look at the deployment assemblies, you will notice that the RootProject is not defining its library dependencies. This is not automatic.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046a.web project.jpg]]
+
+We have to go back to the RootProject and make sure all the libraries are defined there as Deployment Assemblies as well. The main issue is that only after you have declared a project as a deployment dependency will Eclipse allow you to configure those dependent projects for deployment as well. So you have to take care of the Web project first, and then get back to the Root project. This is a one-time affair only.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046b.web project.jpg]]
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046c.web project.jpg]]
+
+You can now see the dependent libraries explicitly defined for deployment.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046d.web project.jpg]]
+
+So now, if you go back to the Web project (right-click, Properties, Deployment Assemblies), you will now see RootProject and its dependencies properly listed.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046e.web project.jpg]]
+
 # Run Configurations
 Tilda provides command-line utilities that are easy to integrate into any IDE. In Eclipse, this is achieved via Run Configurations.
 
