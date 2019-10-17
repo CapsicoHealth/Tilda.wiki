@@ -31,6 +31,7 @@ For the tutorials available on this Wiki, we’ll use the following software sta
   * http://tomcat.apache.org 
 * Eclipse IDE for Enterprise Java Developers 2019-06 R
   * https://www.eclipse.org/downloads/packages/
+  * :balloon: **NOTE**: Make sure you download the **"Enterprise Java Developer"** version of Eclipse. The plain "Java Developer" version doesn't have all the plugins we routinely use.
 * PostgreSQL 11.5
   * https://www.postgresql.org/
 
