@@ -38,7 +38,7 @@ For the tutorials available on this Wiki, we’ll use the following software sta
   * https://www.postgresql.org/
 
 Be aware that
-* There are no direct dependencies on Tomcat or Eclipse. Any Servlet container or Java IDE will do if you prefer something else.
+* There are no direct dependencies on Tomcat or Eclipse. Any Servlet container or Java IDE will do if you prefer something else. But this tutorial shows how to do things in Eclipse.
 * Java 8 is the minimum requirement, but we like to use the latest and greatest
 * Postgres 9.6 is the minimum required, but we like to use the latest and greatest (soon to be V12 as of this writing).
 
