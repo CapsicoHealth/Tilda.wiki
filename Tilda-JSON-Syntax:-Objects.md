@@ -9,11 +9,11 @@ Objects are defined as follows:
 { "name":"Organization"
  ,"description": "blah blah"
  ,"cloneAs":[
-      { "name":"xxx", "description":""
+      { "name":"xxx", "description":"Blah..." }
    ]
  ,"occ":true
  ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
- ,"lc":"NORMAL"
+ ,"lc":"NORMAL"|"READONLY"|"WORM"
  ,"tenantInit":true|false
  ,"columns":[
    ],
