@@ -43,14 +43,20 @@ That data can be used to drop dependent views (order by seq asc), and restore th
 
 For example:
 ```sql
-select 'drop view '||"depSchemaName"||'.'||"depViewName"||';'
-  from Tilda.getDependenciesDDLs('some_schema','some_table')
- order by seq asc;
-
 select "restoreScript"
   from Tilda.getDependenciesDDLs('some_schema','some_table')
  order by seq desc;
+
+select 'drop view '||"depSchemaName"||'.'||"depViewName"||';'
+  from Tilda.getDependenciesDDLs('some_schema','some_table')
+ order by seq asc;
 ```
+
+:balloon: **NOTE**: Make sure you gather the restore scripts first before you run the drop sequence. You can either go low-tech and copy the results from the restore script query and paste that into an editor of your choice for later access, or save the results in a temp table for example. In the end, you
+  - get the restore scripts,
+  - run the drops,
+  - run your alter operations you need,
+  - and then run the restore scripts.
 
 ## Column Management
 In order to support flexible migration scenarios, it's often useful to be able to rename columns, or migrate some contents from one column to another. One could think that the standard ALTER TABLE ... ALTER COLUMN facilities would be enough, but we need more flexibility and better error handling. We have 2 functions:
