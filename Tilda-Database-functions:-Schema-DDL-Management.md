@@ -58,6 +58,8 @@ select 'drop view '||"depSchemaName"||'.'||"depViewName"||';'
   - run your alter operations you need,
   - and then run the restore scripts.
 
+:balloon: **NOTE**: It is very important to understand that there are scenarios where the restore scripts may fail. For example, imagine renaming or dropping a column in the source table and one of the views refer to that column that now no longer exists: the restore script will fail. For that reason, it is VERY important that you run your drop/alter/restore scripts in a single transaction (i.e., altogether at once).
+
 ## Column Management
 In order to support flexible migration scenarios, it's often useful to be able to rename columns, or migrate some contents from one column to another. One could think that the standard ALTER TABLE ... ALTER COLUMN facilities would be enough, but we need more flexibility and better error handling. We have 2 functions:
 
