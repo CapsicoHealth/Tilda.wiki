@@ -320,6 +320,8 @@ for (String[] u: Users)
      throw new Error("Error: WHUT??? This should never happen!!! Cannot read user '"
                     +u[0]+"/"+u[1]+"' from the database."
                     );
+    // Use any field from U. 
+    ...
   }
 ```
 
