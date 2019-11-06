@@ -314,13 +314,11 @@ for (String[] u: Users)
     // of an Exception. This depends of course on your coding practices and standards
     // within your organization.
     if (U.read(C) == false)
-     throw new Error("Error: WHUT? This should never happen? Cannot read user '"
+     throw new Error("Error: WHUT??? This should never happen!!! Cannot read user '"
                     +u[0]+"/"+u[1]+"' from the database."
                     );
   }
 ```
-
-
 
 # Error handling
 Databases such as Postgres are annoyingly strict: the database will literally invalidate your session if ANY error occurs. This is annoying because errors come in various flavors of importance:
