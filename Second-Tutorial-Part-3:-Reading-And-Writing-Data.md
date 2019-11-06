@@ -234,7 +234,9 @@ for (String[] u: Users)
       // duplicate on the id, but we assume the email is stable which would no longer  
       // be true. Other cases are possible too.
       if (U.write(C) == false)
-        throw new Exception("Error: Can't create/update user record '"+u[0]+"/"+u[1]+"'.");
+        throw new Exception("Error: Can't create/update user record '"
+                           +u[0]+"/"+u[1]+"'."
+                           );
     }
 }
 ```
