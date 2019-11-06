@@ -291,6 +291,19 @@ Databases such as Postgres are annoyingly strict: the database will literally in
 
 Frankly, the last class of errors should be handled in the application layer, and Tilda manages the details internally to not throw an exception or invalidate the current transaction so that application logic can perhaps handle the issue and continue. This is critical for a simple pattern like the upsert discussed above. To avoid an error, one would otherwise have to select first, and if a record was returned, do an update or an insert. In many practical cases, we can avoid the select altogether.
 
-Under the covers, Tilda will test the error code returned by the JDBC layer and will either throw an exception (the first two classes of errors), or return a boolean false (the last class of "errors"). For Postgres, Tilda makes use of save-points to manage the error handling and is a better alternative than setting ON_ERROR_ROLLBACK which applies to all queries (not just inserts and updates which is what matters at the application level and where the third class of errors can occur). A nice description of that Postgres feature can we found [[here|https://www.endpoint.com/blog/2015/02/24/postgres-onerrorrollback-explained]].
+Under the covers, Tilda will test the error code returned by the JDBC layer and will either throw an exception (the first two classes of errors), or return a boolean false (the last class of "errors"). For Postgres, Tilda makes use of save-points to manage the error handling and is a better alternative than setting ON_ERROR_ROLLBACK which applies to all queries (not just inserts and updates which is what matters at the application level and where the third class of errors can occur). Nice descriptions of that Postgres feature/issue can we found [[here|https://www.endpoint.com/blog/2015/02/24/postgres-onerrorrollback-explained]] and [[here|https://medium.com/@FranckPachot/transaction-management-in-postgresql-and-what-is-different-from-oracle-eeae34675a77]].
 
+# Logging
+The "T" in Tilda is for transparency... You might start getting sick of hearing this all the time :) Anyways, this applies also to the runtime. Extensive logging is provided to show all the underlying details of queries being generated and executed.
 
+This is what the logging looks like for the first version of the code (insert/update) the first time it's run:
+```log
+1106.175207.015#main I          Schema|  Validating Tilda Schema 'tilda.data.tmp.TILDATMP'.
+1106.175207.015#main I          Schema|  Validating Tilda Schema 'tilda.data.TILDA'.
+1106.175207.016#main D     Enumeration|    Validating Enumeration ZoneInfo.
+1106.175207.019#main D          Object|    Validating OBJECT tilda.data.TILDA.ZoneInfo.
+1106.175207.023#main D          Object|    Validating OBJECT tilda.data.TILDA.Key.
+1106.175207.025#main D          Object|    Validating OBJECT tilda.data.TILDA.Mapping.
+1106.175207.029#main D          Object|    Validating OBJECT tilda.data.TILDA.ObjectPerf.
+1106.175207.032#main D          Object|    Validating OBJECT tilda.data.TILDA.TransPerf.
+```
