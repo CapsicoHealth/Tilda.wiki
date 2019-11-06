@@ -2,7 +2,7 @@
 
 <IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda-logo.gif">&nbsp;&nbsp;&nbsp;&nbsp;<IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda.gif">
 
-## Documentation of Tilda
+## Documentation For Tilda
 * **Main Features**
 * **[[Roadmap]]**
 * **[[Get started]]**
