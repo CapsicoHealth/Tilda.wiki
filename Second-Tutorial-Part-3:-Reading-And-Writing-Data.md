@@ -266,14 +266,31 @@ for (String[] u: Users)
   }
 ```
 
-This is much simpler and allows Tilda to figure out the best way to accomplish it.
+This is much simpler first of all, and second, it allows Tilda to figure out the best way to accomplish it.
+
+# JavaDocs
+JavaDocs are generated for the classes and the main methods and are typically accessible in context within most IDEs.
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.002.part3.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.003.part3.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.004.part3.jpg]]
+
+[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.005.part3.jpg]]
+
+# Upsert
+Upsert deserves some extra explanations. Currently, the logic does an insert/update, or an update/insert, i.e., we do not yet take advantage of the wonderful native upsert syntax from Postgres (a future feature for sure). But the most important part is to understand how objects are identified. To do an update, you need a where clause, and because you are unlikely to have a primary key in advance, you are mostly likely going to go with a natural key. Upsert will look at all the fields set since the create and determine if any natural identity can be fulfilled. If one is found, it will be used as part of the update's where clause. If not, an exception will be thrown.
+For upsert to function, it must fulfill the requirements of both insert and update, i.e., all its non-null fields must have been set (which create handles), and all the fields needed for a natural identity (in fact, any natural identify), must have been set (which would have been typically handled through lookup and which here is handled via additional set calls if needed).
+
+# Error handling
+Databases such as Postgres are annoyingly strict: the database will literally invalidate your session if ANY error occurs. This is annoying because errors come in various flavors of importance:
+- system level error, like the database went down, or ran out of disk space etc...
+- syntax error such as an invalidly written SQL statement, or referring to a column that doesn't exist or some other type related issue (comparing a date to an integer for example) etc...
+- a logical error because you issued an insert that failed due to a constraint violation for example, a missing not-null field, or tried to update a record that didn't exist in the database.
+
+Frankly, the last class of errors should be handled in the application layer, and Tilda manages the details internally to not throw an exception or invalidate the current transaction so that application logic can perhaps handle the issue and continue. This is critical for a simple pattern like the upsert discussed above. To avoid an error, one would otherwise have to select first, and if a record was returned, do an update or an insert. In many practical cases, we can avoid the select altogether.
+
+Under the covers, Tilda will test the error code returned by the JDBC layer and will either throw an exception (the first two classes of errors), or return a boolean false (the last class of "errors"). For Postgres, Tilda makes use of save-points to manage the error handling and is a better alternative than setting ON_ERROR_ROLLBACK which applies to all queries (not just inserts and updates which is what matters at the application level and where the third class of errors can occur). A nice description of that Postgres feature can we found [[here|https://www.endpoint.com/blog/2015/02/24/postgres-onerrorrollback-explained]].
 
 
-The JavaDocs generated show the main information about that class, and its underlying table definition:
-
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_02_java_app/tutorial_03.001.part3.jpg]]
-
-
-
-
-# Writing Data
