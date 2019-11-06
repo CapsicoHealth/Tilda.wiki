@@ -305,17 +305,17 @@ for (String[] u: Users)
      throw new Exception("Error: Can't create/update user record '"
                         +u[0]+"/"+u[1]+"'."
                         );
-    // Go back to the database to read all the fields from the object. In this example,
-    // the table is trivial, but you can easily imagine a larger table with lots of extra
-    // fields. Because many code patterns may not actually care about the data in the
-    // database, only to update a few fields, the read call is left to the application to
-    // manage.
-    // As a convention, because we expect this to almost never fail in practice (we just
-    // inserted or updated the object successfully), we throw an Error instead of an
-    // Exception. This would depend of course on coding practices and standards within
-    // your organization. For the same of simplicity here, we are glossing over some edge
-    // cases here where in fact, an error could happen if, let's say, the database went
-    // down between the upsert and the following select.
+    // Go back to the database to read all the fields from the object. In this
+    // example, the table is trivial, but you can easily imagine a larger table with
+    // lots of extra fields. Because many code patterns may not actually care about
+    // the data in the database, only to update a few fields, the read call is left
+    // to the application to manage.
+    // As a convention, because we expect this to almost never fail in practice (we
+    // just inserted or updated the object successfully), we throw an Error instead
+    // of an Exception. This would depend of course on coding practices and standards
+    // within your organization. For the sake of simplicity here, we are glossing over
+    // some edge cases here where in fact, an error could happen if, let's say, the
+    // database went down between the upsert and the following select.
     if (U.read(C) == false)
      throw new Error("Error: WHUT??? This should never happen!!! Cannot read user '"
                     +u[0]+"/"+u[1]+"' from the database."
