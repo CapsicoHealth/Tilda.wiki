@@ -1,5 +1,7 @@
 # Welcome to the Tilda Wiki!
 
+<IMG height="150px" src="docs/documentation/tilda-logo.gif">&nbsp;&nbsp;&nbsp;&nbsp;<IMG height="150px" src="docs/documentation/tilda.gif">
+
 ## Documentation of Tilda
 * **Main Features**
 * **[[Roadmap]]**
