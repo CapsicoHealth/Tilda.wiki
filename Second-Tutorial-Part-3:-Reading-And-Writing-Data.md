@@ -309,10 +309,12 @@ for (String[] u: Users)
     // fields. Because many code patterns may not actually care about the data in the
     // database, only to update a few fields, the read call is left to the application to
     // manage.
-    // Also note that as a convention, because we expect this to never fail in practice
-    // (we just inserted or updated the object successfully), we throw an Error instead
-    // of an Exception. This depends of course on your coding practices and standards
-    // within your organization.
+    // As a convention, because we expect this to almost never fail in practice (we just
+    // inserted or updated the object successfully), we throw an Error instead of an
+    // Exception. This would depend of course on coding practices and standards within
+    // your organization. For the same of simplicity here, we are glossing over some edge
+    // cases here where in fact, an error could happen if, let's say, the database went
+    // down between the upsert and the following select.
     if (U.read(C) == false)
      throw new Error("Error: WHUT??? This should never happen!!! Cannot read user '"
                     +u[0]+"/"+u[1]+"' from the database."
