@@ -80,6 +80,12 @@ public class Sample
 
 ```
 
+# Code Structure
+When you run Gen, Tilda generates a number of artifacts. In the first tutorial, we looked at the SQL and database-side artifacts that could be used in and of themselves. In this tutorial, we look at the Java artifacts and the overall programming model they expose. First, you have to understand the basics of those artifacts:
+- By convention (you can make your own, but do establish one), we create a package called ```data``` where all the Tilda generated code and data-access layer is going to be located.
+- 
+
+
 # Reading And Writing Data
 Let's start with the top of the pyramid and then explore deeper as needed. With the model as currently defined, Tilda generates a number of Java classes that can be used to access data. The code is simple and hopefully obvious.
 
