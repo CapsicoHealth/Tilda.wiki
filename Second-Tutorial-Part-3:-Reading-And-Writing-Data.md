@@ -285,6 +285,7 @@ Upsert deserves some extra explanations. Currently, the logic does an insert/upd
 For upsert to function, it must fulfill the requirements of both insert and update, i.e., all its non-null fields must have been set (which create handles), and all the fields needed for a natural identity (in fact, any natural identify), must have been set (which would have been typically handled through lookup and which here is handled via additional set calls if needed).
 
 :balloon: **NOTE**: Nowhere in this code was any data read from the database. The objects exist in memory and only contain the fields that were explicitly set by the application, along with fields that are set automatically (default values and the primary key refnum if auto-generated). If you wanted to get the data from the database, you'd execute a simple ```read```:
+```java
 for (String[] u: Users)
   {
     // Creating an object only creates is as a template in memory. No database
