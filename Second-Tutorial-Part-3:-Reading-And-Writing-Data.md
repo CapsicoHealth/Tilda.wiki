@@ -281,7 +281,46 @@ JavaDocs are generated for the classes and the main methods and are typically ac
 
 # Upsert
 Upsert deserves some extra explanations. Currently, the logic does an insert/update, or an update/insert, i.e., we do not yet take advantage of the wonderful native upsert syntax from Postgres (a future feature for sure). But the most important part is to understand how objects are identified. To do an update, you need a where clause, and because you are unlikely to have a primary key in advance, you are mostly likely going to go with a natural key. Upsert will look at all the fields set since the create and determine if any natural identity can be fulfilled. If one is found, it will be used as part of the update's where clause. If not, an exception will be thrown.
+
 For upsert to function, it must fulfill the requirements of both insert and update, i.e., all its non-null fields must have been set (which create handles), and all the fields needed for a natural identity (in fact, any natural identify), must have been set (which would have been typically handled through lookup and which here is handled via additional set calls if needed).
+
+:balloon: **NOTE**: Nowhere in this code was any data read from the database. The objects exist in memory and only contain the fields that were explicitly set by the application, along with fields that are set automatically (default values and the primary key refnum if auto-generated). If you wanted to get the data from the database, you'd execute a simple ```read```:
+for (String[] u: Users)
+  {
+    // Creating an object only creates is as a template in memory. No database
+    // access occurs at this point. Note that the API doesn't require a
+    // Connection object to be passed in,. which is a standard convention in
+    // Tilda to denote operations that do not access the database layer.
+    // The create method automatically lists all not-null columns (which don't
+    // have default values defined).
+    User_Data U = User_Factory.create(u[0], u[1]); // create(String id, String email)
+    
+    // Set the "name" field. It's nullable, so the setter is technically optional.
+    U.setName(u[2]);
+  
+    // We can upsert the object and specify we should try an update first, and then
+    // an insert if the update failed.
+    if (U.upsert(C, true) == false)
+     throw new Exception("Error: Can't create/update user record '"
+                        +u[0]+"/"+u[1]+"'."
+                        );
+    // Go back to the database to read all the fields from the object. In this example,
+    // the table is trivial, but you can easily imagine a larger table with lots of extra
+    // fields. Because many code patterns may not actually care about the data in the
+    // database, only to update a few fields, the read call is left to the application to
+    // manage.
+    // Also note that as a convention, because we expect this to never fail in practice
+    // (we just inserted or updated the object successfully), we throw an Error instead
+    // of an Exception. This depends of course on your coding practices and standards
+    // within your organization.
+    if (U.read(C) == false)
+     throw new Error("Error: WHUT? This should never happen? Cannot read user '"
+                    +u[0]+"/"+u[1]+"' from the database."
+                    );
+  }
+```
+
+
 
 # Error handling
 Databases such as Postgres are annoyingly strict: the database will literally invalidate your session if ANY error occurs. This is annoying because errors come in various flavors of importance:
