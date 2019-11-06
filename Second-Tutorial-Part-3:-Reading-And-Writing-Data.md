@@ -241,6 +241,33 @@ for (String[] u: Users)
 }
 ```
 
+Now, this pattern of "if insert fails, update", or "if update fails, insert", is rather common: it's essentially Upsert. Some databases such as Postgres have great support for efficient upsert operations, and Postgres goes the extra mile by offering a syntax that is dead easy to use. Tilda offers a simple API entry point to do the same and control the order of insert/update or update/insert. What is best to use really depends on your use case. For this tutorial, we want to write code that could potentially be run over and over again, and does all the updating properly. As such, only the first time this code is run will an insert succeed. We can therefore optimize the whole process and try an update first (which will succeed in all cases except the first time), and then do an insert (only for the first time).
+
+```java
+for (String[] u: Users)
+  {
+    // Creating an object only creates is as a template in memory. No database
+    // access occurs at this point. Note that the API doesn't require a
+    // Connection object to be passed in,. which is a standard convention in
+    // Tilda to denote operations that do not access the database layer.
+    // The create method automatically lists all not-null columns (which don't
+    // have default values defined).
+    User_Data U = User_Factory.create(u[0], u[1]); // create(String id, String email)
+    
+    // Set the "name" field. It's nullable, so the setter is technically optional.
+    U.setName(u[2]);
+  
+    // We can upsert the object and specify we should try an update first, and then
+    // an insert if the update failed.
+    if (U.upsert(C, true) == false)
+     throw new Exception("Error: Can't create/update user record '"
+                        +u[0]+"/"+u[1]+"'."
+                        );
+  }
+```
+
+This is much simpler and allows Tilda to figure out the best way to accomplish it.
+
 
 The JavaDocs generated show the main information about that class, and its underlying table definition:
 
