@@ -91,7 +91,7 @@ When you run Gen, Tilda generates a number of artifacts. In the first tutorial, 
 - In addition, for every table/view generated in the model, 2 classes are generated: ```TILDA__XXX.java``` and ```TILDA__XXX_Factory.java```. We will go into the details of those classes in more details later on. They are prefixed with ```TILDA__``` for two reasons: (1) to make them look like generated things and avoid being used in your app, and (2) to also avoid these classes from getting auto-completed in modern IDEs vs the application-level classes.
 - Finally, there is a ```TILDA__1.0.java``` class that contains schema-level logic and reusable code for all the entity-related classes.
 - In the ```data``` folder, application-level classes are generated for developers to put their custom data access logic there. The class ```Xxx_Data.java``` inherits from ```_Tilda/TILDA__XXX.java``` and ```Xxx_Factory.java``` inherits from ```_Tilda/TILDA__XXX_Factory.java```. All Tilda code creates instances of app-level classes, and the underlying Tilda classes are not instantiatable directly.
-- As their name indicate, the ```Xxx_Data``` class represents an instance of a record in a data store, and the ```Xxx_Factory``` class contains factory-level methods to create instances of the data class or handle various transformations (such as JSON or CSV serialization/deserialization).
+- As their names indicate, the ```Xxx_Data``` class represents an instance of a record in a data store, and the ```Xxx_Factory``` class contains factory-level methods to create instances of the data class or handle various transformations (such as JSON or CSV serialization/deserialization).
 
 :balloon: **NOTE**: A single entity defined in the Tilda JSON definition file may result in multiple java-level objects to be generated (such as with View Realization which we use in this tutorial, or table cloning).
 
@@ -108,7 +108,24 @@ The way Tilda generates its APIs is completely defined by the Tilda JSON definit
 - In order to lookup an object, you generally have to have a primary key, or any other natural identity (i.e., a unique index).
 - In order to lookup a list of objects, you generally have to have one or more fields, generally mapping to a non-unique index.
 
-If we take the User entity defined in this tutorial, we have defined all those things:
+If we take the User entity defined in this tutorial, it's defined as follows:
+```javascript
+{ "name":"User"
+ ,"description":"Users"
+ ,"columns":[
+     { "name":"id"   , "type":"STRING", "size": 40, "nullable":false, "description":"The user's id"    }
+    ,{ "name":"email", "type":"STRING", "size":255, "nullable":false, "description":"The user's email" }
+   ]
+ ,"primary": { "autogen": true, "keyBatch": 500 }
+ ,"indices": [ 
+     { "name":"Id"   , "columns": ["id"   ] }
+    ,{ "name":"Email", "columns": ["email"] }
+    ,{ "name":"All"                        , "orderBy": ["lastUpdated"]}
+   ]
+}
+```
+
+We have defined all those things:
 - A set of not-null fields (```id``` and ```email```)
 - A primary Key (auto-generated, and thus, ```refnum```)
 - Two natural identities (unique indices, i.e., indices without an orderBy definition)
@@ -117,7 +134,7 @@ If we take the User entity defined in this tutorial, we have defined all those t
 - A non-unique index
   - The index ```All``` with only an orderBy over ```lastUpdated```
 
-Every one of those definitions in effect will generate an API in the factory class, respectively:
+Every one of those definitions in effect will generate APIs in the factory class, respectively:
 ```java
 static public User_Data create(String id, String email) throws Exception;
 static public User_Data lookupByPrimaryKey(long refnum) throws Exception;
@@ -126,9 +143,13 @@ static public User_Data lookupByEmail(String email) throws Exception;
 static public ListResults<User_Data> lookupWhereAll(Connection C, int Start, int Size) throws Exception;
 ```
 
-At the core of Tilda when Java is used, we establish compile-time artifacts that capture the semantics of the entity at many levels. This helps a lot hen doing rapid iterative development where the semantics of entities might change. With compile-time artifacts, a change in not-null fields will change the create() API and as such, it will be flagged anywhere it's used throughout your code. Other frameworks using run-time code generation are unable to do this typically. Similarly, removing or changing a natural identity (a unique index constraint), or changing privileged access methods (backed by indices in the database) will change Factory-level APIs and will immediately be flagged by the compiler across a project.
+At the core of Tilda in Java, we establish compile-time artifacts that capture the semantics of the entity at many levels. This helps a lot when doing rapid iterative development (the 'I' in Tilda) where the semantics of entities will invariably change. With compile-time artifacts, a change in not-null fields will change the create() API and as such, it will be flagged anywhere it's used throughout your code. Other frameworks using run-time code generation are unable to do this typically. Similarly, removing or changing a natural identity (a unique index constraint), or changing privileged access methods (backed by indices in the database) will change Factory-level APIs and will immediately be flagged by the compiler across a project.
 
 :balloon: **NOTE**: In our experience, this is fairly radical as it encourages "breaking the schema" without fear of actually breaking the application at runtime accidentally. Complex migrations already handled automatically by the Migrate utility are also supported natively of sorts through the Java compiler.
+
+:balloon: **NOTE**: If you look closely, there is a material difference between the ```lookupByXxx``` methods that return a single Object, and the ```lookupWhereXxx``` methods that return a list: The ```lookupWhereXxx``` methods take in a Connection object. This is a pattern throughout the Tilda API: Passing a Connection object to an API implies that API will access the database. We'll see below how this manifests itself in practice, but:
+- The ```lookupWhereXxx``` methods access the data store by executing a select query and returning 0 or more records that have been fully read from the data store.
+- The ```create``` and ```lookupByXxx``` methods initialize an in-memory object that can then be further manipulated or modified until it is actually written to or read from the data store.
 
 
 # Reading And Writing Data
