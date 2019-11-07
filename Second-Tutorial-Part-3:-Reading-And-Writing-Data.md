@@ -157,7 +157,8 @@ As for the Data class, you will find all the getters and setters you might expec
 :balloon: **NOTE**: There are settings when defining an entity in the Tilda JSON definition file that will affect how those methods are generated. For example:
 - ``invariant`` fields will have a setter that will fail if it's used at any time after an object has been written to the database.
 - A nullable field will have an ```isXxxNull()``` method whereas a not-null field won't.
-- If the entity's ```lc``` (life-cycle) is defined as READ_ONLY, then the Write method won't be generated. 
+- If the entity's ```lc``` (life-cycle) is defined as READ_ONLY, then the Write method and setters won't be generated. 
+- If the entity's ```lc``` is WORM (Write Once Read Many), setters and write will fail after the first time an object was initially created (i.e., inserts and selects only, but no update).
 
 # Reading And Writing Data
 In this section, we'll create a simple piece of code that generates a bunch of records for users and test questions. When thinking about the Tilda APIs, it's simpler to think of them in terms of regex-like patterns:
