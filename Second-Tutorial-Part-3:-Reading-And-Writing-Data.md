@@ -281,11 +281,11 @@ JavaDocs are generated for the classes and the main methods and are typically ac
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.005.part3.jpg]]
 
 # Upsert
-Upsert deserves some extra explanations. Currently, the logic does an insert/update, or an update/insert, i.e., we do not yet take advantage of the wonderful native upsert syntax from Postgres (a future feature for sure). But the most important part is to understand how objects are identified. To do an update, you need a where clause, and because you are unlikely to have a primary key in advance, you are mostly likely going to go with a natural key. Upsert will look at all the fields set since the create and determine if any natural identity can be fulfilled. If one is found, it will be used as part of the update's where clause. If not, an exception will be thrown.
+Upsert deserves some extra explanations. Currently, it is implemented as an insert/update or an update/insert, i.e., we do not yet take advantage of the wonderful native upsert syntax from Postgres (a future feature for sure). But the most important part is to understand how objects are identified. To do an update, you need a where clause, and because you are unlikely to have a primary key in advance, you are mostly likely going to go with a natural key. Upsert will look at all the fields set since the create and determine if any natural identity can be fulfilled. If one is found, it will be used as part of the update's where clause. If not, an exception will be thrown.
 
-For upsert to function, it must fulfill the requirements of both insert and update, i.e., all its non-null fields must have been set (which create handles), and all the fields needed for a natural identity (in fact, any natural identify), must have been set (which would have been typically handled through lookup and which here is handled via additional set calls if needed).
+For upsert to function, it must fulfill the requirements of both insert and update, i.e., all its non-null fields must have been set (which create handles), and all the fields needed for a natural identity (in fact, any natural identify), must have been set (which would have been typically handled through lookup and which here is handled via additional set calls if needed). Clearly, if you know the object already exists, then an update you suffice, and if you knew the object didn't exist, then a create would suffice. The whole point of an upsert is to cover both cases simultaneously as to be transparent.
 
-:balloon: **NOTE**: Nowhere in this code was any data read from the database. The objects exist in memory and only contain the fields that were explicitly set by the application, along with fields that are set automatically (default values and the primary key refnum if auto-generated). If you wanted to get the data from the database, you'd execute a simple ```read```:
+:balloon: **NOTE**: Nowhere in this code was any data read from the database. The objects exist in memory and only contain the fields that were explicitly set by the application, along with fields that are set automatically (default values and the primary key refnum if auto-generated). If you try to ```get``` a field that wasn't ```set``` first, you'd get an exception. If you wanted to get the data from the database, you'd execute a simple ```read```:
 ```java
 for (String[] u: Users)
   {
@@ -327,7 +327,7 @@ for (String[] u: Users)
 ```
 
 # Error handling
-Databases such as Postgres are annoyingly strict: the database will literally invalidate your session if ANY error occurs. This is annoying because errors come in various flavors of importance:
+Postgres can be annoyingly strict sometimes. In particular, the database will literally invalidate your session if ANY error occurs: you won't be able to issue any further query and need to immediately commit or rollback. This is annoying because errors come in all sorts of flavors of importance:
 - system level error, like the database went down, or ran out of disk space etc...
 - syntax error such as an invalidly written SQL statement, or referring to a column that doesn't exist or some other type related issue (comparing a date to an integer for example) etc...
 - a logical error because you issued an insert that failed due to a constraint violation for example, a missing not-null field, or tried to update a record that didn't exist in the database.
