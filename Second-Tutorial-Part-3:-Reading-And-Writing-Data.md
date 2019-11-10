@@ -341,12 +341,36 @@ The "T" in Tilda is for transparency... You might start getting sick of hearing 
 
 This is what the logging looks like for the first version of the code (insert/update) the first time it's run:
 ```log
-1106.175207.015#main I          Schema|  Validating Tilda Schema 'tilda.data.tmp.TILDATMP'.
-1106.175207.015#main I          Schema|  Validating Tilda Schema 'tilda.data.TILDA'.
-1106.175207.016#main D     Enumeration|    Validating Enumeration ZoneInfo.
-1106.175207.019#main D          Object|    Validating OBJECT tilda.data.TILDA.ZoneInfo.
-1106.175207.023#main D          Object|    Validating OBJECT tilda.data.TILDA.Key.
-1106.175207.025#main D          Object|    Validating OBJECT tilda.data.TILDA.Mapping.
-1106.175207.029#main D          Object|    Validating OBJECT tilda.data.TILDA.ObjectPerf.
-1106.175207.032#main D          Object|    Validating OBJECT tilda.data.TILDA.TransPerf.
+1110.093316.780#main I  ConnectionPool|      ~~ G E T T I N G   C O N N E C T I O N  -----  MAIN
+1110.093316.783#main I  ConnectionPool|      ~~ G O T           C O N N E C T I O N  -----  MAIN, 1/2/20
+1110.093316.783#main I          Sample|  ===== TEST 1 ============================================
+1110.093316.787#main I          Parser|  Loading the tilda key definitions.
+1110.093316.787#main I  ConnectionPool|      ~~ G E T T I N G   C O N N E C T I O N  -----  KEYS
+1110.093316.789#main I  ConnectionPool|      ~~ G O T           C O N N E C T I O N  -----  KEYS, 2/1/20
+1110.093316.791#main D    QueryDetails|      ~~ [TILDA.Key]: select  TILDA.Key."refnum", TILDA.Key."name", TILDA.Key."max", TILDA.Key."count", TILDA.Key."created", TILDA.Key."lastUpdated", TILDA.Key."deleted" from TILDA.Key where (TILDA.Key."deleted" is null) order by TILDA.Key."name" ASC
+1110.093316.797#main D     PerfTracker|      ~~    Selected 9 records in 6.00ms
+1110.093316.798#main I      Connection|      ~~ R O L L B A C K                          -----  KEYS: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.799#main I      Connection|      ~~ C L O S I N G   A N D   R E T U R N I N G   C O N N E C T I O N  -----  KEYS: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.799#main I  ConnectionPool|      ~~ G E T T I N G   C O N N E C T I O N  -----  KEYS
+1110.093316.800#main I  ConnectionPool|      ~~ G O T           C O N N E C T I O N  -----  KEYS, 2/1/20
+1110.093316.807#main D    QueryDetails|      ~~ [TILDA.Key]: update TILDA.Key set "max" = "max" + "count" where Key."refnum" = 6
+1110.093316.819#main D     PerfTracker|      ~~    Updated 1 records in 11.00ms
+1110.093316.821#main D    QueryDetails|      ~~ [TILDA.Key]: select  TILDA.Key."refnum", TILDA.Key."name", TILDA.Key."max", TILDA.Key."count", TILDA.Key."created", TILDA.Key."lastUpdated", TILDA.Key."deleted" from TILDA.Key where (TILDA.Key."refnum"=?)
+1110.093316.822#main D    QueryDetails|      ~~    refnum: 6; name: [18] TILDATUTORIAL.USER; max: 501; count: 500; created: 2019-10-17T05:36:20.679825Z[Etc/UTC]; createdETL: null; lastUpdated: 2019-10-17T05:36:20.679825Z[Etc/UTC]; lastUpdatedETL: null; deleted: NULL;
+1110.093316.824#main D     PerfTracker|      ~~    Selected 1 records in 5.00ms
+1110.093316.824#main D     Key_Factory|  Refilled 'TILDATUTORIAL.USER' keys 502 - 1001
+1110.093316.825#main I      Connection|      ~~ C O M M I T                              -----  KEYS: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.826#main I      Connection|      ~~ C L O S I N G   A N D   R E T U R N I N G   C O N N E C T I O N  -----  KEYS: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.827#main D    QueryDetails|      ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+1110.093316.827#main D    QueryDetails|      ~~    refnum: 502; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+1110.093316.846#main D     PerfTracker|      ~~    Inserted 1 records in 19.00ms
+1110.093316.846#main D    QueryDetails|      ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+1110.093316.846#main D    QueryDetails|      ~~    refnum: 503; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+1110.093316.849#main D     PerfTracker|      ~~    Inserted 1 records in 2.00ms
+1110.093316.849#main D    QueryDetails|      ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+1110.093316.849#main D    QueryDetails|      ~~    refnum: 504; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+1110.093316.851#main D     PerfTracker|      ~~    Inserted 1 records in 2.00ms
+1110.093316.852#main I      Connection|      ~~ C O M M I T                              -----  MAIN: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.853#main I      Connection|      ~~ R O L L B A C K                          -----  MAIN: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
+1110.093316.853#main I      Connection|      ~~ C L O S I N G   A N D   R E T U R N I N G   C O N N E C T I O N  -----  MAIN: jdbc:postgresql://localhost:5433/TildaTutorial?reWriteBatchedInserts=trueUSER=postgres, PostgreSQL V11.1
 ```
