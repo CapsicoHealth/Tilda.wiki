@@ -12,4 +12,6 @@ In the previous section, we saw how indices are used to generate lookupBy and lo
 
 # Queries
 
-# QueryHelper
+# Query Helper
+
+# Record Processors
