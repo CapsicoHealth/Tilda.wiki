@@ -379,3 +379,56 @@ JDBC Message: ERROR: duplicate key value violates unique constraint "user_id".  
     ~~    refnum: 0; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: null; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
     ~~    Updated 1 records in 2.00ms
 ```
+
+As you can see, we try to insert first, and then, since that fails, we then try to update. If we run the second code sample, where we (1) use upsert which is simpler, and (2) privilege the use case of an update first, you will then see a reversed scenario logged. We'll truncate the table and rerun a "first-time" usecase.
+```log
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 1502; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   No record Updated  in 6.00ms
+[TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+   refnum: 1503; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Inserted 1 records in 5.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."refnum"=?)
+   refnum: 1503; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 3.00ms
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 1504; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   No record Updated  in 2.00ms
+[TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+   refnum: 1505; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Inserted 1 records in 2.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."refnum"=?)
+   refnum: 1505; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 1.00ms
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 1506; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   No record Updated  in 2.00ms
+[TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+   refnum: 1507; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Inserted 1 records in 3.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."refnum"=?)
+   refnum: 1507; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 1.00ms
+```
+
+the code is attempting an update first, and as that fails since this is the first time, it will then do an insert. Then it will refresh the object with a select. If we run this again, as a second time, the initial update will succeed, so no insert.
+```log
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 2002; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Updated 1 records in 7.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."id"=?)
+   refnum: 2002; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 1.00ms
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 2003; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Updated 1 records in 3.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."id"=?)
+   refnum: 2003; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 1.00ms
+[TILDATUTORIAL.User]: update TILDATUTORIAL.User set "refnum"=?,"id"=?,"email"=?,"name"=?,"created"=statement_timestamp(),"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."id"=?)
+   refnum: 2004; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Updated 1 records in 3.00ms
+[TILDATUTORIAL.User]: select  TILDATUTORIAL.User."refnum", TILDATUTORIAL.User."id", TILDATUTORIAL.User."email", TILDATUTORIAL.User."name", TILDATUTORIAL.User."created", TILDATUTORIAL.User."lastUpdated", TILDATUTORIAL.User."deleted" from TILDATUTORIAL.User where (TILDATUTORIAL.User."id"=?)
+   refnum: 2004; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+   Selected 1 records in 3.00ms
+```
