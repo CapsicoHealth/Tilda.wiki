@@ -351,3 +351,31 @@ This is what the logging looks like for the first version of the code (insert/up
    refnum: 504; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
    Inserted 1 records in 2.00ms
 ```
+
+The second time the code is run, we'd have the following logs:
+```log
+    ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+    ~~    refnum: 1002; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+JDBC Error: No row updated or inserted: SQLState=23505, ErrorCode=0
+JDBC Message: ERROR: duplicate key value violates unique constraint "user_id".  Detail: Key (id)=(Tom) already exists.
+    ~~    No record Inserted  in 23.00ms
+    ~~ [TILDATUTORIAL.User]: update TILDATUTORIAL.User set "id"=?,"email"=?,"name"=?,"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."email"=?)
+    ~~    refnum: 0; id: [3] Tom; email: [12] tom@blah.com; name: [9] Blah, Tom; created: null; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+    ~~    Updated 1 records in 5.00ms
+    ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+    ~~    refnum: 1003; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+JDBC Error: No row updated or inserted: SQLState=23505, ErrorCode=0
+JDBC Message: ERROR: duplicate key value violates unique constraint "user_id".  Detail: Key (id)=(Mary) already exists.
+    ~~    No record Inserted  in 2.00ms
+    ~~ [TILDATUTORIAL.User]: update TILDATUTORIAL.User set "id"=?,"email"=?,"name"=?,"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."email"=?)
+    ~~    refnum: 0; id: [4] Mary; email: [13] mary@blah.com; name: [10] Bleh, Mary; created: null; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+    ~~    Updated 1 records in 2.00ms
+    ~~ [TILDATUTORIAL.User]: insert into TILDATUTORIAL.User("refnum","id","email","name","created","lastUpdated") values (?,?,?,?, statement_timestamp(), statement_timestamp())
+    ~~    refnum: 1004; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+JDBC Error: No row updated or inserted: SQLState=23505, ErrorCode=0
+JDBC Message: ERROR: duplicate key value violates unique constraint "user_id".  Detail: Key (id)=(Jean) already exists.
+    ~~    No record Inserted  in 2.00ms
+    ~~ [TILDATUTORIAL.User]: update TILDATUTORIAL.User set "id"=?,"email"=?,"name"=?,"lastUpdated"=statement_timestamp() where (TILDATUTORIAL.User."email"=?)
+    ~~    refnum: 0; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: null; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
+    ~~    Updated 1 records in 2.00ms
+```
