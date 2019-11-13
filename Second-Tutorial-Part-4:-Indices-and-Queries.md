@@ -94,7 +94,7 @@ ListResults<TestQuestionAnswer_Data> L = lookupWhereForm(C, "Xyz", 0, -1);
 ```
 For larger datasets, expecting hundreds of thousands of records maybe, you can then loop:
 ```java
-int count = 5000;
+int count = 10_000;
 int start = 0;
 ListResults<TestQuestionAnswer_Data> L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, count);
 while (L.isEmpty() == false)
@@ -111,20 +111,20 @@ while (L.isEmpty() == false)
 
 ```
 
-But it will query the database and load all objects in a list, here up to 5,000 items long. If you have truly large datasets that need processing, that strategy can come short:
-- You have to go back to the database every 5,000 records
+But it will query the database and load all objects in a list, here up to 10,000 items long. If you have truly large datasets that need processing, that strategy can come short:
+- You have to go back to the database every 10,000 records and reissue a new query every time, with a cursor to skip ahead etc...
 - If you have millions of records to process, this can get problematic.
 
-Of course, you can increase your count based on your needs, but even so, let's say you increase it to 50,000, my guess is that you have larger data needs anyways, maybe need to process millions of records etc... The solution is to use a record processor in a "Visitor"-like pattern to process records one by one and likely never keep more than one record in memory at any given time. For that, you need a record processor:
+Of course, you can increase your count based on your needs, but even so, let's say you increase it to 50,000, my guess is that you have larger data needs anyways. The solution is to use an ObjectProcessor in a "Visitor"-like pattern to process records one by one and likely never keep more than one record in memory at any given time.
 ```java
-private static class MyRecordProcessor implements ObjectProcessor<TestQuestionAnswer_Data>
+private static class MyProcessor implements ObjectProcessor<TestQuestionAnswer_Data>
   {
     @Override
     public boolean process(int Index, TestQuestionAnswer_Data Obj)
     throws Exception
       {
         // ...
-        // Do something with Object
+        // Do something with Data Object
         // ...
         return true; // or false if failure and need to abort.
       }
@@ -133,7 +133,9 @@ private static class MyRecordProcessor implements ObjectProcessor<TestQuestionAn
 private static void Test3(Connection C)
 throws Exception
   {
-    MyRecordProcessor RP = new MyRecordProcessor();
-    TestQuestionAnswer_Factory.lookupWhereForm(C, RP, "Xyz", 0, -1);
+    MyProcessor P = new MyProcessor ();
+    TestQuestionAnswer_Factory.lookupWhereForm(C, P, "Xyz", 0, -1);
   }
 ```
+
+In our experience, if the work you want to do doesn't fit in the first scenario (simply loading all records in memory), the third approach (a custom ObjectProcessor) only adds a few extra lines of java boilerplate code vs the loop approach, is less prone to bugs, provides a simpler API overall, and packages object-level processing logic in a nice reusable class etc... We have rarely used the second approach (looping).
