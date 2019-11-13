@@ -115,7 +115,7 @@ But it will query the database and load all objects in a list, here up to 10,000
 - You have to go back to the database every 10,000 records and reissue a new query every time, with a cursor to skip ahead etc...
 - If you have millions of records to process, this can get problematic.
 
-Of course, you can increase your count based on your needs, but even so, let's say you increase it to 50,000, my guess is that you have larger data needs anyways. The solution is to use an ObjectProcessor in a "Visitor"-like pattern to process records one by one and likely never keep more than one record in memory at any given time.
+Of course, you can increase your count based on your needs, but even so, let's say you increase it to 50,000, my guess is that you have larger data needs anyways. The solution is to use an Object Processor in a "Visitor"-like pattern to process records one by one and likely never keep more than one record in memory at any given time.
 ```java
 private static class MyProcessor implements ObjectProcessor<TestQuestionAnswer_Data>
   {
