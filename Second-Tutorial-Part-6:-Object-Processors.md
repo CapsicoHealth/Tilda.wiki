@@ -2,7 +2,7 @@
 | :--- | :---: | ---: |
 |[[<-- Part 5\|Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 7 -->\|Second Tutorial Part 7: Servlets]]|
 
-# Record Processors
+# Object Processors
 All ```lookupWhere``` methods have 2 implementations. The first one which we have covered so far simply returns a list. The method can specify a start/size to enable looping and processing larger datasets. For data that is expected to be small (thousands of records), you can simply load all:
 ```java
 ListResults<TestQuestionAnswer_Data> L = lookupWhereForm(C, "Xyz", 0, -1);
