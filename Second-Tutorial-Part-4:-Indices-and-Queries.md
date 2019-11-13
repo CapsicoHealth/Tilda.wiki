@@ -35,7 +35,7 @@ As per [[Tilda JSON Syntax: Object Indices|Tilda JSON Syntax: Object Indices]], 
 
 The object ```TestQuestionAnswer``` defines a unique index over ```type```, ```questionId``` and ```answerSeq```, but it's totally expected to allow the application to get a list of all question/answers for a single Test type, and so the second non-unique index is declared with ```"db":"false"```. This methods generated will be:
 ```java
-TestQuestionAnswer_Data       lookupByFormAnswer(String type, String questionId, int answerSeq)
+TestQuestionAnswer_Data lookupByFormAnswer(String type, String questionId, int answerSeq)
 throws Exception;
 
 List<TestQuestionAnswer_Data> lookupWhereForm(Connection C, String type, int Start, int Size)
@@ -43,6 +43,38 @@ throws Exception;
 ```
 
 # Queries
+The next level of richness comes with defining queries with more flexible where-clauses. Indices with ```"db":"false"``` can easily be expressed as queries as well.
+```javascript
+,"queries": [
+    { "name"  :"Form",
+      "description": "blah blah",
+      "from"  : [], 
+      "wheres": [
+          { "db": "*", "clause": "((type=?() AND deleted is null AND lastUpdated >= ?(Start) AND lastUpdated < ?(End)" }
+       ],
+      "orderBy": ["questionId asc", "answerSeq asc" ]
+    }
+  ]
+```
+
+Here, we created a query that pretty much functions like the ```Form``` index, but with some extra logic:
+- excluding deleted records
+- returning records within a range for ```lastUpdated```.
+
+The syntax for [[queries|Tilda JSON Syntax: Object And View Queries]] describe the main elements. You can:
+- Specify additional tables that would be joined as per the from-clause of an SQL statement, i.e., you have to specify all the join constraints in your where-clause.
+- In the future, one will be able to specify where-clauses that would apply to specific database targets. a ```"db":"*"``` simply states the query would work across all databases targeted by the application.
+- If you specify an ```orderBy```, you'll bet a ```lookupWhere``` vs a ```lookupBy```.
+- The syntax for where-clauses is simple but has a few rules:
+  - the ```?``` character is used for parameter placing with a syntax (similar to regular SQL) followed by parentheses. These can be empty, as in ```?()```, or specify an additional name, as in ```?(Start)``` which allows you to not only define multiple values for the same column, but also add extra semantics in the parameter defined for the generated method:
+```
+List<TestQuestionAnswer_Data> lookupWhereForm(Connection C
+                                            , String type, ZonedDateTime lastUpdatedStart, ZonedDateTime lastUpdatedEnd
+                                            , int Start, int Size)
+throws Exception;
+```
+
+:balloon: **NOTE**: Always think hard about your names. Both indices and queries result in ```lookupBy``` and ```lookupWhere``` methods being generated. Tilda will check that the names are unique across the two sets of definitions, but your name should convey what each is doing clearly.
 
 # Query Helper
 
