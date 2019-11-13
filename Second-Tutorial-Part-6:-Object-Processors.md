@@ -78,3 +78,34 @@ public static void lookupWhereComplexQuery
   }
 ```
 Of course, you will want to factor out the repetitive code for maintainability.
+```java
+protected static SelectQuery getSearchQuery(Connection C, String typeSearchStr)
+throws Exception
+  {
+    SelectQuery Q = newSelectQuery(C);
+    if (TextUtil.isNullOrEmpty(typeSearchStr) == false)
+      {
+        String[] tokens = typeSearchStr.split("\\s+");
+        List<String> L = new ArrayList<String>();
+        for (String t : tokens)
+          if (TextUtil.isNullOrEmpty(t) == false)
+            L.add("%" + t + "%");
+        Q.like(COLS.TYPE, CollectionUtil.toStringArray(L), false, true);
+      }
+    Q.and()
+    .isNull(COLS.DELETED);
+    return Q;
+  }
+
+public static ListResults<TestQuestionAnswer_Data> lookupWhereComplexQuery(Connection C, String typeSearchStr, int start, int size)
+throws Exception
+  {
+    return runSelect(C, getSearchQuery(C, typeSearchStr), start, size);
+  }
+
+public static void lookupWhereComplexQuery(Connection C, ObjectProcessor<TestQuestionAnswer_Data> P, String typeSearchStr, int start, int size)
+throws Exception
+  {
+    runSelect(C, getSearchQuery(C, typeSearchStr), P, start, size);
+  }
+```
