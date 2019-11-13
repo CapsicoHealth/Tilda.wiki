@@ -84,7 +84,30 @@ throws Exception;
 :balloon: **NOTE**: Although Tilda uses a compiler to make sense of the where-clause and detect the bindings, it still cannot guarantee that the generated query will work as expected at runtime. Make sure you test your code.
 
 # Query Helper
-The next level or richness for defining where-clauses involves essentially custom queries written in Java using the QueryHelper class.
+The next level or richness for defining where-clauses involves essentially custom queries written in Java using the Query Helper facilities. Let's imagine that one builds a search UI with a text field. The idea is that we'd want to tokenize that text field and issue a ```like``` query. This cannot be done using the query facility outlined above because of the inherent dynamic nature of the scenario: the user may type 1 or more "tokens".
+
+Although you can write such a piece of code pretty much anywhere you wish, the Tilda convention is to do it in the application-level Factory class, and follow the standard pattern of the ```lookupWhere``` methods. Here, we propose the following public static method in the TestQuestionAnswer_Factory class.
+```java
+public static ListResults<TestQuestionAnswer_Data> 
+              lookupWhereComplexQuery
+              (Connection C, String typeSearchStr, int start, int size)
+              throws Exception
+  {
+    SelectQuery Q = newSelectQuery(C);
+    if (TextUtil.isNullOrEmpty(typeSearchStr) == false)
+      {
+        String[] tokens = typeSearchStr.split("\\s+");
+        List<String> L = new ArrayList<String>();
+        for (String t : tokens)
+          if (TextUtil.isNullOrEmpty(t) == false)
+            L.add("%" + t + "%");
+        Q.like(COLS.TYPE, CollectionUtil.toStringArray(L), false, true);
+      }
+    Q.and()
+     .isNull(COLS.DELETED);
+    return runSelect(C, Q, start, size);
+  }
+```
 
 
 # Record Processors
