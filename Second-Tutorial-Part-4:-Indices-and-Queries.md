@@ -66,17 +66,23 @@ The syntax for [[queries|Tilda JSON Syntax: Object And View Queries]] describe t
 - In the future, one will be able to specify where-clauses that would apply to specific database targets. a ```"db":"*"``` simply states the query would work across all databases targeted by the application.
 - If you specify an ```orderBy```, you'll bet a ```lookupWhere``` vs a ```lookupBy```.
 - The syntax for where-clauses is simple but has a few rules:
-  - the ```?``` character is used for parameter placing with a syntax (similar to regular SQL) followed by parentheses. These can be empty, as in ```?()```, or specify an additional name, as in ```?(Start)``` which allows you to not only define multiple values for the same column, but also add extra semantics in the parameter defined for the generated method:
+  - the ```?``` character is used for parameter placing with a syntax (similar to regular SQL) followed by parentheses. These can be empty, as in ```?()```, or specify an additional name, as in ```?(Start)``` which allows you to not only define multiple values for the same column, but also add extra semantics in the parameter defined for the generated method.
+  - The ```?()``` construct must be lexically close to the column it would bind to, i.e., separated by an operator. This limit for example the ability to create much more complex queries with ```in``` clauses, or calling more complex functions etc...
 ```
-List<TestQuestionAnswer_Data> lookupWhereForm(Connection C, String type
-                                                          , ZonedDateTime lastUpdatedStart
-                                                          , ZonedDateTime lastUpdatedEnd
-                                                          , int Start, int Size)
+List<TestQuestionAnswer_Data> lookupWhereForm
+    (Connection C, String type
+                 , ZonedDateTime lastUpdatedStart
+                 , ZonedDateTime lastUpdatedEnd
+                 , int Start, int Size)
 throws Exception;
 ```
 
 :balloon: **NOTE**: Always think hard about your names. Both indices and queries result in ```lookupBy``` and ```lookupWhere``` methods being generated. Tilda will check that the names are unique across the two sets of definitions, but your name should convey what each is doing clearly.
 
+:balloon: **NOTE**: Although Tilda uses a compiler to make sense of the where-clause and detect the bindings, it still cannot guarantee that the generated query will work as expected at runtime. Make sure you test your code.
+
 # Query Helper
+The next level or richness for defining where-clauses involves essentially custom queries written in Java using the QueryHelper class.
+
 
 # Record Processors
