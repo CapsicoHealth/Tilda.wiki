@@ -24,7 +24,7 @@ We will cover each of those, from simple to complex, in separate articles:
   * [[Second Tutorial Part 3: Reading And Writing Data]]
   * [[Second Tutorial Part 4: Indices and Queries]]
   * [[Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]
-  * [[Second Tutorial Part 6: Record Processors]]
+  * [[Second Tutorial Part 6: Object Processors]]
   * [[Second Tutorial Part 7: Servlets]]
   * [[Second Tutorial Part 8: JSON and CSV Export]]
   * [[Second Tutorial Part 9: Logging And Performance Monitoring]]
