@@ -8,6 +8,8 @@ In the previous section, we saw how indices are used to generate lookupBy and lo
 - simple queries
 - custom queries
 
+In our experience, 90% of needs can be satisfied with just indices, while 9% can be satisfied with queries, and in the rare case where you need something more complex, the last 1%, you can use custom query code. Obviously, your mileage will vary a bit, but this is what we have experienced across several projects.
+
 # Indices
 In the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] we saw how to define indices on tables, both for integrity purpose (unique indices representing natural identities for the table), and for performance purpose (regular indices for frequent patterns of data access that are being envisioned.
 
@@ -86,3 +88,52 @@ The next level or richness for defining where-clauses involves essentially custo
 
 
 # Record Processors
+All ```lookupWhere``` methods have 2 implementations. The first one which we have covered so far simply returns a list. The method can specify a start/size to enable looping and processing larger datasets. For data that is expected to be small (thousands of records), you can simply load all:
+```java
+ListResults<TestQuestionAnswer_Data> L = lookupWhereForm(C, "Xyz", 0, -1);
+```
+For larger datasets, expecting hundreds of thousands of records maybe, you can then loop:
+```java
+int count = 5000;
+int start = 0;
+ListResults<TestQuestionAnswer_Data> L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, count);
+while (L.isEmpty() == false)
+  {
+    // ...
+    // do stuff with L;
+    // ...
+    
+    if (L.hasMore() == false)
+     break;
+    start+=count;
+    L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, count);
+  }
+
+```
+
+But it will query the database and load all objects in a list, here up to 5,000 items long. If you have truly large datasets that need processing, that strategy can come short:
+- You have to go back to the database every 5,000 records
+- If you have millions of records to process, this can get problematic.
+
+Of course, you can increase your count based on your needs, but even so, let's say you increase it to 50,000, my guess is that you have larger data needs anyways, maybe need to process millions of records etc... The solution is to use a record processor in a "Visitor"-like pattern to process records one by one and likely never keep more than one record in memory at any given time. For that, you need a record processor:
+```java
+private static class MyRecordProcessor implements ObjectProcessor<TestQuestionAnswer_Data>
+  {
+    @Override
+    public boolean process(int Index, TestQuestionAnswer_Data Obj)
+    throws Exception
+      {
+        // ...
+        // Do something with Object
+        // ...
+        return true; // or false if failure and need to abort.
+      }
+  };
+
+private static void Test3(Connection C)
+throws Exception
+  {
+    MyRecordProcessor RP = new MyRecordProcessor();
+    TestQuestionAnswer_Factory.lookupWhereForm(C, RP, "Xyz", 0, -1);
+  }
+```
