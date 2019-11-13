@@ -68,9 +68,9 @@ The syntax for [[queries|Tilda JSON Syntax: Object And View Queries]] describe t
 - The syntax for where-clauses is simple but has a few rules:
   - the ```?``` character is used for parameter placing with a syntax (similar to regular SQL) followed by parentheses. These can be empty, as in ```?()```, or specify an additional name, as in ```?(Start)``` which allows you to not only define multiple values for the same column, but also add extra semantics in the parameter defined for the generated method:
 ```
-List<TestQuestionAnswer_Data> lookupWhereForm(Connection C
-                                            , String type, ZonedDateTime lastUpdatedStart, ZonedDateTime lastUpdatedEnd
-                                            , int Start, int Size)
+List<TestQuestionAnswer_Data> lookupWhereForm
+   (Connection C, String type, ZonedDateTime lastUpdatedStart, ZonedDateTime lastUpdatedEnd
+                , int Start, int Size)
 throws Exception;
 ```
 
