@@ -94,9 +94,9 @@ ListResults<TestQuestionAnswer_Data> L = lookupWhereForm(C, "Xyz", 0, -1);
 ```
 For larger datasets, expecting hundreds of thousands of records maybe, you can then loop:
 ```java
-int count = 10_000;
+int size = 10_000;
 int start = 0;
-ListResults<TestQuestionAnswer_Data> L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, count);
+ListResults<TestQuestionAnswer_Data> L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, size);
 while (L.isEmpty() == false)
   {
     // ...
@@ -105,8 +105,8 @@ while (L.isEmpty() == false)
     
     if (L.hasMore() == false)
      break;
-    start+=count;
-    L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, count);
+    start+=size;
+    L = TestQuestionAnswer_Factory.lookupWhereForm(C, "Xyz", start, size);
   }
 
 ```
