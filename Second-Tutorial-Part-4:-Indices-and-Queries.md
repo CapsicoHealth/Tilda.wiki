@@ -11,7 +11,7 @@ In the previous section, we saw how indices are used to generate lookupBy and lo
 # Indices
 In the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] we saw how to define indices on tables, both for integrity purpose (unique indices representing natural identities for the table), and for performance purpose (regular indices for frequent patterns of data access that are being envisioned.
 
-As per [[Tilda JSON Syntax: Object Indices|Tilda JSON Syntax: Object Indices]], there is an extra element in the JSON syntax called "db" which can be set to true or false. This allows to create logical indices for the application that won't be created in the database, but which will generate ```lookupBy``` or ```lookupWhere``` methods. This is useful for example when creating a larger index (over multiple columns), but still want to be able to access the data with fewer columns. For example:
+As per [[Tilda JSON Syntax: Object Indices|Tilda JSON Syntax: Object Indices]], there is an extra element in the JSON syntax called "db" which can be set to true or false. This allows to create logical indices for the application that won't be created in the database, but which will generate ```lookupBy``` or ```lookupWhere``` methods. This is useful for example when creating an index over multiple columns but still want to be able to access the data with fewer columns. For example:
 ```javascript
 { "name": "TestQuestionAnswer"
  ,"description": "Questions and answers for multiple-choice tests"
@@ -35,8 +35,11 @@ As per [[Tilda JSON Syntax: Object Indices|Tilda JSON Syntax: Object Indices]], 
 
 The object ```TestQuestionAnswer``` defines a unique index over ```type```, ```questionId``` and ```answerSeq```, but it's totally expected to allow the application to get a list of all question/answers for a single Test type, and so the second non-unique index is declared with ```"db":"false"```. This methods generated will be:
 ```java
-static public TestQuestionAnswer_Data lookupByFormAnswer(String type, String questionId, int answerSeq) throws Exception;
-static public ListResults<TestQuestionAnswer_Data> lookupWhereForm(Connection C, String type, int Start, int Size) throws Exception;
+TestQuestionAnswer_Data       lookupByFormAnswer(String type, String questionId, int answerSeq)
+throws Exception;
+
+List<TestQuestionAnswer_Data> lookupWhereForm(Connection C, String type, int Start, int Size)
+throws Exception;
 ```
 
 # Queries
