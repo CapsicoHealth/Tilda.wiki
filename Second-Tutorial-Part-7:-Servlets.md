@@ -63,11 +63,12 @@ As defined in [[Output maps|Tilda JSON Syntax: Object And View Output Maps]], th
 
 This will generate the Java objects to support that view, including the Data and Factory classes. That view will have a ```lookupFormByQuestionSeq``` method that will take a ```formRefnum``` as its parameter and a ```lookupAllByFilldateDesc``` method with no specific parameter. Such a view would be useful for example for a service allowing a UI to display the details about a test. You can imagine how this view returns one row per question in the test and its associated answer, along with some meta-data about the test itself (the "Form"), and the user.
 
+# APIs
 Now, how would you communicate that data back to a browser for example? You'd need to output the results from that view to JSON. How would you create a dump of that view to be viewed in Excel for example? You'd need to output the results to a CSV file. Let's declare the output maps:
 ```javascript
-,"outputMaps":[
-    { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
-  ]
+  ,"outputMaps":[
+      { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
+    ]
 ```
 
 What are the APIs generated as a result of this definition for the Factory class?
@@ -99,5 +100,16 @@ public static void toJSON(Writer Out
                    throws java.io.IOException;
 ```
 
-In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below. So let's see how that can all be used?
+In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below.
+
+# Usage in Java code
+We are not going to go into servlet territory for this example and will simply extend our command line test program with a way to export the data as CSV or JSON. We'll also provide a simple piece of code to generate sample dummy data for this to work.
+
+``java
+
+``
+
+
+
+
 
