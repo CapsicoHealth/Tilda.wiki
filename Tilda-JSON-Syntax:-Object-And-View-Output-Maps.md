@@ -35,7 +35,7 @@ Tilda is used in web apps or other data integration environments and provides th
 ```
 The fields are:
 * **name**: The name of the mapping which will be used to generate code methods for the application. Names must be unique for a given object.
-* **columns**: A list of 1 or more columns to be managed by the mapping, supporting leading or trailing * such as "xyz_*" to capture all columns starting with "xyz_", or "*_dt" to capture all columns ending in "_dt".
+* **columns**: A list of 1 or more columns to be managed by the mapping, supporting leading or trailing \* such as "xyz_\*" to capture all columns starting with "xyz_", or "\*_dt" to capture all columns ending in "_dt".
 * **sync**: A boolean on whether to generate output appropriate for sync protocols. Code generated will take a sync token (a timestamp since the last sync) and will mark all records with an additional column "__sync" as New, Updated, or Deleted, and will omit untouched records.
 * **outTypes**: The format(s) of the output: JSON, CSV, or NVP. At least one must be specified.
 * **nvpSrc**: The output format for the data: ROWS, COLUMNS. This is mandatory if the output type is NVP and allows to dynamically unpivot the data if "ROWS" is specified, in which case, only 2 columns should be provided in the column list.
