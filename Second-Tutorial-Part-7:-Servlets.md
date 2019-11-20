@@ -9,7 +9,7 @@ As defined in [[Output maps|Tilda JSON Syntax: Object And View Output Maps]], th
 - The view joins ```Form```, ```User```, ```TestAnswer``` and ```TestQuestionAnswer```.
 - The table ```TestQuestionAnswer``` really provides meta-data for questions and answers and doesn't have a direct foreign key to, so we have to explicitly declare the join.
 - The where-clause excludes forms or answers that have been deleted.
-- We create a query to lookup forms by their primary key.
+- We create two queries to lookup forms by their primary key or look up everything
 
 ```javascript
  { "name": "TestAnswer_View"
@@ -41,19 +41,27 @@ As defined in [[Output maps|Tilda JSON Syntax: Object And View Output Maps]], th
                     ]
     }
   ,"queries": [
-      { "name"  :"Form",
-        "description": "blah blah",
-        "from"  : [], 
-        "wheres": [
+      { "name"  :"FormByQuestionSeq"
+       ,"description": "blah blah"
+       ,"from"  : []
+       ,"wheres": [
             { "db": "*", "clause": "formRefnum=?()" }
-         ],
-        "orderBy": ["questionSeq asc" ]
+         ]
+       ,"orderBy": ["questionSeq asc" ]
+      }
+     ,{ "name"  :"AllByFilldateDesc"
+       ,"description": "blah blah"
+       ,"from"  : []
+       ,"wheres": [
+            { "db": "*", "clause": "1=1" }
+         ]
+       ,"orderBy": ["formFillDate desc", "formRefnum" ]
       }
     ]
  }
 ```
 
-This will generate the Java objects to support that view, including the Data and Factory classes. That view will have a ```lookupByForm``` method that will take a ```formRefnum``` as its parameter. Such a view would be useful for example for a service allowing a UI to display the details about a test. You can imagine how this view returns one row per question in the test and its associated answer, along with some meta-data about the test itself (the "Form"), and the user.
+This will generate the Java objects to support that view, including the Data and Factory classes. That view will have a ```lookupFormByQuestionSeq``` method that will take a ```formRefnum``` as its parameter and a ```lookupAllByFilldateDesc``` method with no specific parameter. Such a view would be useful for example for a service allowing a UI to display the details about a test. You can imagine how this view returns one row per question in the test and its associated answer, along with some meta-data about the test itself (the "Form"), and the user.
 
 Now, how would you communicate that data back to a browser for example? You'd need to output the results from that view to JSON. How would you create a dump of that view to be viewed in Excel for example? You'd need to output the results to a CSV file. Let's declare the output maps:
 ```javascript
@@ -62,7 +70,7 @@ Now, how would you communicate that data back to a browser for example? You'd ne
   ]
 ```
 
-What are the APIs generated as a result of this definition?
+What are the APIs generated as a result of this definition for the Factory class?
 ```java
 public static String getCSVHeader();
 
@@ -91,5 +99,5 @@ public static void toJSON(Writer Out
                    throws java.io.IOException;
 ```
 
-In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below.
+In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below. So let's see how that can all be used?
 
