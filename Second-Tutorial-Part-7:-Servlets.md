@@ -108,7 +108,7 @@ We are not going to go into servlet territory for this example and will simply e
 - We even create a simple enum called ```OutputMode``` to select JSON vs. CSV output in a typed compile-time fashion.
 - We'll hack together something very simple here to output something in JSON, and then in CSV and use the generated APIs. Do note that Tilda's utility library does provide some simple helpers for JSON output and you are welcome to use them, but there are more mature and richer open source libraries out there like GSON (which Tilda uses internally and is packaged as a dependency), or Jackson.
 
-``java
+```java
     private static void Test4a(Connection C)
     throws Exception
       {
@@ -129,9 +129,7 @@ We are not going to go into servlet territory for this example and will simply e
       }
 ```
 
-
 The ```ObjectProcessor``` class should then be familiar structurally, and here, we use```toCSV``` or ```toJSON```.
-
 
 ```java
     private enum OutputMode { JSON, CSV };
