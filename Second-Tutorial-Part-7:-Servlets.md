@@ -185,7 +185,8 @@ throws Exception
  }
 ```
 
-:balloon: **NOTE**: If we had defined an output map called ```Xyz``` and wanted to use it, we'd either call the ```toJSONXyz`` method or invoke ```JSONUtil.print``` with the map name of "Xyz".
+:balloon: **NOTE**: If we had defined an output map called ```Xyz``` and wanted to use it, we'd either call the ```toJSONXyz``` method or invoke ```JSONUtil.print``` with the map name of "Xyz".
+
 ```javascript
  ,"outputMaps":[
      { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
@@ -197,3 +198,5 @@ TestAnswer_View_Factory.toJSONXyz(_Out, obj, true);
 
 JSONUtil.print(out, "data", "Xyz", true, L, "   ");
 ```
+
+:balloon: **NOTE**: This example highlights an important technique. Imagine that you were building a web UI and wanted to have a search producing a list, or maybe an auto-complete widget. You'd want to send back a summary to populate the search UI or the widget, not the full data. Creating alternate versions of your output maps allow you to customize the data load to fit your needs: a summary set of fields just for a search list, vs the full details of a record. Of course, the astute reader will realize that we would be sending back multiple copies or a record in that case because the the 3 columns selected are not part of the identity of the record. This is just shown here for illustration purpose.
