@@ -11,6 +11,7 @@ If you have just been reading this tutorial and not followed through the video, 
   * friendly to any versioning system (e.g., git)
   * easy to merge when multiple developers are working on the same model
   * easy to move around and refactor
+  * copy/paste galore
 * The process of deploying architect-approved model changes is automated and trivial through the Migrate command.
 * Migrate doesn't care which version you are migrating from, making it easy to use across multiple systems or databases which may be at different levels of the model
 * Migrate is tenant-aware if so configured and can migrate concurrently multiple databases at once to keep them all in sync.
