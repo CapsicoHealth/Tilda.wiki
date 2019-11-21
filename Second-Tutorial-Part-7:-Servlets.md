@@ -103,13 +103,97 @@ public static void toJSON(Writer Out
 In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below.
 
 # Usage in Java code
-We are not going to go into servlet territory for this example and will simply extend our command line test program with a way to export the data as CSV or JSON. We'll also provide a simple piece of code to generate sample dummy data for this to work.
+We are not going to go into servlet territory for this example and will simply extend our command line test program with a way to export the data as CSV or JSON. We'll also provide a simple piece of code to generate sample dummy data for this to work. Let's first look at what the main code looks like if we really want to do things the right way:
+- We will use an ```ObjectProcessor``` called ```MyOutputProcessor``` because we want to be able to process large data sets. Let's say we have over 10 million test answers! ObjectProcessors provide a streaming-based interface to handle one record at a time.
+- We even create a simple enum called ```OutputMode``` to select JSON vs. CSV output in a typed compile-time fashion.
+- We'll hack together something very simple here to output something in JSON, and then in CSV and use the generated APIs. Do note that Tilda's utility library does provide some simple helpers for JSON output and you are welcome to use them, but there are more mature and richer open source libraries out there like GSON (which Tilda uses internally and is packaged as a dependency), or Jackson.
 
 ``java
+    private static void Test4a(Connection C)
+    throws Exception
+      {
+        PrintWriter out = new PrintWriter(System.out);
+        MyOutputProcessor P = new MyOutputProcessor(out, OutputMode.JSON);
+        out.println("{ \"data\":[");
+        TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, P, 0, -1);
+        out.println("]}");
+      }
 
-``
+    private static void Test4b(Connection C)
+    throws Exception
+      {
+        PrintWriter out = new PrintWriter(System.out);
+        MyOutputProcessor P = new MyOutputProcessor(out, OutputMode.CSV);
+        out.println(TestAnswer_View_Factory.getCSVHeader());
+        TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, P, 0, -1);
+      }
+```
 
+The ```ObjectProcessor``` class should then be familiar structurally, and here, we output ```toCSV``` or ```toJSON```.
 
+```java
+    private enum OutputMode { JSON, CSV };
 
+    private static class MyOutputProcessor implements ObjectProcessor<TestAnswer_View_Data>
+      {
+        public MyOutputProcessor(PrintWriter out, OutputMode mode)
+          {
+            _Out = out;
+            _Mode = mode;
+          }
 
+        protected PrintWriter _Out;
+        protected OutputMode  _Mode;
+        
+        @Override
+        public boolean process(int count, TestAnswer_View_Data obj)
+        throws Exception
+          {
+            if (_Mode == OutputMode.JSON)
+              {
+                if (count != 0)
+                 _Out.print("    ,");
+                TestAnswer_View_Factory.toJSON(_Out, obj, true);
+                _Out.println();
+              }
+            else if (_Mode == OutputMode.CSV)
+             TestAnswer_View_Factory.toCSV(_Out, obj);
+            else
+              throw new Exception("Output mode was specified as "+_Mode.name()+" which the code is not handling.");
 
+            return true; // or false if failure and need to abort.
+          }
+      };
+```
+
+Now, if you are in a rush, or dealing with a simpler data set, you can take a shortcut:
+- use the basic version of the lookupWhere method which returns a list, i.e., all objects processed will be help in memory, so this is truly not for general large data set cases, but can suffice in many web application scenarios where for example, a limited list of results are returned in a search (i.e., top 100 results etc... with pagination).
+- use the dynamic features of ```JSONAble``` interface through ```JSONUtil```. That allows you to call any toJSON method dynamically by just specifying the name of the output map (e.g., "" here).
+
+```java
+private static void Test4c(Connection C)
+throws Exception
+ {
+   PrintWriter out = new PrintWriter(System.out);
+   ListResults<TestAnswer_View_Data> L = TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, 0, -1);
+   out.println("{");
+   // output an array element called "data" which is the first element in the JSON data we are exporting, so no comma.
+   // invoke dynamically the toJSON method
+   // provide a header string for indenting
+   JSONUtil.print(out, "data", "", true, L, "   ");
+   out.println("}");
+ }
+```
+
+:balloon: **NOTE**: If we had defined an output map called ```Xyz``` and wanted to use it, we'd either call the ```toJSONXyz`` method or invoke ```JSONUtil.print``` with the map name of "Xyz".
+```javascript
+ ,"outputMaps":[
+     { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
+    ,{ "name": "Xyz", "columns": ["formRefnum", "fillDate", "id"], "outTypes":["JSON"] }
+   ]
+```
+```java
+TestAnswer_View_Factory.toJSONXyz(_Out, obj, true);
+
+JSONUtil.print(out, "data", "Xyz", true, L, "   ");
+```
