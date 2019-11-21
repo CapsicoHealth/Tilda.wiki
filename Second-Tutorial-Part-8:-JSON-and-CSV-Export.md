@@ -2,6 +2,203 @@
 | :--- | :---: | ---: |
 |[[<-- Part 7\|Second Tutorial Part 7: Servlets]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 9 -->\|Second Tutorial Part 9: Logging And Performance Monitoring]]|
 
-# JSON and CSV Export
+# Output Maps
+An important feature of Tilda is its built-in support for various output formats. [[Output maps|Tilda JSON Syntax: Object And View Output Maps]] are the way to automate that process and currently supports 3 forms (CSV, JSON and NVP) and even includes a sync protocol implementation.
 
-# OutputMaps
+As defined in [[Output maps|Tilda JSON Syntax: Object And View Output Maps]], the Tilda JSON definition is straightforward: you give a name to your mapping (which could be ""), you specify the columns you want included, and then the types of mappings you want. All of this results in additional APIs and capabilities both in the DATA and FACTORY classes. Let's go through an example and create a new view to capture all the tests taken, with their questions and answers:
+- The view joins ```Form```, ```User```, ```TestAnswer``` and ```TestQuestionAnswer```.
+- The table ```TestQuestionAnswer``` really provides meta-data for questions and answers and doesn't have a direct foreign key to, so we have to explicitly declare the join.
+- The where-clause excludes forms or answers that have been deleted.
+- We create two queries to lookup forms by their primary key or look up everything
+
+```javascript
+ { "name": "TestAnswer_View"
+  ,"description": "A pivoted view of SAT_01 forms"
+  ,"columns":[
+      { "sameAs": "Form.refnum"  , "name":"formRefnum"   }
+     ,{ "sameAs": "Form.type"    , "name":"formType"     }
+     ,{ "sameAs": "Form.fillDate", "name":"formFillDate" }
+     ,{ "sameAs": "User.refnum"  , "name":"userRefnum"   }
+     ,{ "sameAs": "User.id"      , "name":"userId"       }
+     ,{ "sameAs": "TestAnswer.timeMillis"   }
+     ,{ "sameAs": "TestAnswer.correct"      }
+     ,{ "sameAs": "TestQuestionAnswer.questionLabel"}
+     ,{ "sameAs": "TestQuestionAnswer.questionSeq"}
+     ,{ "sameAs": "TestQuestionAnswer.answerLabel"}
+    ]
+  ,"joins": [
+      { "object": "TestQuestionAnswer"
+      , "joinType": "LEFT"
+      , "on": [ { "db":"*", "clause":"TestQuestionAnswer.\"questionId\" = TestAnswer.\"questionId\" and TestQuestionAnswer.\"answerId\" = TestAnswer.\"answerId\"" }
+              ]
+      }
+    ]
+  ,"subWhereX":{
+      "clause":["    Form.deleted is null"
+               ,"and TestAnswer.deleted is null"
+               ]
+     ,"description":["Look at all forms and answers that have not been deleted."
+                    ]
+    }
+  ,"queries": [
+      { "name"  :"FormByQuestionSeq"
+       ,"description": "blah blah"
+       ,"from"  : []
+       ,"wheres": [
+            { "db": "*", "clause": "formRefnum=?()" }
+         ]
+       ,"orderBy": ["questionSeq asc" ]
+      }
+     ,{ "name"  :"AllByFilldateDesc"
+       ,"description": "blah blah"
+       ,"from"  : []
+       ,"wheres": [
+            { "db": "*", "clause": "1=1" }
+         ]
+       ,"orderBy": ["formFillDate desc", "formRefnum" ]
+      }
+    ]
+ }
+```
+
+This will generate the Java objects to support that view, including the Data and Factory classes. That view will have a ```lookupFormByQuestionSeq``` method that will take a ```formRefnum``` as its parameter and a ```lookupAllByFilldateDesc``` method with no specific parameter. Such a view would be useful for example for a service allowing a UI to display the details about a test. You can imagine how this view returns one row per question in the test and its associated answer, along with some meta-data about the test itself (the "Form"), and the user.
+
+# APIs
+Now, how would you communicate that data back to a browser for example? You'd need to output the results from that view to JSON. How would you create a dump of that view to be viewed in Excel for example? You'd need to output the results to a CSV file. Let's declare the output maps:
+```javascript
+  ,"outputMaps":[
+      { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
+    ]
+```
+
+What are the APIs generated as a result of this definition for the Factory class?
+```java
+public static String getCSVHeader();
+
+public static void toCSV(Writer out
+                        ,TestAnswer_View_Data obj
+                        )
+                   throws java.io.IOException;
+
+public static void toCSV(Writer Out
+                        ,List<TestAnswer_View_Data> L
+                        ,boolean includeHeader
+                        )
+                   throws java.io.IOException;
+
+public static void toJSON(Writer Out
+                         ,List<TestAnswer_View_Data> L
+                         ,String lead
+                         ,boolean fullList
+                         )
+                   throws java.io.IOException;
+
+public static void toJSON(Writer Out
+                         ,TestAnswer_View_Data obj
+                         ,boolean fullObject
+                         )
+                   throws java.io.IOException;
+```
+
+In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below.
+
+# Usage in Java code
+We are not going to go into servlet territory for this example and will simply extend our command line test program with a way to export the data as CSV or JSON. We'll also provide a simple piece of code to generate sample dummy data for this to work. Let's first look at what the main code looks like if we really want to do things the right way:
+- We will use an ```ObjectProcessor``` called ```MyOutputProcessor``` because we want to be able to process large data sets. Let's say we have over 10 million test answers! ObjectProcessors provide a streaming-based interface to handle one record at a time.
+- We even create a simple enum called ```OutputMode``` to select JSON vs. CSV output in a typed compile-time fashion.
+- We'll hack together something very simple here to output something in JSON, and then in CSV and use the generated APIs. Do note that Tilda's utility library does provide some simple helpers for JSON output and you are welcome to use them, but there are more mature and richer open source libraries out there like GSON (which Tilda uses internally and is packaged as a dependency), or Jackson.
+
+```java
+    private static void Test4a(Connection C)
+    throws Exception
+      {
+        PrintWriter out = new PrintWriter(System.out);
+        MyOutputProcessor P = new MyOutputProcessor(out, OutputMode.JSON);
+        out.println("{ \"data\":[");
+        TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, P, 0, -1);
+        out.println("]}");
+      }
+
+    private static void Test4b(Connection C)
+    throws Exception
+      {
+        PrintWriter out = new PrintWriter(System.out);
+        MyOutputProcessor P = new MyOutputProcessor(out, OutputMode.CSV);
+        out.println(TestAnswer_View_Factory.getCSVHeader());
+        TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, P, 0, -1);
+      }
+```
+
+The ```ObjectProcessor``` class should then be familiar structurally, and here, we use```toCSV``` or ```toJSON```.
+
+```java
+    private enum OutputMode { JSON, CSV };
+
+    private static class MyOutputProcessor implements ObjectProcessor<TestAnswer_View_Data>
+      {
+        public MyOutputProcessor(PrintWriter out, OutputMode mode)
+          {
+            _Out = out;
+            _Mode = mode;
+          }
+
+        protected PrintWriter _Out;
+        protected OutputMode  _Mode;
+        
+        @Override
+        public boolean process(int count, TestAnswer_View_Data obj)
+        throws Exception
+          {
+            if (_Mode == OutputMode.JSON)
+              {
+                if (count != 0)
+                 _Out.print("    ,");
+                TestAnswer_View_Factory.toJSON(_Out, obj, true);
+                _Out.println();
+              }
+            else if (_Mode == OutputMode.CSV)
+             TestAnswer_View_Factory.toCSV(_Out, obj);
+            else
+              throw new Exception("Output mode was specified as "+_Mode.name()+" which the code is not handling.");
+
+            return true; // or false if failure and need to abort.
+          }
+      };
+```
+
+Now, if you are in a rush, or dealing with a simpler data set, you can take a shortcut:
+- use the basic version of the lookupWhere method which returns a list, i.e., all objects processed will be help in memory, so this is truly not for general large data set cases, but can suffice in many web application scenarios where for example, a limited list of results are returned in a search (i.e., top 100 results etc... with pagination).
+- use the dynamic features of ```JSONAble``` interface through ```JSONUtil```. That allows you to call any toJSON method dynamically by just specifying the name of the output map (e.g., "" here).
+
+```java
+private static void Test4c(Connection C)
+throws Exception
+ {
+   PrintWriter out = new PrintWriter(System.out);
+   ListResults<TestAnswer_View_Data> L = TestAnswer_View_Factory.lookupWhereAllByFilldateDesc(C, 0, -1);
+   out.println("{");
+   // output an array element called "data" which is the first element in the JSON data we are exporting, so no comma.
+   // invoke dynamically the toJSON method
+   // provide a header string for indenting
+   JSONUtil.print(out, "data", "", true, L, "   ");
+   out.println("}");
+ }
+```
+
+:balloon: **NOTE**: If we had defined an output map called ```Xyz``` and wanted to use it, we'd either call the ```toJSONXyz``` method or invoke ```JSONUtil.print``` with the map name of "Xyz".
+
+```javascript
+ ,"outputMaps":[
+     { "name": "", "columns": ["*"], "outTypes":["CSV","JSON"] }
+    ,{ "name": "Xyz", "columns": ["formRefnum", "fillDate", "id"], "outTypes":["JSON"] }
+   ]
+```
+```java
+TestAnswer_View_Factory.toJSONXyz(_Out, obj, true);
+
+JSONUtil.print(out, "data", "Xyz", true, L, "   ");
+```
+
+:balloon: **NOTE**: This example highlights an important technique. Imagine that you were building a web UI and wanted to have a search producing a list, or maybe an auto-complete widget. You'd want to send back a summary to populate the search UI or the widget, not the full data. Creating alternate versions of your output maps allow you to customize the data load to fit your needs: a summary set of fields just for a search list, vs the full details of a record. Of course, the astute reader will realize that we would be sending back multiple copies or a record in that case because the the 3 columns selected are not part of the identity of the record. This is just shown here for illustration purpose. Tilda will not flag if an object identity is not represented in the list of columns selected for an output map.
+
+# Sync
