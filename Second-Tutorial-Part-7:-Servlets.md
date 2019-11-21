@@ -129,7 +129,9 @@ We are not going to go into servlet territory for this example and will simply e
       }
 ```
 
-The ```ObjectProcessor``` class should then be familiar structurally, and here, we output ```toCSV``` or ```toJSON```.
+
+The ```ObjectProcessor``` class should then be familiar structurally, and here, we use```toCSV``` or ```toJSON```.
+
 
 ```java
     private enum OutputMode { JSON, CSV };
