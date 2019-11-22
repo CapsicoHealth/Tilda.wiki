@@ -75,29 +75,17 @@ What are the APIs generated as a result of this definition for the Factory class
 ```java
 public static String getCSVHeader();
 
-public static void toCSV(Writer out
-                        ,TestAnswer_View_Data obj
-                        )
-                   throws java.io.IOException;
+public static void toCSV(Writer out,TestAnswer_View_Data obj)
+                   throws IOException;
 
-public static void toCSV(Writer Out
-                        ,List<TestAnswer_View_Data> L
-                        ,boolean includeHeader
-                        )
-                   throws java.io.IOException;
+public static void toCSV(Writer Out, List<TestAnswer_View_Data> L, boolean includeHeader)
+                   throws IOException;
 
-public static void toJSON(Writer Out
-                         ,List<TestAnswer_View_Data> L
-                         ,String lead
-                         ,boolean fullList
-                         )
-                   throws java.io.IOException;
+public static void toJSON(Writer Out, List<TestAnswer_View_Data> L, String lead ,boolean fullList)
+                   throws IOException;
 
-public static void toJSON(Writer Out
-                         ,TestAnswer_View_Data obj
-                         ,boolean fullObject
-                         )
-                   throws java.io.IOException;
+public static void toJSON(Writer Out, TestAnswer_View_Data obj, boolean fullObject)
+                   throws IOException;
 ```
 
 In addition, the Data class now implements ```tilda.interfaces.JSONable``` to allow for dynamic behaviors will cover below.
@@ -239,22 +227,22 @@ Now, the view is OCC and the output map definition works as expected. The APIs g
 ```java
 // Methods on the Factory class as expected from the previous sections above
 public static void toJSONSync(Writer out, List<TestAnswer_View_Data> L, String lead
-                            , boolean fullList) throws java.io.IOException
+                            , boolean fullList) throws IOException
 public static void toJSONSync(Writer Out, TestAnswer_View_Data obj
-                            , boolean fullObject) throws java.io.IOException
+                            , boolean fullObject) throws IOException
 public static void toCSVSync(Writer out, List<TestAnswer_View_Data> L
-                           , boolean includeHeader) throws java.io.IOException
-public static void toCSVSync(Writer out, TestAnswer_View_Data obj) throws java.io.IOException
+                           , boolean includeHeader) throws IOException
+public static void toCSVSync(Writer out, TestAnswer_View_Data obj) throws IOException
 
 // Additional methods on the Factory class with Sync support
 public static void toJSONSync(Writer out, List<TestAnswer_View_Data> L, String lead
-                            , boolean fullList, ZonedDateTime lastSync) throws java.io.IOException
+                            , boolean fullList, ZonedDateTime lastSync) throws IOException
 public static void toJSONSync(Writer Out, TestAnswer_View_Data obj, boolean fullObject
-                            , ZonedDateTime lastSync) throws java.io.IOException
+                            , ZonedDateTime lastSync) throws IOException
 public static void toCSVSync(Writer out, List<TestAnswer_View_Data> L, boolean includeHeader
-                           , ZonedDateTime lastSync) throws java.io.IOException
+                           , ZonedDateTime lastSync) throws IOException
 public static void toCSVSync(Writer out, TestAnswer_View_Data obj
-                           , ZonedDateTime lastSync) throws java.io.IOException
+                           , ZonedDateTime lastSync) throws IOException
 ```
 
 As you can see, the additional methods simply add an extra parameter to capture the date-time value of the last time the data was synched. What the method will then do is add a new attribute ```__sync``` to the output with values as follows:
