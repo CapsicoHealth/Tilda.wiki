@@ -199,17 +199,15 @@ TestAnswer_View_Factory.toJSONXyz(_Out, obj, true);
 JSONUtil.print(out, "data", "Xyz", true, L, "   ");
 ```
 
-:balloon: **NOTE**: This example highlights an important technique. Imagine that you were building a web UI and wanted to have a search producing a list, or maybe an auto-complete widget. You'd want to send back a summary to populate the search UI or the widget, not the full data. Creating alternate versions of your output maps allow you to customize the data load to fit your needs: a summary set of fields just for a search list, vs the full details of a record. Of course, the astute reader will realize that we would be sending back multiple copies or a record in that case because the the 3 columns selected are not part of the identity of the record. This is just shown here for illustration purpose. Tilda will not flag if an object identity is not represented in the list of columns selected for an output map.
+:balloon: **NOTE**: This example highlights an important technique. Imagine that you were building a web UI and wanted to have a search producing a list, or maybe an auto-complete widget. You'd want to send back a summary to populate the search UI or the widget, not the full data. Creating alternate versions of your output maps allow you to customize the data load to fit your needs: a summary set of fields just for a search list, vs the full details of a record. Of course, the astute reader will realize that we would be sending back duplicate records in that case because the 3 columns selected are not part of the identity of the record. This is just shown here for illustration purpose and Tilda will not flag if an object identity is not represent in full in the list of columns selected for an output map.
 
 # Sync
-So, one day, we literally got several requirements across a couple of projects that called for some sync interface: a mobile app with off-line storage, a data warehouse project where we needed to send incremental CSV files etc... So we added that feature to Tilda.
-
-First, let's define a new output map with sync set to true:
+Another important use case comes up when dealing with a mobile app with off-line storage, or a data warehouse project where we needed to send incremental CSV files etc... How can we implement an interface that handles something akin to a sync protocol so that a client may understand which records are new, been updated or deleted etc... Tilda implemts direct support for such use cases by adding the attribute ```"sync":true``` to the output map definition.
 ```javascript
          ,{ "name": "Sync", "columns": ["*"], "outTypes":["JSON","CSV"], "sync":true }
 ```
 
-When we Gen, we'll get an error:
+When we Gen though, we'll get an error:
 
 ```log
 1 - OBJECT 'tilda_tutorial.data.TILDATUTORIAL.TestAnswer_View' is defining a 'sync' Output map 'Sync' but the parent object is not OCC.
