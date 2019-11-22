@@ -315,8 +315,25 @@ For the second method, it's conceptually a bit more complicated as a certain typ
   }
 ```
 
-You can imagine how the first case could be used to send the object to a generic piece of code that wouldn't be able to use the class name explicitly at compile time, but may know about the names of the columns. You would do interesting things that way by creating a list of multiple objects of multiple types, but with common column names. It's also an easy way to create a web UI for example that would allow some manipulation of objects in a more generic fashion.
+You can imagine how the first case could be used to send the object to a generic piece of code that wouldn't be able to use the class name explicitly at compile time, but may know about the names of the columns. You would do interesting things that way by creating a list of multiple objects of multiple types, but with common column names. It's also an easy way to create a web UI for example that would allow some manipulation of objects in a more generic fashion. For the second scenario, you can imagine how it can be used where the information is expressed as rows. That can be configuration data, generic data (for forms, questionnaires etc...), meta-data and so on.
 
-For the second scenario, you can imagine how it can be used where the information is expressed as rows. That can be configuration data, generic data (for forms, questionnaires etc...), meta-data and so on.
+A scenario where we have used these features in combination involved logistic regression algorithms. A table would contain a list of factors and their weights, while another table would contain the actual data where columns are the factors. The algorithm uses the factor/weight meta-data to write a generic algorithm to compute a score for each business data object that contains the factor values.
+|-------|------------|
+|factor |weight      |
+|-------|------------|
+|height |1.57        |
+|age    |0.31        |
+|gender |0.35        |
+|-------|------------|
+
+|-------|------|-------|
+|height |age   |gender |
+|-------|------|-------|
+|73     |50    |1      |
+|67     |25    |0      |
+|78     |19    |1      |
+|-------|------|-------|
 
 
+
+Another scenario
