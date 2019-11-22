@@ -333,6 +333,6 @@ A scenario where we have used these features in combination involved logistic re
 |2222 |67     |25    |0      |
 |3333 |78     |19    |1      |
 
+A simplistic algorithm reads the first data into a ```Map<String,Double>``` containing the factors and their weights, while the second data is read as a Map<String,Integer> for each person with the keys ```height```, ```age```, ```gender``` with their associated values. Then it's a double loop to go through all factors for all objects and doing some calculations involving the column value and the matching factor's weight.
 
 
-Another scenario
