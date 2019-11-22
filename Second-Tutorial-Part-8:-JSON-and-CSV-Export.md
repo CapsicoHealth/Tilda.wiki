@@ -255,4 +255,15 @@ As you can see, the additional methods simply add an extra parameter to capture 
 :balloon: **NOTE**: The output methods do not do any filtering of the data... If you don't need to show "deleted" records, then filter them out in your where-clause. It's the responsibility of the developer to define the filtering logic as part of the initial lookup query, and the sync-enabled toCSV/toJSON to mark each record appropriately and output them.
 
 # NVP output
-This is for a more detailed, more complex tutorial touching a variety of predictive modeling techniques such as Regressions.
+This is a more advanced feature which is used in scenarios where you need some generic representation of an object, for example, to feed to an analytics engine, or manipulate using meta-driven logic. What the NVP output map does is return a Map<T1,T2> based representation of the object. There are 2 configurations:
+- ```"nvpSrc":"COLUMNS"``` simply returns a Map<String, T> of all the fields in the object, where the key is the column name, and T is a compatible base type for *ALL* the columns listed in the output map. Most of the time, that's ```STRING``` and is specified for example as ```"nvpValueType": "STRING"```.
+- ```"nvpSrc":"ROWS"``` assumes that the data represents some key/value structure. In that case, you can only specify two columns where the first column is the key, and the second column is the value. The Map<T1,T2> created will match then the types of the first and second columns respectively.
+
+```javascript
+ ,{ "name": "Abc1", "columns": ["*"], "outTypes":["NVP"], "nvpSrc":"COLUMNS", "nvpValueType": "STRING" }
+ ,{ "name": "Abc2", "columns": ["questionLabel", "answerLabel"], "outTypes":["NVP"], "nvpSrc":"ROWS" }
+```
+
+
+
+
