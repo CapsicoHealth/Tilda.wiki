@@ -261,9 +261,15 @@ This is a more advanced feature which is used in scenarios where you need some g
 
 ```javascript
  ,{ "name": "Abc1", "columns": ["*"], "outTypes":["NVP"], "nvpSrc":"COLUMNS", "nvpValueType": "STRING" }
- ,{ "name": "Abc2", "columns": ["questionLabel", "answerLabel"], "outTypes":["NVP"], "nvpSrc":"ROWS" }
+ ,{ "name": "Abc2", "columns": ["questionLabel", "timeMillis"], "outTypes":["NVP"], "nvpSrc":"ROWS" }
 ```
 
+The APIs generated will be:
+
+```java
+public static Map<String, String> toNVPAbc1(TestAnswer_View_Data D) throws Exception
+public static Map<String, Integer> toNVPAbc2(List<TestAnswer_View_Data> L) throws Exception
+```
 
 
 
