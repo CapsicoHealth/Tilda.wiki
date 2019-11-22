@@ -281,19 +281,13 @@ public static void toCSVSync(Writer out
 ```
 
 As you can see, the additional methods simply add an extra parameter to capture the date-time value of the last time the data was synched. What the method will then do is add a new attribute ```__sync``` to the output with values as follows:
-- If ```created``` > ```lastSync``` and ```deleted``` > ```lastSync``` then the object will be marked as ```G``` for "ghost".
+- If ```created``` > ```lastSync``` and ```deleted``` > ```lastSync``` then the object will be marked as ```G``` for "ghost" (i.e., for a client, it's like the object never existed).
 - If ```created``` > ```lastSync``` then the object will be marked as ```N``` for "new".
 - If ```lastUpdated``` > ```lastSync``` then the object will be marked as ```U``` for "updated".
 - If ```deleted``` > ```lastSync``` then the object will be marked as ```D``` for "deleted".
+- Else, the value is ```O``` for "old" (i.e., the object hasn't changed)
 
-- Else, the value is ```O``` for "old".
-
-:balloon: **NOTE**: If an object was created and deleted since the last sync, it will be marked as "old", i.e., it's like the object never existed.
-
-:balloon: **NOTE**: The output methods do not do any filtering of the data... If you don't need to show "deleted" records, then filter them out in your where-clause.
-
-
-
+:balloon: **NOTE**: The output methods do not do any filtering of the data... If you don't need to show "deleted" records, then filter them out in your where-clause. It's the responsibility of the developer to define the filtering logic as part of the initial lookup query, and the sync-enabled toCSV/toJSON to mark each record appropriately and output them.
 
 # NVP output
 This is for a more detailed, more complex tutorial touching a variety of predictive modeling techniques such as Regressions.
