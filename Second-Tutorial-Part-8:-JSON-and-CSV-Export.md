@@ -238,44 +238,23 @@ For our scenario at the present, let's make things simple and assume that the Fo
 Now, the view is OCC and the output map definition works as expected. The APIs generated however will be slightly different from the previous cases:
 ```java
 // Methods on the Factory class as expected from the previous sections above
-public static void toJSONSync(Writer out
-                            , List<TestAnswer_View_Data> L
-                            , String lead
-                            , boolean fullList)
-                   throws java.io.IOException
-public static void toJSONSync(Writer Out
-                            , TestAnswer_View_Data obj
-                            , boolean fullObject)
-                   throws java.io.IOException
-public static void toCSVSync(Writer out
-                           , List<TestAnswer_View_Data> L
-                           , boolean includeHeader)
-                   throws java.io.IOException
-public static void toCSVSync(Writer out
-                           , TestAnswer_View_Data obj)
-                   throws java.io.IOException
+public static void toJSONSync(Writer out, List<TestAnswer_View_Data> L, String lead
+                            , boolean fullList) throws java.io.IOException
+public static void toJSONSync(Writer Out, TestAnswer_View_Data obj
+                            , boolean fullObject) throws java.io.IOException
+public static void toCSVSync(Writer out, List<TestAnswer_View_Data> L
+                           , boolean includeHeader) throws java.io.IOException
+public static void toCSVSync(Writer out, TestAnswer_View_Data obj) throws java.io.IOException
 
 // Additional methods on the Factory class with Sync support
-public static void toJSONSync(Writer out
-                            , List<TestAnswer_View_Data> L
-                            , String lead
-                            , boolean fullList
-                            , ZonedDateTime lastSync)
-                   throws java.io.IOException
-public static void toJSONSync(Writer Out
-                            , TestAnswer_View_Data obj
-                            , boolean fullObject
-                            , ZonedDateTime lastSync)
-                   throws java.io.IOException
-public static void toCSVSync(Writer out
-                           , List<TestAnswer_View_Data> L
-                           , boolean includeHeader
-                           , ZonedDateTime lastSync)
-                   throws java.io.IOException
-public static void toCSVSync(Writer out
-                           , TestAnswer_View_Data obj
-                           , ZonedDateTime lastSync)
-                   throws java.io.IOException
+public static void toJSONSync(Writer out, List<TestAnswer_View_Data> L, String lead
+                            , boolean fullList, ZonedDateTime lastSync) throws java.io.IOException
+public static void toJSONSync(Writer Out, TestAnswer_View_Data obj, boolean fullObject
+                            , ZonedDateTime lastSync) throws java.io.IOException
+public static void toCSVSync(Writer out, List<TestAnswer_View_Data> L, boolean includeHeader
+                           , ZonedDateTime lastSync) throws java.io.IOException
+public static void toCSVSync(Writer out, TestAnswer_View_Data obj
+                           , ZonedDateTime lastSync) throws java.io.IOException
 ```
 
 As you can see, the additional methods simply add an extra parameter to capture the date-time value of the last time the data was synched. What the method will then do is add a new attribute ```__sync``` to the output with values as follows:
