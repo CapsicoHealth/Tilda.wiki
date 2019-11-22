@@ -204,7 +204,7 @@ JSONUtil.print(out, "data", "Xyz", true, L, "   ");
 # Sync
 Another important use case comes up when dealing with a mobile app with off-line storage, or a data warehouse project where we needed to send incremental CSV files etc... How can we implement an interface that handles something akin to a sync protocol so that a client may understand which records are new, been updated or deleted etc... Tilda implemts direct support for such use cases by adding the attribute ```"sync":true``` to the output map definition.
 ```javascript
-         ,{ "name": "Sync", "columns": ["*"], "outTypes":["JSON","CSV"], "sync":true }
+  ,{ "name": "Sync", "columns": ["*"], "outTypes":["JSON","CSV"], "sync":true }
 ```
 
 When we Gen though, we'll get an error:
