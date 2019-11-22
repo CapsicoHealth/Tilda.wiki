@@ -319,17 +319,19 @@ You can imagine how the first case could be used to send the object to a generic
 
 A scenario where we have used these features in combination involved logistic regression algorithms. A table would contain a list of factors and their weights, while another table would contain the actual data where columns are the factors. The algorithm uses the factor/weight meta-data to write a generic algorithm to compute a score for each business data object that contains the factor values.
 
+
 |factor |weight      |
 |-------|------------|
 |height |1.57        |
 |age    |0.31        |
 |gender |0.35        |
 
-|height |age   |gender |
-|-------|------|-------|
-|73     |50    |1      |
-|67     |25    |0      |
-|78     |19    |1      |
+
+|id   |height |age   |gender |
+|-----|-------|------|-------|
+|1111 |73     |50    |1      |
+|2222 |67     |25    |0      |
+|3333 |78     |19    |1      |
 
 
 
