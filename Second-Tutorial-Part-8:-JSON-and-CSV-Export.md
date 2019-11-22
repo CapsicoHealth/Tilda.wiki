@@ -202,6 +202,98 @@ JSONUtil.print(out, "data", "Xyz", true, L, "   ");
 :balloon: **NOTE**: This example highlights an important technique. Imagine that you were building a web UI and wanted to have a search producing a list, or maybe an auto-complete widget. You'd want to send back a summary to populate the search UI or the widget, not the full data. Creating alternate versions of your output maps allow you to customize the data load to fit your needs: a summary set of fields just for a search list, vs the full details of a record. Of course, the astute reader will realize that we would be sending back multiple copies or a record in that case because the the 3 columns selected are not part of the identity of the record. This is just shown here for illustration purpose. Tilda will not flag if an object identity is not represented in the list of columns selected for an output map.
 
 # Sync
+So, one day, we literally got several requirements across a couple of projects that called for some sync interface: a mobile app with off-line storage, a data warehouse project where we needed to send incremental CSV files etc... So we added that feature to Tilda.
+
+First, let's define a new output map with sync set to true:
+```javascript
+         ,{ "name": "Sync", "columns": ["*"], "outTypes":["JSON","CSV"], "sync":true }
+```
+
+When we Gen, we'll get an error:
+
+```log
+1 - OBJECT 'tilda_tutorial.data.TILDATUTORIAL.TestAnswer_View' is defining a 'sync' Output map 'Sync' but the parent object is not OCC.
+```
+
+In order for Sync to work, your object/view must be OCC (Optimistic Concurrency Control). It is not the purpose of this tutorial to get into those details and you can read more on [[Wikipedia|https://en.wikipedia.org/wiki/Optimistic_concurrency_control]] for example. In short, a common way to implement OCC is to use lifecycle timestamps such as created/lastUpdated/deleted to double check that an object you got once hasn't been touched since. For Tilda, what this means is simply the existence of the ```created```, ```lastUpdated``` and ```deleted``` timestamp columns that Tilda generates automatically for most objects. For views however, you need to specify that.
+
+For our scenario at the present, let's make things simple and assume that the Form's timestamps are good enough. In practice, that may not be really the case as a form answer may get edited without touching the form's anchor record. In practice though, one would write code such that if a question/answer is added/changed, the timestamp for the form, acting as a container of sorts for all its questions, would get updated too. So let's assume that's what we are doing here and update the view.
+
+```javascript
+  ,"columns":[
+      { "sameAs": "Form.refnum"  , "name":"formRefnum"   }
+     ,{ "sameAs": "Form.type"    , "name":"formType"     }
+     ,{ "sameAs": "Form.fillDate", "name":"formFillDate" }
+     ,{ "sameAs": "Form.created"     }
+     ,{ "sameAs": "Form.lastUpdated" }
+     ,{ "sameAs": "Form.deleted"     }
+     ,{ "sameAs": "User.refnum"  , "name":"userRefnum"   }
+     ,{ "sameAs": "User.id"      , "name":"userId"       }
+     ,{ "sameAs": "TestAnswer.timeMillis"   }
+     ,{ "sameAs": "TestAnswer.correct"      }
+     ,{ "sameAs": "TestQuestionAnswer.questionLabel"}
+     ,{ "sameAs": "TestQuestionAnswer.questionSeq"}
+     ,{ "sameAs": "TestQuestionAnswer.answerLabel"}
+    ]
+```
+
+Now, the view is OCC and the output map definition works as expected. The APIs generated however will be slightly different from the previous cases:
+```java
+// Methods on the Factory class as expected from the previous sections above
+public static void toJSONSync(Writer out
+                            , List<TestAnswer_View_Data> L
+                            , String lead
+                            , boolean fullList)
+                   throws java.io.IOException
+public static void toJSONSync(Writer Out
+                            , TestAnswer_View_Data obj
+                            , boolean fullObject)
+                   throws java.io.IOException
+public static void toCSVSync(Writer out
+                           , List<TestAnswer_View_Data> L
+                           , boolean includeHeader)
+                   throws java.io.IOException
+public static void toCSVSync(Writer out
+                           , TestAnswer_View_Data obj)
+                   throws java.io.IOException
+
+// Additional methods on the Factory class with Sync support
+public static void toJSONSync(Writer out
+                            , List<TestAnswer_View_Data> L
+                            , String lead
+                            , boolean fullList
+                            , ZonedDateTime lastSync)
+                   throws java.io.IOException
+public static void toJSONSync(Writer Out
+                            , TestAnswer_View_Data obj
+                            , boolean fullObject
+                            , ZonedDateTime lastSync)
+                   throws java.io.IOException
+public static void toCSVSync(Writer out
+                           , List<TestAnswer_View_Data> L
+                           , boolean includeHeader
+                           , ZonedDateTime lastSync)
+                   throws java.io.IOException
+public static void toCSVSync(Writer out
+                           , TestAnswer_View_Data obj
+                           , ZonedDateTime lastSync)
+                   throws java.io.IOException
+```
+
+As you can see, the additional methods simply add an extra parameter to capture the date-time value of the last time the data was synched. What the method will then do is add a new attribute ```__sync``` to the output with values as follows:
+- If ```created``` > ```lastSync``` and ```deleted``` > ```lastSync``` then the object will be marked as ```G``` for "ghost".
+- If ```created``` > ```lastSync``` then the object will be marked as ```N``` for "new".
+- If ```lastUpdated``` > ```lastSync``` then the object will be marked as ```U``` for "updated".
+- If ```deleted``` > ```lastSync``` then the object will be marked as ```D``` for "deleted".
+
+- Else, the value is ```O``` for "old".
+
+:balloon: **NOTE**: If an object was created and deleted since the last sync, it will be marked as "old", i.e., it's like the object never existed.
+
+:balloon: **NOTE**: The output methods do not do any filtering of the data... If you don't need to show "deleted" records, then filter them out in your where-clause.
+
+
+
 
 # NVP output
 This is for a more detailed, more complex tutorial touching a variety of predictive modeling techniques such as Regressions.
