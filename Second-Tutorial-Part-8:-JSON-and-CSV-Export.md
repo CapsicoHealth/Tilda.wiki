@@ -255,21 +255,68 @@ As you can see, the additional methods simply add an extra parameter to capture 
 :balloon: **NOTE**: The output methods do not do any filtering of the data... If you don't need to show "deleted" records, then filter them out in your where-clause. It's the responsibility of the developer to define the filtering logic as part of the initial lookup query, and the sync-enabled toCSV/toJSON to mark each record appropriately and output them.
 
 # NVP output
-This is a more advanced feature which is used in scenarios where you need some generic representation of an object, for example, to feed to an analytics engine, or manipulate using meta-driven logic. What the NVP output map does is return a Map<T1,T2> based representation of the object. There are 2 configurations:
+This is a more advanced feature which is used in scenarios where you need some generic representation of an object, for example, to feed to an analytics engine, or manipulate using meta-driven logic. In this case, it's not somuch about output to some external format, but output to a programmatic representation that is more generic.
+
+What the NVP output map does is return a Map<T1,T2> based representation of the object. There are 2 configurations:
 - ```"nvpSrc":"COLUMNS"``` simply returns a Map<String, T> of all the fields in the object, where the key is the column name, and T is a compatible base type for *ALL* the columns listed in the output map. Most of the time, that's ```STRING``` and is specified for example as ```"nvpValueType": "STRING"```.
 - ```"nvpSrc":"ROWS"``` assumes that the data represents some key/value structure. In that case, you can only specify two columns where the first column is the key, and the second column is the value. The Map<T1,T2> created will match then the types of the first and second columns respectively.
 
 ```javascript
- ,{ "name": "Abc1", "columns": ["*"], "outTypes":["NVP"], "nvpSrc":"COLUMNS", "nvpValueType": "STRING" }
- ,{ "name": "Abc2", "columns": ["questionLabel", "timeMillis"], "outTypes":["NVP"], "nvpSrc":"ROWS" }
+ ,{ "name":"Abc1", "columns":["*"], "outTypes":["NVP"], "nvpSrc":"COLUMNS", "nvpValueType": "STRING" }
+ ,{ "name":"Abc2", "columns":["questionLabel", "correct"], "outTypes":["NVP"], "nvpSrc":"ROWS" }
 ```
 
 The APIs generated will be:
 
 ```java
 public static Map<String, String> toNVPAbc1(TestAnswer_View_Data D) throws Exception
-public static Map<String, Integer> toNVPAbc2(List<TestAnswer_View_Data> L) throws Exception
+public static Map<String, Boolean> toNVPAbc2(List<data.TestAnswer_View_Data> L) throws Exception
 ```
 
+The first method will return a Map of all the columns (since we used ```"columns":["*"]```) with values converted to a String. A single object instance is converted as such. Looking at the generated code should make this self-evident:
+
+```java
+ public static Map<String, String> toNVPAbc1(tilda_tutorial.data.TestAnswer_View_Data D) throws Exception
+  {
+    Map<String, String> M = new HashMap<String, String>();
+    M.put("formRefnum", String.valueOf(D.getFormRefnum()));
+    M.put("formType", D.getFormType());
+    M.put("formFillDateTZ", D.getFormFillDateTZ());
+    M.put("formFillDate", String.valueOf(D.getFormFillDate()));
+    M.put("created", String.valueOf(D.getCreated()));
+    M.put("lastUpdated", String.valueOf(D.getLastUpdated()));
+    M.put("deleted", String.valueOf(D.getDeleted()));
+    M.put("userRefnum", String.valueOf(D.getUserRefnum()));
+    M.put("userId", D.getUserId());
+    M.put("timeMillis", String.valueOf(D.getTimeMillis()));
+    M.put("correct", String.valueOf(D.getCorrect()));
+    M.put("questionLabel", D.getQuestionLabel());
+    M.put("questionSeq", String.valueOf(D.getQuestionSeq()));
+    M.put("answerLabel", D.getAnswerLabel());
+    return M;
+  }
+```
+
+For the second method, it's conceptually a bit more complicated as a certain type of data structure really makes sense here. In our case, for a given Form, the "data" lives across multiple rows: for a given form, each question can have either a correct or incorrect answer. This method takes in a list of records and returns them as a single Map with the key and value as expected, in our case here, the key is the question label, a String, which the value is whether the answer was correct, a Boolean.
+
+```java
+ public static Map<String, Boolean> toNVPAbc2(List<tilda_tutorial.data.TestAnswer_View_Data> L) throws Exception
+  {
+    Map<String, Boolean> M = new HashMap<String, Boolean>();
+    for (tilda_tutorial.data.TestAnswer_View_Data D : L)
+      {
+        Boolean val = M.get(D.getQuestionLabel());
+        if(val != null)
+          throw new Exception("The key " + D.getQuestionLabel() + " with value " + String.valueOf(val) + " already exists in the Map. Key values must be unique.");
+        if(TextUtil.isNullOrEmpty(D.getQuestionLabel()) == false)
+          M.put(D.getQuestionLabel(), D.getCorrect());
+      }
+    return M;
+  }
+```
+
+You can imagine how the first case could be used to send the object to a generic piece of code that wouldn't be able to use the class name explicitly at compile time, but may know about the names of the columns. You would do interesting things that way by creating a list of multiple objects of multiple types, but with common column names. It's also an easy way to create a web UI for example that would allow some manipulation of objects in a more generic fashion.
+
+For the second scenario, you can imagine how it can be used where the information is expressed as rows. That can be configuration data, generic data (for forms, questionnaires etc...), meta-data and so on.
 
 
