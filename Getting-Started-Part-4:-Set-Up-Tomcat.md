@@ -1,5 +1,5 @@
 
-As mentioned earlier, Tomcat is optional and is needed if you are building Java Web apps. Even then, you may want to use another Servlet container and that is all fine. Tilda uses standard Servlet APIs and does not require heavier services from the Java EE platform.
+As mentioned earlier, Tomcat is optional and is needed if you are building Java Web apps. Even then, you may want to use another Servlet container and that is all fine. Tilda uses standard Servlet APIs and does not require heavier services from the Java EE platform. Technically, only servlet-api.jar or an equivalent package is needed tu support the web-based APIs Tilda generates.
 
 On the “Servers” view, add a new server and pick where you installed Tomcat.
 
