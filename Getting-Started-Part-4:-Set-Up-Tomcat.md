@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 3\|Getting Started Part 3: A Beginner's Eclipse Project]] | [[Main\|Home]] | [[Part 5 -->\|Getting Started Part 5: Set Up The Tilda Libraries]]|
 
 As mentioned earlier, Tomcat is optional and is needed if you are building Java Web apps. Even then, you may want to use another Servlet container and that is all fine. Tilda uses standard Servlet APIs and does not require heavier services from the Java EE platform. Technically, only servlet-api.jar or an equivalent package is needed tu support the web-based APIs Tilda generates.
 
