@@ -24,7 +24,7 @@ We have used Tilda with very Junior teams. In general, it's better if:
   * Migrate: migrates a database to the model(s)
 
 # The Tutorial
-  * [[Getting Started Part 1: Introduction]] 
+  * Getting Started Part 1: Introduction
   * [[Getting Started Part 2: Development Environment]] 
   * [[Getting Started Part 3: A Beginner's Eclipse Project]] 
   * [[Getting Started Part 4: Set Up Tomcat]] 
