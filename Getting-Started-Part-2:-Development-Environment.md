@@ -2,7 +2,6 @@
 | :--- | :---: | ---: |
 |[[<-- Part 1\|Getting Started Tutorial]] | [[Main\|Home]] | [[Part 3 -->\|Getting Started Part 3: A Beginner's Eclipse Project]]|
 
-
 For the tutorials available on this Wiki, we’ll use the following software stack
 * Java SE JDK 11.0.3
   * https://www.techspot.com/downloads/5553-java-jdk.html
@@ -30,3 +29,7 @@ We'll cover the following steps:
 * 'Run' Configurations
 * Skeleton Tilda Definition File
 * Creating An Initial Database
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 1\|Getting Started Tutorial]] | [[Main\|Home]] | [[Part 3 -->\|Getting Started Part 3: A Beginner's Eclipse Project]]|
