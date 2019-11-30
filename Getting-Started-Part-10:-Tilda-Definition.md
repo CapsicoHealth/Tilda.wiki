@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 9\|Getting Started Part 9: Run Configuration For Migrate]] | [[Main\|Home]] | [[Part 11 -->\|Getting Started Part 11: Create The Initial Database With Migrate]]|
 
 Finally, we'll create a skeleton Tilda definition file and kick start the initial version of the database. Create your project’s folder structure as “/tilda_tutorial/data”. Copy the file `_tilda.TildaTutorial.json` from the samples file folder https://github.com/CapsicoHealth/Tilda/tree/master/docs/documentation/tutorial_sample_files.
 
