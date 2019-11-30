@@ -5,7 +5,7 @@
 ## Documentation For Tilda
 * **Main Features**
 * **[[Roadmap]]**
-* **[[Get started]]**
+* **[[Getting Started Tutorial]]**
 * **[[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]**
 * **[[Exploring Tilda: A 4-way Path|Exploring Tilda: A 4-way Path]]**
   * [[An Extended Beginner's Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
