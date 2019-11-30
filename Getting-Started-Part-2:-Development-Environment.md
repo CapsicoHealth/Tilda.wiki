@@ -1,4 +1,4 @@
-# Development Environment
+
 For the tutorials available on this Wiki, we’ll use the following software stack
 * Java SE JDK 11.0.3
   * https://www.techspot.com/downloads/5553-java-jdk.html
