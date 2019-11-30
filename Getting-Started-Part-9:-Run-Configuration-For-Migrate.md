@@ -15,3 +15,7 @@ If you run “Migrate” at this time, the utility will hang because we haven’
 From now on, the 2 run configurations are available through the shortcuts off the menu.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.056b.run configurations.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 8\|Getting Started Part 8: Run Configuration For Gen]] | [[Main\|Home]] | [[Part 10 -->\|Getting Started Part 10: Tilda Definition]]|
