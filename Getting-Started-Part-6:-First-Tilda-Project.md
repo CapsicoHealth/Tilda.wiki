@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 5\|Getting Started Part 5: Set Up The Tilda Libraries]] | [[Main\|Home]] | [[Part 7 -->\|Getting Started Part 7: Web Project]]|
 
 In this section, we are going to be creating a bit of infrastructure:
 * A Java project to hold our Tutorial sample
