@@ -11,3 +11,7 @@ At this point, you have the infrastructure in place to do your development with 
 There are two tutorials which build on this “getting started” guide in the Wiki.
 * [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] 
 * [[Second Tutorial Part 1: Compile-time Java Code Generation]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 11\|Getting Started Part 11: Create The Initial Database With Migrate]] | [[Main\|Home]] |  |
