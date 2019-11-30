@@ -48,3 +48,7 @@ Make sure that “module-info.java” is unchecked and in the Projects tab, sele
 In the “Order and Export” tab, make sure all are exported.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.035.tutorial project.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 5\|Getting Started Part 5: Set Up The Tilda Libraries]] | [[Main\|Home]] | [[Part 7 -->\|Getting Started Part 7: Web Project]]|
