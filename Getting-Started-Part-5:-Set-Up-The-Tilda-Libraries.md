@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 4\|Getting Started Part 4: Set Up Tomcat]] | [[Main\|Home]] | [[Part 6 -->\|Getting Started Part 6: First Tilda Project]]|
 
 In this section, we'll add the Tilda JAR file and its dependencies. We assume here no special build infrastructure such as Maven or an Ant script for example and rely on the simple base line support in Eclipse for JAR libraries. Obviously again, your environment may call for something different, and that's fine.
 
