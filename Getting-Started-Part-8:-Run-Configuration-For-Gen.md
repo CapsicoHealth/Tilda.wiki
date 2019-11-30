@@ -27,3 +27,7 @@ Save to the scripts folder you just created.
 If you run “Gen” at this time, you will get an error since we haven’t created the Tilda definition file for the tutorial yet.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.053.run configurations.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 7\|Getting Started Part 7: Web Project]] | [[Main\|Home]] | [[Part 9 -->\|Getting Started Part 9: Run Configuration For Migrate]]|
