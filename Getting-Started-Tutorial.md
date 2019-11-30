@@ -39,6 +39,7 @@ We have used Tilda with very Junior teams. In general, it's better if:
   * [[Getting Started Part 11: Create The Initial Database With Migrate]] 
   * [[Getting Started Part 12: Conclusion]]
 
+
 |Previous|Main|Next|
 | :--- | :---: | ---: |
 |  | [[Main\|Home]] | [[Part 2 -->\|Getting Started Part 2: Development Environment]]|
