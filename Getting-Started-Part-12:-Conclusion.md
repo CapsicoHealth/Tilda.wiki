@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 11\|Getting Started Part 11: Create The Initial Database With Migrate]] | [[Main\|Home]] |  |
 
 At this point, you have the infrastructure in place to do your development with Tilda
 * We have used eclipse here, but any java IDE with the ability to run command-like tools can work.
