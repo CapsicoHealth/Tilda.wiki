@@ -1,3 +1,7 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 1\|Getting Started Part 1: Introduction]] | [[Main\|Home]] | [[Part 3 -->\|Getting Started Part 3: A Beginner's Eclipse Project]]|
+
 
 For the tutorials available on this Wiki, we’ll use the following software stack
 * Java SE JDK 11.0.3
