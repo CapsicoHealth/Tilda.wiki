@@ -50,3 +50,7 @@ Don’t switch perspective. This is a personal thing and i prefer to work out of
 You should then see the Root project in the Navigator (or the Project Explorer).
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.010.create-jar-project.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|Getting Started Part 2: Development Environment]] | [[Main\|Home]] | [[Part 4 -->\|Getting Started Part 4: Set Up Tomcat]]|
