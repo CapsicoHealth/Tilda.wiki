@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 7\|Getting Started Part 7: Web Project]] | [[Main\|Home]] | [[Part 9 -->\|Getting Started Part 9: Run Configuration For Migrate]]|
 
 Tilda provides command-line utilities that are easy to integrate into any IDE. In Eclipse, this is achieved via Run Configurations.
 
