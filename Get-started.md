@@ -24,16 +24,18 @@ We have used Tilda with very Junior teams. In general, it's better if:
   * Migrate: migrates a database to the model(s)
 
 # The Tutorial
-  * [[Getting Started Part 1: Development Environment]] 
-  * [[Getting Started Part 2: A Beginner's Eclipse Project]] 
-  * [[Getting Started Part 3: Set Up Tomcat]] 
-  * [[Getting Started Part 4: Set Up The Tilda Libraries]] 
-  * [[Getting Started Part 5: First Tilda Project]] 
-  * [[Getting Started Part 6: Web Project]] 
-  * [[Getting Started Part 7: Run Configurations]] 
-  * [[Getting Started Part 8: Tilda Definition]] 
-  * [[Getting Started Part 9: Create The Initial Database]] 
-  * [[Getting Started Part 10: Conclusion]] 
+  * [[Getting Started Part 1: Introduction]] 
+  * [[Getting Started Part 2: Development Environment]] 
+  * [[Getting Started Part 3: A Beginner's Eclipse Project]] 
+  * [[Getting Started Part 4: Set Up Tomcat]] 
+  * [[Getting Started Part 5: Set Up The Tilda Libraries]] 
+  * [[Getting Started Part 6: First Tilda Project]] 
+  * [[Getting Started Part 7: Web Project]] 
+  * [[Getting Started Part 8: Run Configuration For Gen]] 
+  * [[Getting Started Part 9: Run Configuration For Migrate]] 
+  * [[Getting Started Part 10: Tilda Definition]] 
+  * [[Getting Started Part 11: Create The Initial Database With Migrate]] 
+  * [[Getting Started Part 12: Conclusion]]
 
 # Development Environment
 For the tutorials available on this Wiki, we’ll use the following software stack
