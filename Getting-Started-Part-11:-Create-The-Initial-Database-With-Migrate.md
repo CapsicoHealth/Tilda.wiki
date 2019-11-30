@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 10\|Getting Started Part 10: Tilda Definition]] | [[Main\|Home]] | [[Part 12 -->\|Getting Started Part 12: Conclusion]]|
 
 Create the TildaTutorial database using your favorite DB tool (e.g., PGAdmin, Toad, Azure Studio or DBeaver). Here we use [[DBeaver|https://dbeaver.io/]].
 
