@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 6\|Getting Started Part 6: First Tilda Project]] | [[Main\|Home]] | [[Part 8 -->\|Getting Started Part 8: Run Configuration For Gen]]|
 
 Create a new Dynamic Web Project “TildaTutorialWeb”, and then select “Generate web.xml deployment descriptor”.
 
