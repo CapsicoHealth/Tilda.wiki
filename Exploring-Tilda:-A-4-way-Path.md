@@ -4,7 +4,7 @@ Tilda is a broad and comprehensive data framework that can be used in many ways,
 * Complex data access patterns: Tilda understands relationships between complex view, from pivots to time series.
 * Data warehouse, formula and Modeling patterns: advanced generative capabilities allows Tilda to be used to generate data access code for complex data consumption, rich formulas that self document, and straight forward and optimized data optimizations.
 
-We will cover each of those, from simple to complex, in separate articles:
+We will cover each of those, from simple to complex, in separate tutorials, and all build upon the [[Getting Started Tutorial]]:
 * **Scalable Iterative And Transparent Data Model Development: An Expanded Beginner's Tutorial**
   * [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
   * [[First Tutorial Part 2: Basic Scenario]]
