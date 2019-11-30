@@ -26,3 +26,7 @@ You can see a new _Tilda sub-folder has been created with files in there.
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.059b.tilda definition.jpg]]
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.059c.tilda definition.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 9\|Getting Started Part 9: Run Configuration For Migrate]] | [[Main\|Home]] | [[Part 11 -->\|Getting Started Part 11: Create The Initial Database With Migrate]]|
