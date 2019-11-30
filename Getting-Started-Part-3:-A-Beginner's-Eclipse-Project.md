@@ -1,3 +1,6 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|Getting Started Part 2: Development Environment]] | [[Main\|Home]] | [[Part 4 -->\|Getting Started Part 4: Set Up Tomcat]]|
 
 Different organizations have different standards in how they set up their Java-based projects.
 * We like to set up a base-line project where dependencies and environment configurations are set up and inherited from other projects where application code lives
