@@ -30,3 +30,7 @@ Export, Apply And Close.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.019.setup-tomcat.jpg]]
 
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 3\|Getting Started Part 3: A Beginner's Eclipse Project]] | [[Main\|Home]] | [[Part 5 -->\|Getting Started Part 5: Set Up The Tilda Libraries]]|
