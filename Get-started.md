@@ -23,6 +23,18 @@ We have used Tilda with very Junior teams. In general, it's better if:
 * The ‘I’ in Tilda stands for “Iterative”, and all processes and utilities when working with the framework encourage a fluid team-based iterative approach from design to deployment.
   * Migrate: migrates a database to the model(s)
 
+# The Tutorial
+  * [[Getting Started Part 1: Development Environment]] 
+  * [[Getting Started Part 2: A Beginner's Eclipse Project]] 
+  * [[Getting Started Part 3: Set Up Tomcat]] 
+  * [[Getting Started Part 4: Set Up The Tilda Libraries]] 
+  * [[Getting Started Part 5: First Tilda Project]] 
+  * [[Getting Started Part 6: Web Project]] 
+  * [[Getting Started Part 7: Run Configurations]] 
+  * [[Getting Started Part 8: Tilda Definition]] 
+  * [[Getting Started Part 9: Create The Initial Database]] 
+  * [[Getting Started Part 10: Conclusion]] 
+
 # Development Environment
 For the tutorials available on this Wiki, we’ll use the following software stack
 * Java SE JDK 11.0.3
