@@ -29,3 +29,7 @@ Then right click on “RootProject”, select “Properties”, “Java Build Pa
 Export all, Apply and close.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.028.setup-tilda.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 4\|Getting Started Part 4: Set Up Tomcat]] | [[Main\|Home]] | [[Part 6 -->\|Getting Started Part 6: First Tilda Project]]|
