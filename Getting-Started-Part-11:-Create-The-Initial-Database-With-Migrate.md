@@ -37,3 +37,7 @@ And in the end, you should get a happy Woohoo!
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.063f.tilda definition.jpg]]
 
 You can check the DB to see the new schemas and tables created.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 10\|Getting Started Part 10: Tilda Definition]] | [[Main\|Home]] | [[Part 12 -->\|Getting Started Part 12: Conclusion]]|
