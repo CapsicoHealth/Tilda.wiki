@@ -50,3 +50,7 @@ You can now see the dependent libraries explicitly defined for deployment.
 So now, if you go back to the Web project (right-click, Properties, Deployment Assemblies), you will now see RootProject and its dependencies properly listed.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.046e.web project.jpg]]
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 6\|Getting Started Part 6: First Tilda Project]] | [[Main\|Home]] | [[Part 8 -->\|Getting Started Part 8: Run Configuration For Gen]]|
