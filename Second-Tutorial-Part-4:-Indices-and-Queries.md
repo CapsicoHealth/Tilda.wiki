@@ -111,8 +111,8 @@ public static ListResults<TestQuestionAnswer_Data>
 
 A few notes:
 - We use several utilities from the Tilda.utils library. You are free to use them but APIs may change over time. These are heavily used and tested as part of the Tilda project so they are stable though.
-  - TextUtil.isNullOrEmpty() tests whether a string is null or empty (matching "\s+")
-  - CollectionUtil.toStringArray() returns an array from a list (a simple shortcut to the more version toArray() facilities in Java.
+  - TextUtil.isNullOrEmpty() tests whether a string is null or empty (matching "\s*")
+  - CollectionUtil.toStringArray() returns an array from a list (a simple shortcut to the more verbose toArray() facilities in Java).
 - Every single column defined in the model is declared in the internal type COLS for every factory class. As Tilda strives to be transparent and enable iterative development, it creates compile-time artifacts for all its pieces. therefore, you create custom queries in your code that rely on the compiler's standard behavior to detect future schema changes that would affect your code.
 - The ```SelectQuery``` object is smart enough to handle superfluous ```and```'s. In our case above, if the string passed in was empty, there won't be a ```like``` and the ```and()``` calls can detect that and not emit an actual ```and``` in the SQL query. Basically, if you call ```and``` or ```or``` right after a parenthesis, or at the beginning of a where-clause, they will not be emitted.
 - ```newSelectQuery``` is a static method on the factory class that returns a ```SelectQuery``` that is set up for that object and is ready to accept the parameters of a where-clause.
