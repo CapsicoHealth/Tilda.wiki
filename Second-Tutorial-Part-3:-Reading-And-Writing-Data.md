@@ -327,6 +327,39 @@ for (String[] u: Users)
   }
 ```
 
+# Batch Inserts
+
+```java
+private static boolean Test1c(Connection C)
+throws Exception
+  {
+    List<User_Data> L = new ArrayList<User_Data>();
+    for (String[] u : Users)
+      {
+        // Creating an object only creates is as a template in memory. No database
+        // access occurs at this point. Note that the API doesn't require a
+        // Connection object to be passed in,. which is a standard convention in
+        // Tilda to denote operations that do not access the database layer.
+        // The create method automatically lists all not-null columns (which don't
+        // have default values defined).
+        User_Data U = User_Factory.create(u[0], u[1]); // create(String id, String email)
+
+        // Set the "name" field. It's nullable, so the setter is technically optional.
+        U.setName(u[2]);
+
+        // Add in-memory object to list
+        L.add(U);
+      }
+    
+    int failedRec = User_Factory.writeBatch(C, L, 1000, 5000);
+    if (failedRec != -1)
+      throw new Exception("Error inserting multiple User records at record # "
+                         +failedRec+": "+L.get(failedRec).toString());
+      
+    return true;
+  }
+```
+
 # Error handling
 Postgres can be annoyingly strict sometimes. In particular, the database will literally invalidate your session if ANY error occurs: you won't be able to issue any further query and need to immediately commit or rollback. This is annoying because errors come in all sorts of flavors of importance:
 - system level error, like the database went down, or ran out of disk space etc...
