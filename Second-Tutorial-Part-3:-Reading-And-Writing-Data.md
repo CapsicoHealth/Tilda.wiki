@@ -337,6 +337,8 @@ Frankly, the last class of errors should be handled in the application layer, an
 
 Under the covers, Tilda will test the error code returned by the JDBC layer and will either throw an exception (the first two classes of errors), or return a boolean false (the last class of "errors"). For Postgres, Tilda makes use of save-points to manage the error handling and is a better alternative than setting ON_ERROR_ROLLBACK which applies to all queries (not just inserts and updates which is what matters at the application level and where the third class of errors can occur). Nice descriptions of that Postgres behavior can we found [[here|https://www.endpoint.com/blog/2015/02/24/postgres-onerrorrollback-explained]] and [[here|https://medium.com/@FranckPachot/transaction-management-in-postgresql-and-what-is-different-from-oracle-eeae34675a77]].
 
+Finally, for Postgres, there is also the ability to use the upsert syntax ON CONFLICT DO NOTHING to cause those classes of errors to not invalidate the transaction, and most importantly, avoid doing a save-point which would further improve performance. The Tilda code would check that an insert succeeded but returned a count of 0 inserts and return accordingly true/false. This is a future feature.
+
 # Logging
 The "T" in Tilda is for transparency... You might start getting sick of hearing this all the time :) Anyways, this applies also to the runtime. Extensive logging is provided to show all the underlying details of queries being generated and executed.
 
