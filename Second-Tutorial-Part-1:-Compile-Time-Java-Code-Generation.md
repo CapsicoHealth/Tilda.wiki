@@ -16,18 +16,7 @@ For some other projects however, you may want to access the data through an appl
 * Tilda understands JSON or CSV and patterns such as "sync" and thus is a good solution for web services that manage sync'ed data sets from mobile or offline applications for example.
 * Tilda generates compile-time artifacts which makes iterative development and model refactoring a natural part of the development process, aided with standard features of your favorite IDE and compiler.
 
-In this tutorial, we'll cover the basic architecture of the Java code Tilda generates and how to use them, in particular:
-* Reading and writing from tables
-* Reading from views
-* Methods of access via indices and queries
-* Custom where-clauses
-* Record Processors
-* Servlet bindings
-* Data export capabilities in JSON and CSV
-* Custom queries
-* Code customization with hidden fields and pre-write/post-read handlers.
-
-We expect someone to take about 60mn to get through this 10-parts material, and an accompanying video that shows an actual development session. The parts are:
+In this tutorial, we'll cover the basic architecture of the Java code Tilda generates and how to use them. We expect someone to take about 60mn to get through this 10-parts material, and an accompanying video that shows an actual development session. The parts are:
   * Second Tutorial Part 1: Compile Time Java Code Generation
   * [[Second Tutorial Part 2: Basic Scenario]]
   * [[Second Tutorial Part 3: Connection Management]]
@@ -37,19 +26,6 @@ We expect someone to take about 60mn to get through this 10-parts material, and 
   * [[Second Tutorial Part 7: Indices and Queries]]
   * [[Second Tutorial Part 8: Object Processors]]
   * [[Second Tutorial Part 9: JSON and CSV Export]]
-  * [[Second Tutorial Part 10: Behavior Customization]]
-  * [[Second Tutorial Part 11: One More Thing...]]
-  * [[Second Tutorial Part 12: One Last Thing...]]
--------------------------------------------------------------
-  * Second Tutorial Part 1: Compile Time Java Code Generation
-  * [[Second Tutorial Part 2: Basic Scenario]]
-  * [[Second Tutorial Part 3: Reading And Writing Data]]
-  * [[Second Tutorial Part 4: Indices and Queries]]
-  * [[Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]
-  * [[Second Tutorial Part 6: Object Processors]]
-  * [[Second Tutorial Part 7: Servlets]]
-  * [[Second Tutorial Part 8: JSON and CSV Export]]
-  * [[Second Tutorial Part 9: Logging And Performance Monitoring]]
   * [[Second Tutorial Part 10: Behavior Customization]]
   * [[Second Tutorial Part 11: One More Thing...]]
   * [[Second Tutorial Part 12: One Last Thing...]]
