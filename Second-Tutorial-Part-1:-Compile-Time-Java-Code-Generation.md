@@ -30,6 +30,19 @@ In this tutorial, we'll cover the basic architecture of the Java code Tilda gene
 We expect someone to take about 60mn to get through this 10-parts material, and an accompanying video that shows an actual development session. The parts are:
   * Second Tutorial Part 1: Compile Time Java Code Generation
   * [[Second Tutorial Part 2: Basic Scenario]]
+  * [[Second Tutorial Part 3: Connection Management]]
+  * [[Second Tutorial Part 4: Generated Artifacts]]
+  * [[Second Tutorial Part 5: Basic APIs]]
+  * [[Second Tutorial Part 6: Reading And Writing Data]]
+  * [[Second Tutorial Part 7: Indices and Queries]]
+  * [[Second Tutorial Part 8: Object Processors]]
+  * [[Second Tutorial Part 9: JSON and CSV Export]]
+  * [[Second Tutorial Part 10: Behavior Customization]]
+  * [[Second Tutorial Part 11: One More Thing...]]
+  * [[Second Tutorial Part 12: One Last Thing...]]
+-------------------------------------------------------------
+  * Second Tutorial Part 1: Compile Time Java Code Generation
+  * [[Second Tutorial Part 2: Basic Scenario]]
   * [[Second Tutorial Part 3: Reading And Writing Data]]
   * [[Second Tutorial Part 4: Indices and Queries]]
   * [[Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]
