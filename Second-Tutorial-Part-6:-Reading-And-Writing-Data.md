@@ -111,17 +111,6 @@ for (String[] u: Users)
 
 This is much simpler first of all, and second, it allows Tilda to figure out the best way to accomplish it.
 
-# JavaDocs
-JavaDocs are generated for the classes and the main methods and are typically accessible in context within most IDEs.
-
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.002.part3.jpg]]
-
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.003.part3.jpg]]
-
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.004.part3.jpg]]
-
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.005.part3.jpg]]
-
 # Upsert
 Upsert deserves some extra explanations. Currently, it is implemented as an insert/update or an update/insert, i.e., we do not yet take advantage of the wonderful native upsert syntax from Postgres (a future feature for sure). But the most important part is to understand how objects are identified. To do an update, you need a where clause, and because you are unlikely to have a primary key in advance, you are mostly likely going to go with a natural key. Upsert will look at all the fields set since the create and determine if any natural identity can be fulfilled. If one is found, it will be used as part of the update's where clause. If not, an exception will be thrown.
 
@@ -213,7 +202,7 @@ values (?,?,?)
 etc...
 ```
 
-# Error handling
+# Error Handling
 Postgres can be annoyingly strict sometimes. In particular, the database will literally invalidate your session if ANY error occurs: you won't be able to issue any further query and need to immediately commit or rollback. This is annoying because errors come in all sorts of flavors of importance:
 - system level error, like the database went down, or ran out of disk space etc...
 - syntax error such as an invalidly written SQL statement, or referring to a column that doesn't exist or some other type related issue (comparing a date to an integer for example) etc...
