@@ -121,7 +121,7 @@ If we take the User entity defined in this tutorial, it's defined as follows:
  ,"indices": [ 
      { "name":"Id"   , "columns": ["id"   ] }
     ,{ "name":"Email", "columns": ["email"] }
-    ,{ "name":"All"                        , "orderBy": ["lastUpdated"]}
+    ,{ "name":"All"                        , "orderBy": ["lastUpdated desc"]}
    ]
 }
 ```
