@@ -328,6 +328,7 @@ for (String[] u: Users)
 ```
 
 # Batch Inserts
+When doing multiple inserts, you can gain significant performance improvements by batching the operations. Tilda currently provides support for this as part of a batch insert. You'd collect all the in-memory objects in a list, and pass that to the API. Similarly as before, for very large data sets, you'd add a loop.
 
 ```java
 private static boolean Test1c(Connection C)
@@ -358,6 +359,17 @@ throws Exception
       
     return true;
   }
+```
+
+The ```writeBatch``` API allows you to set the batch size and the commit size. if the commit size is set to -1, then no commit will be performed internally. For large data sets, and depending on the size of the objects managed, you should spend some time tuning those 2 parameters as they can have significant performance implications. Based on your hardware configuration, and handling smaller objects (only a few columns), then setting the batch size in the thousands and the commit size as a multiple of that, may yield better performance than smaller numbers.
+
+:balloon: **NOTE**: It is important to understand that batch inserts imply some constraints: all objects must have a similar "change" profile. So for example, in our tutorial, ALL user objects are initialized exactly the same way: ```id```, ```mail``` and ```name```. If we had a conditional here, for example making ```name``` optional, the batch insert would fail because some records would insert 3 columns, and others would insert 2. Under the covers, the SQL generated is equivalent to the following and is the reason why batch inserts have this constraint.
+```sql
+insert into USER (id, email, name)
+values (?,?,?)
+      ,(?,?,?)
+      ,(?,?,?)
+etc...
 ```
 
 # Error handling
