@@ -1,8 +1,8 @@
-# Welcome to the Tilda Wiki!
+
 
 <IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda-logo.gif">&nbsp;&nbsp;&nbsp;&nbsp;<IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda.gif">
 
-## Documentation For Tilda
+# Welcome to the Tilda Wiki!
 * **Main Features**
 * **[[Roadmap]]**
 * **[[Getting Started Tutorial]]**
