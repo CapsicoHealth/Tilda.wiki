@@ -3,7 +3,7 @@
 <IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda-logo.gif">&nbsp;&nbsp;&nbsp;&nbsp;<IMG height="150px" src="https://capsicohealth.github.io/Tilda/documentation/tilda.gif">
 
 # Welcome to the Tilda Wiki!
-* **Main Features**
+* **[[Introduction]]**
 * **[[Roadmap]]**
 * **[[Getting Started Tutorial]]**
   * [[Getting Started Part 1: Introduction|Getting Started Tutorial]]
