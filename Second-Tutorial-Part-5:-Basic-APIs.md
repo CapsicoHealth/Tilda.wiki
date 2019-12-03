@@ -1,3 +1,7 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 4\|Second Tutorial Part 4: Generated Artifacts]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 6 -->\|Second Tutorial Part 6: Reading And Writing Data]]|
+
 At the most basic level, you want to be able to do a simple CRUD cycle, i.e., Create/Read/Update/Delete. In a Factory/Data architecture, you can expect to use the Factory to:
 - Create a new object instance
 - Lookup one or more object instances
@@ -59,3 +63,7 @@ As for the Data class, you will find all the getters and setters you might expec
 - A nullable field will have an ```isXxxNull()``` method whereas a not-null field won't.
 - If the entity's ```lc``` (life-cycle) is defined as READ_ONLY, then the Write method and setters won't be generated. 
 - If the entity's ```lc``` is WORM (Write Once Read Many), setters and write will fail after the first time an object was initially created (i.e., inserts and selects only, but no update).
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 4\|Second Tutorial Part 4: Generated Artifacts]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 6 -->\|Second Tutorial Part 6: Reading And Writing Data]]|
