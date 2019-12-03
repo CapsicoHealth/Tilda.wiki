@@ -1,6 +1,6 @@
 |Previous|Main|Next|
 | :--- | :---: | ---: |
-|[[<-- Part 2\|Second Tutorial Part 2: Basic Scenario]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|Second Tutorial Part 4: Indices and Queries]]|
+|[[<-- Part 5\|Second Tutorial Part 5: Basic APIs]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 7 -->\|Second Tutorial Part 7: Indices and Queries]]|
 
 In this section, we'll create a simple piece of code that generates a bunch of records for users and test questions. When thinking about the Tilda APIs, it's simpler to think of them in terms of regex-like patterns:
 - create set* write (set+ write)*
@@ -310,3 +310,7 @@ the code is attempting an update first, and as that fails since this is the firs
    refnum: 2004; id: [4] Jean; email: [13] jean@blah.com; name: [10] Blih, Jean; created: 0999-12-31T23:59:00Z[Etc/UTC]; lastUpdated: 0999-12-31T23:59:00Z[Etc/UTC]; deleted: null;
    Selected 1 records in 3.00ms
 ```
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 5\|Second Tutorial Part 5: Basic APIs]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 7 -->\|Second Tutorial Part 7: Indices and Queries]]|
