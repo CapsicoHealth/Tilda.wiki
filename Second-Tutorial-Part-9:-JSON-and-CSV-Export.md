@@ -1,6 +1,6 @@
 |Previous|Main|Next|
 | :--- | :---: | ---: |
-|[[<-- Part 7\|Second Tutorial Part 7: Servlets]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 9 -->\|Second Tutorial Part 9: Logging And Performance Monitoring]]|
+|[[<-- Part 8\|Second Tutorial Part 8: Object Processors]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 10 -->\|Second Tutorial Part 10: Behavior Customization]]|
 
 # Output Maps
 An important feature of Tilda is its built-in support for various output formats. [[Output maps|Tilda JSON Syntax: Object And View Output Maps]] are the way to automate that process and currently supports 3 forms (CSV, JSON and NVP) and even includes a sync protocol implementation.
@@ -336,3 +336,6 @@ A scenario where we have used these features in combination involved logistic re
 A simplistic algorithm reads the first data into a ```Map<String,Double>``` containing the factors and their weights, while the second data is read as a Map<String,Integer> for each person with the keys ```height```, ```age```, ```gender``` with their associated values. Then it's a double loop to go through all factors for all objects and doing some calculations involving the column value and the matching factor's weight.
 
 
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 8\|Second Tutorial Part 8: Object Processors]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 10 -->\|Second Tutorial Part 10: Behavior Customization]]|
