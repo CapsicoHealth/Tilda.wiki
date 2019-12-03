@@ -18,7 +18,6 @@
   * [[Getting Started Part 10: Tilda Definition]] 
   * [[Getting Started Part 11: Create The Initial Database With Migrate]] 
   * [[Getting Started Part 12: Conclusion]]
-* **[[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]**
 * **[[Exploring Tilda: A 4-way Path|Exploring Tilda: A 4-way Path]]**
   * [[An Extended Beginner's Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
     * [[First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]]
@@ -48,6 +47,7 @@
     * [[Second Tutorial Part 12: One Last Thing...]]
   * View Patterns
   * Datamarts
+* **[[Tilda's Build Structure And Generated Artifacts|Tilda's Build Structure And Generated Artifacts]]**
 * **[[JSON Syntax|Tilda JSON Syntax]]**
   * [[Tilda Naming Convention|Tilda Naming Convention]]
   * [[Tilda Type System|Tilda Type System]]
