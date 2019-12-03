@@ -49,3 +49,7 @@ You should have your development environment ready. See [[Getting Started Tutori
 - Have set up the tutorial project.
 
 This second tutorial also builds upon the scenario explained through the [[First Tutorial|First Tutorial Part 1: Benefits Of A Transparent Iterative Model-Driven Approach]] and therefore, you should be familiar with it as well.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 2 -->\|Second Tutorial Part 2: Basic Scenario]]|
