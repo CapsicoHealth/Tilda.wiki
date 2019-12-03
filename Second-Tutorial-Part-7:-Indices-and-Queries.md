@@ -1,6 +1,6 @@
 |Previous|Main|Next|
 | :--- | :---: | ---: |
-|[[<-- Part 3\|Second Tutorial Part 3: Reading And Writing Data]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 5 -->\|Second Tutorial Part 5: QueryHelper, JDBCHelper And Custom Where Clauses]]|
+|[[<-- Part 6\|Second Tutorial Part 6: Reading And Writing Data]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 8 -->\|Second Tutorial Part 8: Object Processors]]|
 
 # Richer Where-Clauses
 In the previous section, we saw how indices are used to generate lookupBy and lookupWhere methods to access data. In this section, we look at more advanced methods of creating richer where clauses, i.e., ways to define a boolean expression to select one or more records.
@@ -119,3 +119,7 @@ A few notes:
 - ```runSelect``` is another static method on the factory class that executes a Query and returns the list of objects retrieved form the database.
 
 You can check the API for the SelectQuery class which provides extensive support for creating all sorts of queries, using a fluent and typed (as per your model definition) approach.
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 6\|Second Tutorial Part 6: Reading And Writing Data]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 8 -->\|Second Tutorial Part 8: Object Processors]]|
