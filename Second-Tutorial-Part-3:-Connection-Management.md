@@ -1,3 +1,8 @@
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|Second Tutorial Part 2: Basic Scenario]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|Second Tutorial Part 4: Generated Artifacts]]|
+
+
 Tilda wraps the standard JDBC Connection objects and adds a few extras. We also reuse the 
 [Apache Commons DBCP2 library](https://commons.apache.org/proper/commons-dbcp/) to do pooling. The main classes are:
 * tilda.db.Connection ([JavaDocs](https://capsicohealth.github.io/Tilda/javadocs/tilda/db/Connection.html), [Source](https://github.com/CapsicoHealth/Tilda/blob/master/src/tilda/db/Connection.java)) builds upon [java.sql.Connection](https://www.google.com/search?q=java.sql.Connection).
@@ -73,3 +78,7 @@ public class Sample
 
   }
 ```
+
+|Previous|Main|Next|
+| :--- | :---: | ---: |
+|[[<-- Part 2\|Second Tutorial Part 2: Basic Scenario]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 4 -->\|Second Tutorial Part 4: Generated Artifacts]]|
