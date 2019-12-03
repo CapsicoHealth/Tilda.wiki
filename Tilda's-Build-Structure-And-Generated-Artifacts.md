@@ -1,3 +1,0 @@
-# Tilda Artifacts
-
-Blah blah....
