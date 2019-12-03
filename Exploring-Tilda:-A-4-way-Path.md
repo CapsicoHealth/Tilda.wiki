@@ -37,8 +37,11 @@ We will cover each of those, from simple to complex, in separate tutorials, and 
   * [[Time Series|Time Series]]
   * [[Distinct On]]
   * [[Multi Joins|Multi Joins]]
-* **Complex Datamart Definitions**
   * [[Formulas And Measures|Formulas And Measures]]
   * [[Realization|Realization]]
   * [[ETL Integration|ETL Integration]]
+* **Doing dynamic and custom processing in Java**
+  * [[Totally Custom Views]]
+  * [[Generating Dynamic Queries With Compile-Time Artifacts]]
+  * [[Working in Servlets]]
 
