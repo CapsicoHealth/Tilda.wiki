@@ -6,6 +6,7 @@ An important part of the Tilda architecture is that it separates the generated c
 
 :balloon: **NOTE**: Default implementations of required overridable methods will be generated the first time a class is introduced in the system. If an object's definition is changed during the course of development, then the application-class won't be re-generated and a compiler error might occur as a result. For example, you might change the ```OCC``` status of a class and suddenly your App class should define its own ```touch``` method. Most modern IDEs will flag this and even offer a quick way to add the method to our class which you can then complete with an implementation.
 
+# Example
 For the purpose of this tutorial, we'll look at a ```Dummy``` table in our tutorial defined as such:
 ```javascript
     ,{ "name":"Dummy"
