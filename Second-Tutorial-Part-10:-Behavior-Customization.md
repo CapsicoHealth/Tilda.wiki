@@ -8,6 +8,10 @@ An important part of the Tilda architecture is that it separates the generated c
 
 # Example
 For the purpose of this tutorial, we'll look at a ```Dummy``` table in our tutorial defined as such:
+- We'll turn off OCC
+- ```nameNorm``` is an AUTO column
+- ```charCount``` is a CALCULATED column
+
 ```javascript
     ,{ "name":"Dummy"
       ,"description":"Dummy class for testing purpose"
