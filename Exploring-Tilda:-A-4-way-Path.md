@@ -33,6 +33,7 @@ We will cover each of those, from simple to complex, in separate tutorials, and 
   * [[Second Tutorial Part 12: One Last Thing...]]
 * **Pushing Boundaries For View Patterns**
   * [[Complex Views| Complex Views]]
+  * [[An In-Depth Look At Pivoting]]
   * [[Exploiting Data Aggregation|Exploiting Data Aggregation]]
   * [[Time Series|Time Series]]
   * [[Distinct On]]
