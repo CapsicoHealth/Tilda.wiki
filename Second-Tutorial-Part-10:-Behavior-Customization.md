@@ -69,8 +69,8 @@ public class Dummy_Data extends tilda_tutorial.data._Tilda.TILDA__DUMMY
   public boolean touch(Connection C)
   throws Exception
     {
-      // TODO Auto-generated method stub
-      return false;
+      // Do things here to update your custom life-cycle tracker fields if any.
+      // return true for success, or false for failure.
     }
  }
 ``` 
@@ -91,7 +91,10 @@ By default, all objects are OCC-enabled and key life-cycle management columns su
 
 
 # Object Life-Cycle Events
-Before an object is written to the database, 
+Before an object is written to the database, the ```beforeWrite()``` method is called. After an object has been read from the database, the ```afterRead()``` method is called.
+
+Typically, logic in there can perform additional validation, logging, keep track of cached values which may be used by AUTO or CALCULATED fields etc...
+
 
 |Previous|Main|Next|
 | :--- | :---: | ---: |
