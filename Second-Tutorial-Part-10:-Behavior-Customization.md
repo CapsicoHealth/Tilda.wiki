@@ -32,13 +32,63 @@ For the purpose of this tutorial, we'll look at a ```Dummy``` table in our tutor
      }
 ```
 
+The generated Java application class will look like:
+```java
+public class Dummy_Data extends tilda_tutorial.data._Tilda.TILDA__DUMMY
+ {
+   protected static final Logger LOG = LogManager.getLogger(Dummy_Data.class.getName());
+
+   public Dummy_Data() { }
+
+/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
+//   Implement your customizations, if any, below.
+/////////////////////////////////////////////////////////////////////
+
+   @Override
+   public int getCharCount()
+    {
+      // return something
+    }
+
+   @Override
+   protected boolean beforeWrite(Connection C) throws Exception
+     {
+       // Do things before writing the object to disk, for example, take care of AUTO fields.
+       return true;
+     }
+
+   @Override
+   protected boolean afterRead(Connection C) throws Exception
+     {
+       // Do things after an object has just been read, for example, take care of AUTO fields.
+       return true;
+     }
+
+  @Override
+  public boolean touch(Connection C)
+  throws Exception
+    {
+      // TODO Auto-generated method stub
+      return false;
+    }
+ }
+``` 
+
 # Getters And Setters
 Getters and setters are declared as final in the generated Data base class. They are not overridable: this decision was taken lightly: because the behavior of a setter or getter is complex, they shouldn't be overridden in general and introduced too many issues in earlier versions of the framework.
 
-However, if a column is defined as ```"mode":"CALCULATED"```, the getter will be declared as abstract in the base class and therefore will need to be concretized in the application-level Data class.
+However, if a column is defined as ```"mode":"CALCULATED"```, the getter will be declared as abstract in the base class and therefore will need to be concretized in the application-level Data class. defining a column as CALCULATED delegates the column to only exist in the application-space: no column will actually be declared in the database. It is then your responsibility to provide a getter implementation. Of course, no setter will be generated.
+
+:balloon: **NOTE**: The default generated method will cause a compile error and will require immediate attention. A body needs to be provided for an implementation that only you can write.
+
+Additionally, if a column is defined as ```"mode":"AUTO"```, the setter will be protected and the field will be expected to be handled in the ```beforeRead()``` method, as described below.
 
 # OCC (Optimistic Concurrency control)
 By default, all objects are OCC-enabled and key life-cycle management columns such as ```created```, ```lastpdated``` and ```deleted``` are automatically generated. However, if the object is declared with ```"occ":false```, those fields won't be defined and an abstract ```touch()``` method will defined.
+
+:balloon: **NOTE**: The default generated method will cause a compile error and will require immediate attention. A body needs to be provided for an implementation that only you can write.
+
 
 # Object Life-Cycle Events
 Before an object is written to the database, 
