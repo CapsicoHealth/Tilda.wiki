@@ -11,6 +11,7 @@ For the purpose of this tutorial, we'll look at a ```Dummy``` table in our tutor
 - We'll turn off OCC
 - ```nameNorm``` is an AUTO column
 - ```charCount``` is a CALCULATED column
+- ```updated``` is a DATETIME column to keep track of our own life cycle timestamp
 
 ```javascript
     ,{ "name":"Dummy"
@@ -23,11 +24,16 @@ For the purpose of this tutorial, we'll look at a ```Dummy``` table in our tutor
          ,{ "name":"nameLast" , "type":"STRING" , "size":255, "nullable":false
            ,"description":"A last name"
           }
-         ,{ "name":"nameNorm" , "type":"STRING" , "size":255, "nullable":false, "mode":"AUTO"
+         ,{ "name":"nameNorm" , "type":"STRING" , "size":255, "nullable":false
+           ,"mode":"AUTO"
            ,"description":"A normalized name as upper(nameLast+','+nameFirst)."
           }
-         ,{ "name":"charCount", "type":"INTEGER"            , "nullable":true , "mode":"CALCULATED"
-           ,"description":"An application-side only count of the character length of nameNorm."
+         ,{ "name":"charCount", "type":"INTEGER"            , "nullable":true
+           ,"mode":"CALCULATED"
+           ,"description":"An app-only count of the character length of nameNorm."
+          }
+         ,{ "name":"updated"  , "type":"DATETIME"            , "nullable":true 
+           ,"description":"A timestamp to track this row's life cycle"
           }
         ]
       ,"primary": { "autogen": true, "keyBatch": 500 }
