@@ -91,14 +91,14 @@ public class Dummy_Data extends tilda_tutorial.data._Tilda.TILDA__DUMMY
  }
 ``` 
 
+:balloon: **NOTE**: The methods that require an implementation are generated with code that explicitly induces compile errors so it's clear that immediate attention is needed. A body needs to be provided for an implementation that only you can write.
+
 # Getters And Setters
-Getters and setters are declared as final in the generated Data base class. They are not overridable: this decision was taken lightly: because the behavior of a setter or getter is complex, they shouldn't be overridden in general and introduced too many issues in earlier versions of the framework.
+Getters and setters are declared as final in the generated Data base class. They are not overridable and this decision was not taken lightly: because the behavior of a setter or getter is complex, that introduced too many issues in earlier versions of the framework.
 
 However, if a column is defined as ```"mode":"CALCULATED"```, the getter will be declared as abstract in the base class and therefore will need to be concretized in the application-level Data class. defining a column as CALCULATED delegates the column to only exist in the application-space: no column will actually be declared in the database. It is then your responsibility to provide a getter implementation. Of course, no setter will be generated.
 
-:balloon: **NOTE**: The default generated method will cause a compile error and will require immediate attention. A body needs to be provided for an implementation that only you can write.
-
-Additionally, if a column is defined as ```"mode":"AUTO"```, the setter will be protected and the field will be expected to be handled in the ```beforeRead()``` method, as described below.
+Additionally, if a column is defined as ```"mode":"AUTO"```, the regular setter will be protected and a protected "auto" setter method without any parameter will be generated. That method will be called by the framework right before a database write (insert of update) and the ```beforeWrite()``` method is called.
 
 # OCC (Optimistic Concurrency control)
 By default, all objects are OCC-enabled and key life-cycle management columns such as ```created```, ```lastpdated``` and ```deleted``` are automatically generated. However, if the object is declared with ```"occ":false```, those fields won't be defined and an abstract ```touch()``` method will defined.
