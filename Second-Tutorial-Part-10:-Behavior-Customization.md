@@ -127,7 +127,7 @@ throws Exception
   }
 ```
 
-:balloon: **NOTE**: Here, we use the ```hasChangedXxx()``` methods to check whether out auto field should be updated at all. It's a simple optimization which becores useful if the cost of the setter is more extensive.
+:balloon: **NOTE**: Here, we use the ```hasChangedXxx()``` methods to check whether our auto field should be updated at all. It's a simple optimization which becomes useful if the cost of the setter is more extensive.
 
 :balloon: **NOTE**: Your auto setter should eventually call the normal setter for the column. Auto columns exist in the database and so go through all the normal logic for regular columns: the only difference is that you have implemented logic to set the value programmatically, rather than let users of your object set the value themselves. This is useful for caching logic for example and mirrors SQL's computed columns, except that the logic is implemented app-side. A future feature of Tilda will implement support for native computed columns in the database, especially since Postgres 12 now supports the feature.
 
