@@ -157,7 +157,6 @@ Typically, logic in there can perform additional validation, logging, keep track
 
 :balloon: **NOTE**: Remember that ```auto``` fields are set prior calling the ```beforeWrite()``` method.
 
-
 |Previous|Main|Next|
 | :--- | :---: | ---: |
 |[[<-- Part 9\|Second Tutorial Part 9: JSON and CSV Export]]  | [[Main\|Exploring Tilda: A 4-way Path]] | [[Part 11 -->\|Second Tutorial Part 11: One More Thing...]]|
