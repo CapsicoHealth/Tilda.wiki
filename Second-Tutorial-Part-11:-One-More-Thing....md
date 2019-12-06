@@ -4,7 +4,7 @@
 
 # One More Thing... Documentation
 
-JavaDocs are generated for the classes and the main methods and are typically accessible in context within most IDEs.
+JavaDocs are generated for the classes and the main methods and are typically accessible in context within most IDEs. Documentation is integral to Tilda.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.002.part3.jpg]]
 
