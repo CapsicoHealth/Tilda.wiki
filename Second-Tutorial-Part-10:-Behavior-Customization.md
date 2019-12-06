@@ -116,7 +116,7 @@ public int getCharCount()
 
 Additionally, if a column is defined as ```"mode":"AUTO"```, the regular setter will be protected and a protected "auto" setter method without any parameter will be generated. That method will be called by the framework right before a database write (insert of update) and the ```beforeWrite()``` method is called.
 
-A simple implementation for ```nameNorm``` wold be as follows:
+A simple implementation for ```nameNorm``` would be as follows:
 ```java
 @Override
 protected void setNameNorm()
