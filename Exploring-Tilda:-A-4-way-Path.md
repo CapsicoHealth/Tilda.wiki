@@ -45,4 +45,6 @@ We will cover each of those, from simple to complex, in separate tutorials, and 
   * [[Totally Custom Views]]
   * [[Generating Dynamic Queries With Compile-Time Artifacts]]
   * [[Working in Servlets]]
-
+  * [[Load]]
+  * [[Import]]
+  * [[Database Exploration]]
