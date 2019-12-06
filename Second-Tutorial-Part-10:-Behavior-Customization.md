@@ -51,9 +51,18 @@ public class Dummy_Data extends tilda_tutorial.data._Tilda.TILDA__DUMMY
 /////////////////////////////////////////////////////////////////////
 
    @Override
+   protected void setNameNorm()
+   throws Exception
+    {
+      // Do something to set the value of the auto field.
+      ...
+    }
+
+   @Override
    public int getCharCount()
     {
-      // return something
+      // return some value
+      ...
     }
 
    @Override
@@ -66,17 +75,19 @@ public class Dummy_Data extends tilda_tutorial.data._Tilda.TILDA__DUMMY
    @Override
    protected boolean afterRead(Connection C) throws Exception
      {
-       // Do things after an object has just been read, for example, take care of AUTO fields.
+       // Do things after an object has just been read form the data store, for example, take care of AUTO fields.
        return true;
      }
 
-  @Override
-  public boolean touch(Connection C)
-  throws Exception
-    {
-      // Do things here to update your custom life-cycle tracker fields if any.
-      // return true for success, or false for failure.
-    }
+   @Override
+   public boolean touch(Connection C) throws Exception
+     {
+       // Do things here to update your custom life-cycle tracker fields, like timestamp, if any.
+       ... something like setLastUpdatedNow();
+
+       // the write the object to complete the touch operation.
+       return write(C);
+     }
  }
 ``` 
 
