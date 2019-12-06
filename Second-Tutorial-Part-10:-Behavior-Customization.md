@@ -104,18 +104,58 @@ Getters and setters are declared as final in the generated Data base class. They
 
 However, if a column is defined as ```"mode":"CALCULATED"```, the getter will be declared as abstract in the base class and therefore will need to be concretized in the application-level Data class. defining a column as CALCULATED delegates the column to only exist in the application-space: no column will actually be declared in the database. It is then your responsibility to provide a getter implementation. Of course, no setter will be generated.
 
+A simple implementation for ```charCount``` would be as follows:
+```java
+@Override
+public int getCharCount()
+  {
+    String Str = getNameNorm();
+    return TextUtil.isNullOrEmpty(Str) == true ? 0 : Str.length();
+  }
+```
+
 Additionally, if a column is defined as ```"mode":"AUTO"```, the regular setter will be protected and a protected "auto" setter method without any parameter will be generated. That method will be called by the framework right before a database write (insert of update) and the ```beforeWrite()``` method is called.
+
+A simple implementation for ```nameNorm``` wold be as follows:
+```java
+@Override
+protected void setNameNorm()
+throws Exception
+  {
+    if (hasChangedNameFirst() == true || hasChangedNameLast() == true)
+      setNameNorm(getNameLast().toUpperCase() + ", " + getNameFirst());
+  }
+```
+
+:balloon: **NOTE**: Here, we use the ```hasChangedXxx()``` methods to check whether out auto field should be updated at all. It's a simple optimization which becores useful if the cost of the setter is more extensive.
+
+:balloon: **NOTE**: Your auto setter should eventually call the normal setter for the column. Auto columns exist in the database and so go through all the normal logic for regular columns: the only difference is that you have implemented logic to set the value programmatically, rather than let users of your object set the value themselves. This is useful for caching logic for example and mirrors SQL's computed columns, except that the logic is implemented app-side. A future feature of Tilda will implement support for native computed columns in the database, especially since Postgres 12 now supports the feature.
+
+:balloon: **NOTE**: Because auto setters are called before a Write operation, the columns will effectively not be set between a call to ```create()``` and ```write()```.
 
 # OCC (Optimistic Concurrency control)
 By default, all objects are OCC-enabled and key life-cycle management columns such as ```created```, ```lastpdated``` and ```deleted``` are automatically generated. However, if the object is declared with ```"occ":false```, those fields won't be defined and an abstract ```touch()``` method will defined.
 
-:balloon: **NOTE**: The default generated method will cause a compile error and will require immediate attention. A body needs to be provided for an implementation that only you can write.
+An implementation would be as follows:
+```java
+@Override
+public boolean touch(Connection C) throws Exception
+ {
+   // Do things here to update your custom life-cycle tracker fields, like timestamp, if any.
+   setUpdatedNow();
 
+   // the write the object to complete the touch operation.
+   return write(C);
+ }
+```
+:balloon: **NOTE**: Here, we are mimicking the normal behavior of Tilda internally which uses a DateTime column called ```lastUpdated```, but more complex logic such as some internal counter or a database sequence could be used.
 
 # Object Life-Cycle Events
 Before an object is written to the database, the ```beforeWrite()``` method is called. After an object has been read from the database, the ```afterRead()``` method is called.
 
 Typically, logic in there can perform additional validation, logging, keep track of cached values which may be used by AUTO or CALCULATED fields etc...
+
+:balloon: **NOTE**: Remember that ```auto``` fields are set prior calling the ```beforeWrite()``` method.
 
 
 |Previous|Main|Next|
