@@ -63,11 +63,9 @@ out.append("</TABLE>\r\n");
 
 Tilda automatically instruments the following operations:
 - Inserts/Updates/Selects/Deletes for all tables/views accessed
-- Setters
-- Getters
+- Setters, Getters and toString() on Data objects
 - Savepoints, Commits and Rollbacks
-- toString on Data objects
-- Statement closing
+- Statement closing and resource de-allocation (like statement arrays).
 - Connection management
 
 In our example, you can see all aspects of the Tilda runtime and how much time each takes. You can further tune your system for better data access patterns, monitor query counts and performance, and keep track of extras such as savepoints and commit/rollback times, i.e., too many transactions, or transactions that are too big.
