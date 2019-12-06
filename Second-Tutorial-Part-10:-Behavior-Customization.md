@@ -123,7 +123,7 @@ protected void setNameNorm()
 throws Exception
   {
     if (hasChangedNameFirst() == true || hasChangedNameLast() == true)
-      setNameNorm(getNameLast().toUpperCase() + ", " + getNameFirst());
+      setNameNorm(getNameLast().toUpperCase() + ", " + TextUtil.normalCapitalization(getNameFirst()));
   }
 ```
 
