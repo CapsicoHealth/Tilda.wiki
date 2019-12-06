@@ -22,6 +22,19 @@ For our sample where we invoke simply ```test1a``` and ```test1b```, the results
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_03_java_app/tutorial_03.006.part12.jpg]]
 
+Tilda automatically instruments the following operations:
+- Inserts/Updates/Selects/Deletes for all tables/views accessed
+- Setters, Getters and toString() on Data objects
+- Savepoints, Commits and Rollbacks
+- Statement closing and resource de-allocation (like statement arrays).
+- Connection management
+
+In our example, you can see all aspects of the Tilda runtime and how much time each takes. You can further tune your system for better data access patterns, monitor query counts and performance, and keep track of extras such as savepoints and commit/rollback times, i.e., too many transactions, or transactions that are too big.
+
+:balloon: **NOTE**: In a future feature, we have discussed a JSON output for this data.
+
+:balloon: **NOTE**: In a future feature, we have discussed a timer-based snap-shoting of the data to the database for historical tracking.
+
 If you want to go deep, there are a number of APIs that you can use for more details. Here for example is pretty much what the print method does:
 ```java
 Writer out = new PrintWriter(System.out);
@@ -61,18 +74,7 @@ for (Info T : C)
 out.append("</TABLE>\r\n");
 ```
 
-Tilda automatically instruments the following operations:
-- Inserts/Updates/Selects/Deletes for all tables/views accessed
-- Setters, Getters and toString() on Data objects
-- Savepoints, Commits and Rollbacks
-- Statement closing and resource de-allocation (like statement arrays).
-- Connection management
-
-In our example, you can see all aspects of the Tilda runtime and how much time each takes. You can further tune your system for better data access patterns, monitor query counts and performance, and keep track of extras such as savepoints and commit/rollback times, i.e., too many transactions, or transactions that are too big.
-
-:balloon: **NOTE**: In a future feature, we have discussed a JSON output for this data.
-
-:balloon: **NOTE**: In a future feature, we have discussed a timer-based snap-shoting of the data to the database for historical tracking.
+Check the Tilda JavaDocs API documentation for additional details.
 
 |Previous|Main|Next|
 | :--- | :---: | ---: |
