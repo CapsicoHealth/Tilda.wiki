@@ -2,7 +2,7 @@
 | :--- | :---: | ---: |
 |[[<-- Part 1\|Getting Started Tutorial]] | [[Main\|Home]] | [[Part 3 -->\|Getting Started Part 3: A Beginner's Eclipse Project]]|
 
-For the tutorials available on this Wiki, we’ll use the following software stack
+For the tutorials available on this Wiki, we’ll use the following software stack although you should get the latest and greatest versions available at the time you do the tutorials.
 * Java SE JDK 11.0.3
   * https://www.techspot.com/downloads/5553-java-jdk.html
 * Apache Tomcat 9.0.24
