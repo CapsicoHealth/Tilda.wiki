@@ -10,7 +10,7 @@ Right-click on the "Root" project, Select "New" and add a “lib” folder.
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.021.setup-tilda.jpg]]
 
-Download the **latest** Tilda release from [[https://github.com/CapsicoHealth/Tilda/releases]] (v0.8.3 as of this writing).
+Download the **latest** Tilda release from [[https://github.com/CapsicoHealth/Tilda/releases]] (v0.9.1 as of this writing).
 
 [[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.022.setup-tilda.jpg]]
 
