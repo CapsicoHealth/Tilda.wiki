@@ -17,7 +17,8 @@ Views contain columns as a baseline for their definition. That’s pretty obviou
 { "sameAs":"someSchema.SomeTable.someColumnInt" 
  ,"name": "someColumnIntX"
  ,"description":"ColumnInt X blah blah blah"
- ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"|"DEV"|"VAR"|"COUNT"|"ARRAY"
+ ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"
+              |"DEV"|"VAR"|"COUNT"|"ARRAY"|"ARRAYCAT"
  ,"orderBy":["col1","col2"]
  ,"distinct": true|false
  ,"filter": "\"colA\" > 10"
@@ -54,7 +55,7 @@ The main fields are:
 You can also define [[Short Expressions|Tilda Short Expressions]] for your view columns.
 
 Additionally, you can define aggregate attributes:
-* **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
+* **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
 * **orderBy**: an optional array of 1 or more columns to order the results in the aggregate if applicable, e.g., first, last, array.
 * **distinct**: true|false, false by default, indicating whether the results in the aggregate should be unique if applicable, e.g., first, last, array.
 * **filter**: a boolean expression using SQL syntax that can be used to filter the results for an aggregate, for example, "\\"colA\\" > 10". The expression provided is used as is and can therefore make use of database-specific functionality. The filter feature is in and of itself not supported in all databases: it is in Postgres but not in SQLServer for example. Note that column names must be escaped properly.
