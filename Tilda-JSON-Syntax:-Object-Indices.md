@@ -33,3 +33,12 @@ The fields are:
 :balloon: **NOTE**: All objects must have at least one identity. That can be supplied via a [[Primary Key|Tilda JSON Syntax: Object Primary Key]], or a unique index. Tilda will enforce that either one or the other are defined. An object/table can of course have multiple identities.
 
 :balloon: **NOTE**: Tilda will use regular indices for most cases, but will use text-based indices when dealing with collection of STRING values. In Postgres, this means using a gin index when the covered columns include a STRING collection.
+
+Additionally, an index column definition can be modified with either 'lal' (i.e., Left Anchor Like) or 'fts' (i.e., Full Text Search). For example: 
+
+```javascript
+     { "name":"Blah2", "columns":["colA asc lal"]        , "orderBy":["colB fts"] }
+```
+
+:balloon: **NOTE**: Those index specializations only make sense if the index is defined at the database level, so adding ```"db":false``` will omit the database definition and those specializations will have no impact.
+
