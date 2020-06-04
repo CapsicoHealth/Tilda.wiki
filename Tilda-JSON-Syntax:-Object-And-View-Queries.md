@@ -11,10 +11,27 @@ Queries allow you to specify more complex where clauses declaratively and have T
      "description": "Get documents by template refnum",
      "from"  : [], 
      "wheres": [
-         { "db": "*", "clause": "templateRefnum=?() }
-      ],
+         { "db": "*", "clause": "templateRefnum=?()" }
+      ]
    }
 
+  ,{ "name"  : "Category",
+     "description": "Get documents by template category",
+     "from"  : [], 
+     "wheres": [
+         { "db": "*", "clause": "TILDA.in(category, ?()" } // Lookups up a single value
+      ],
+     "orderBy": ["name asc" ]
+   }
+
+  ,{ "name"  : "Categories",
+     "description": "Get documents by template category",
+     "from"  : [], 
+     "wheres": [
+         { "db": "*", "clause": "TILDA.in(category, ?[]" } // Lookups with multiple possible values
+      ],
+     "orderBy": ["name asc" ]
+   }
   ,{ "name"  : "TemplateId",
      "description": "Search by bundle and cohort name",
      "from"  : ["com.myCo.documents.data.Docs.Template"], 
