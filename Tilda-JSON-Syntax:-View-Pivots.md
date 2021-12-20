@@ -157,3 +157,5 @@ What are the tricks?
                 ]
 ```
 
+# Several new features have been added to Tilda V2
+## Aggregate composition.
