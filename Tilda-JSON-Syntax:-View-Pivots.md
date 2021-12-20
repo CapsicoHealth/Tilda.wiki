@@ -56,14 +56,14 @@ This works obviously when you know in advance the columns you want to create. De
 
 To create a pivoted view, you must:
 * Specify a meaningful name and description for the pivot view. The string "PivotView" in any case format you wish, must end the view name.
-* List first all the columns that will form your anchor (here, "formRefnum", "formFillDate", "formUserRefnum" and "formUserEmail").
+* List first all the columns that will form your anchor (here, "formRefnum" and "formFillDate").
 * Add the aggregates.
   * As per the [[View Columns Syntax|Tilda JSON Syntax: View Columns]], aggregates must be defined last and Tilda will assume a group by for the first non-aggregate columns defined (here, the first 4 forming our anchor).
   * In this example, we only have one aggregate, but multiple ones could be defined as we'll see when we expand this example further below.
   * A trick for single name/value pair pivoting is to simply use MAX or MIN as an aggregate since we know there is only one answer to a given question. Technically, FIRST or LAST (the other 2 aggregates that yield a single value of the same type as the source column) could also be used but may not perform as well. As is always the case with performance, measure what you get.
 
 Then comes an array of one or more Pivot definitions. The main fields are:
-* **on**: The column that will act as the pivot.
+* **on**: The column that will act as the pivot. That column shouldn't be specified in the main list of columns.
 * **aggregates**: an array of the aggregate column names (defined in the main view) being used.
   * **name**: the name of the aggregate column
   * **prefix**: a prefix to be used for generated column names
@@ -138,15 +138,15 @@ So what did we do here? We are generating a view with a single row per form wher
 
 What are the tricks?
  * The order of the columns matter.
-   * You must first list your anchor columns: 'formRefnum', 'formFillDate', 'formUserRefnum' and 'formUserEmail'.
+   * You must first list your anchor columns: 'formRefnum', 'formFillDate'.
    * Then your plain aggregate columns: 'countCorrect', 'timeMillisTotal' and 'timeMillisAvg'.
-   * Then your pivotted aggregate columns: 'timeMillisMax' and 'correct'
+   * Then your pivoted aggregate columns: 'timeMillisMax' and 'correct'
  * Note that we named our aggregates in a way that makes them sortable easily. That may be of importance to you if you use external tools that typically show columns in a view or a table alphabetically.
  * Note the use of 'filter' for the "correct" and "incorrect" counts
  * We are pivoting on the last two aggregates:
    * "timeMillisMax" makes sense to have in the final view.
-   * The MIN aggregate on "correct" however only makes sense for the pivotting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
- * In the resulting view, it'll be nices to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
+   * The MIN aggregate on "correct" however only makes sense for the pivoting but not in the final view: what is the meaning of having a Min(correct) at the form level (or a MAX for that matter)? It's kind of useless semantically. So we mark that column as "joinOnly" which will not output it in the final view irrespective of whether we actually had any joins (which in this case, we do not).
+ * In the resulting view, it'll be nice to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
  * Adding the pivoting for QC and QD should be obvious by adding extra lines in the values section:
 ```javascript
