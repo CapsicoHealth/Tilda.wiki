@@ -158,4 +158,58 @@ What are the tricks?
 ```
 
 # Several new features have been added to Tilda V2
-## Aggregate composition.
+## Aggregate composition
+When doing pivots, it's possible to want two nested levels of aggregates. For example, consider daily weather data with multiple readings per day per zip codes. You want a pivoted view that collects daily averages per zip-code over the past 30 days. The first level would define daily averages, while the second level would create an array of the average values for the last 30 days for each measure, i.e., temperature, aqi, rainfall...
+
+In V2, we can now specify an aggregate for pivots either in the source column and/or in the pivot aggregate definition. This provides for a more natural expression of the aggregation logic needed for pivoting as well as the ability to mix different types of aggregation at each level so as to achieve maybe a better representation of all the data points for the past 30 days in an array. For example:
+
+```json
+ { "name":"Weather_PivotView"
+  ,"description":"An aggregate of weather data for the past 30 days",
+   "columns":[
+      { "sameas":"weather.zipCode" }
+     ,{ "sameas":"weather.taken"  , "expression":"?::DATE", "type":"DATE" }
+     ,{ "sameas":"weather.value"  , "aggregate":"AVG"  }
+    ]
+  ,"subWhere":"weather.taken >= now() - interval '30 days'"
+  ,"pivots":[
+      { "on": "weather.name"
+       ,"aggregates":[
+            { "name":"taken", "suffix":"_days", "aggregate":"ARRAY", "orderBy":["taken"] }
+           ,{ "name":"value", "suffix":"_values", "aggregate":"ARRAY", "orderBy":["taken"] }
+         ]
+       ,"interleave":true
+       ,"values":[ { "value":"TEMP"    , "description":"Temperature"        }
+                  ,{ "value":"AQI"     , "description":"Air Quality Index." }
+                  ,{ "value":"RAINFALL", "description":"Rain Fall"          }
+                 ]
+      }
+    ]
+ }
+```
+This will generate data as:
+|zipCode|TEMP_days                  |TEMP_values |AQI_days|AQI_values|...
+|-------|---------------------------|------------|-------|-----------|---------
+|11111  |[2021-12-15,2021-12-16,...]|[42, 40,...]|[.....]|[.........]|...
+|11112  |[2021-12-15,2021-12-16,...]|[44, 38,...]|[.....]|[.........]|...
+|11113  |[2021-12-15,2021-12-16,...]|[41, 36,...]|[.....]|[.........]|...
+
+This is nice to send as part of a service for example for some straightforward UI display.
+
+What are the tricks?
+ * 'taken' is used for pivoting for doesn't define an aggregate. It then gets rolled up in an ARRAY as part of the second level definition. 
+ * 'value' is averaged per day in the first level, and then aggregated in an array in the second level definition. 
+ * in order for the arrays to match element for element, we have to make sure the order for the aggregate is specified, in this case, 'taken'.
+
+## Globals
+When you have a column you want to use in your logic, but not see in the final view, you can use the "viewOnly" flag. However, what happens if you need that column in the second level of the view, in a 'expression' of the pivots, or an 'orderBy'? The column must come through, and if it is also a pivot, it will be defined in the second level. This is a catch-22. With "globals":true|false defined for the Pivot, you can control that behavior.
+
+For example, let's assume you are calculating simple counts in your pivot, it makes sense to have a "count_all" value as well:
+
+|zipCode|day       |count_all|TEMP_count|AQI_count|...
+|-------|----------|---------|----------|---------|-------
+|11111  |2021-12-15|       10|         5|        2|...
+|11111  |2021-12-16|       10|         5|        2|...
+|11113  |2021-12-15|        9|         8|        1|...
+
+But if you didn't want this perhaps because you didn't need the information, or it didn't make sense, you can use "globals":false to eliminate it. For example, assume you want averages for each measure, a "global" average across all measures makes little sense.
