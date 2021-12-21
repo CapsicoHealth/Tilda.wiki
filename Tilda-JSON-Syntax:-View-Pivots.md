@@ -31,7 +31,7 @@ A very common task, for online applications as well as analytics scenarios, is t
 |222       |2019-09-03  |9  |7  |7  |Bleh...|
 
 This works obviously when you know in advance the columns you want to create. Defining a pivot looks like this:
-```javascript
+```json
  { "name": "Form_PivotView"
   ,"description": "A pivoted view of forms"
   ,"columns":[
@@ -104,7 +104,7 @@ We want a pivot like this:
 |222|2019-09-03|3  |14500|3625|1  |4000|0  |3000|
 
 The view definition would look like this:
-```javascript
+```json
 ,{ "name": "Form2_PivotView"
   ,"description": "A pivoted view of forms"
   ,"columns":[
@@ -149,7 +149,7 @@ What are the tricks?
  * In the resulting view, it'll be nice to see QX_correct, QX_timeMillis and so on rather than QX_correct, QY_correct and so on, so we specified "interleave" to true.
  * Since we are interleaving, it makes more sense in our case to use a suffix definition rather than a prefix. In general, suffixes are a better choice for interleave=true and prefixes are a better choice for interleave=false.
  * Adding the pivoting for QC and QD should be obvious by adding extra lines in the values section:
-```javascript
+```json
        ,"values":[ { "value":"QA", "description":"Question A" }
                   ,{ "value":"QB", "description":"Question B" }
                   ,{ "value":"QC", "description":"Question C" }
