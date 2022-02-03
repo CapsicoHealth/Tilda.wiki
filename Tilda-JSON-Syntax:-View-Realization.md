@@ -22,11 +22,14 @@ With Tilda, we encourage the creation of views as they are ideal to encapsulate 
 Tilda has a feature called "Realization" (to make it close to, but different from the term "Materialization") that helps make the process more efficient, especially at scale. It allows to dump the contents of a view into a target table but do this so that:
  - The semantics of your choice from the underlying tables are "ported" to the target table.
  - The process can be customized (in limited ways today) to, for example, implement incremental updates which are critical for scalability.
- - The target table exists implicitly in the Tilda model which makes further views or other contructs possible on top of a performing version of the data.
+ - The target table exists implicitly in the Tilda model which makes further views or other constructs possible on top of a performing version of the data.
+ - The process of realizing a view is called a "refill".
 
-The process of realizing a view is called a "refill". Declaring realization is simple:
+## Realization declaration
 
-```javascript
+Declaring realization is simple:
+
+```json
   ,"realize":{
        "primary":{ "columns":["formRefnum"] }
       ,"foreign":[
@@ -49,11 +52,22 @@ The fields are:
     * **upsertTS**: One or more timestamp columns (LEAST will be used) that would indicate data has been updated.
     * **deleteTS**: A timestamp columns that would indicate data has been marked for deletion.
 
-:balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work and could look up their corresponding view without having to look at docs. On the other hand, we faced a few scenarios where the target table was intended for users outside of our group who dictated the names of the tables they wanted to look at. One way would have been to simple create a .* view over the realized table, but that seemed like a weird thing to do (i.e., a view generates a table which we then re-wrap into a view). In the end, too many customers of the data we were preparing requested that feature.
+:balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing the suffix "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work and could look up their corresponding view without having to look at docs. On the other hand, we faced cases where the target table was intended for groups who needed to dictate the names of the tables they wanted to look at. As a result, we added two new attributes where you can explicitly name the output table and optionally the target schema (useful to co-locate a number of realized tables often used as flattened data-marts in one schema destination):
 
-:balloon: With V2, we added incremental support. The syntax is as follows:
 ```json
-
+  ,"realize":{
+       "name":"MyRealizedTableX"
+      ,"targetSchema":"MySchema"
+      ,"primary":{ "columns":["formRefnum"] }
+      ,"foreign":[
+          { "name":"Form" ,  "srcColumns":["formRefnum"    ], "destObject": "Form" }
+         ,{ "name":"User"  , "srcColumns":["formUserRefnum"], "destObject": "User" }
+        ]
+      ,"indices":[
+          { "name":"User", "columns":["formUserRefnum"], "orderBy":["formFillDate desc"] }
+         ,{ "name":"Type", "columns":["formType"      ], "orderBy":["formFillDate desc"] }
+        ]
+    }
 ```
 
 The realization will create and maintain 2 assets:
@@ -79,4 +93,50 @@ Y_View
      TableY
      TableZ
 ---> Refill_Y_Realized uses Y_R
+```
+
+## Incremental Realization (V2)
+With V2, we added incremental support. The syntax is as follows:
+```json
+  ,"realize":{
+       ...
+      ,"incremental":{
+          "deleteFirst": true
+         ,"whereClause": "vgLastUpdated >= ${START_DATE} - 30 or vgStatus='CURRENT'"
+        }
+    }
+```
+
+This is a tricky feature that needs to be used with care and properly tested as many parameters become important to consider when dealing with incremental logic. Critical to the proper functioning of such logic first is to have proper record-keeping timestamps in your tables. Thankfully, Tilda by design automatically adds three "life-cycle" timestamps by default unless otherwise blocked. These columns are "created", "lastUpdated" and "deleted". Let's examine the various scenarios that you need to think about.
+
+### Where-Clause design
+Designing the right where-clause for your incremental logic is not necessarily obvious. You must capture the notion of "updated" but that can often go beyond the "lastUpdated" flag of the main table. You may have a very complex view with many dependencies. Understanding those dependencies is the Key. For example, imagine that you are rolling up aggregate results for tests at the student level and your view uses data from both tables. A final "realized" record will therefore need updating if either of the records used under the covers get updated. Imagine a simple Student table and a Test table. Your where-clause would have to look at the both sets of "lastUpdated", i.e., "GREATEST(Student.lastUpdated, Test.lastUpdated)". 
+
+### Record deletion
+If you have data that can be deleted (physically or simply with the "deleted" timestamp marker), it's possible and even likely that a record gets deleted between two realization calls. In this case, logic in your view might miss such records based on how you specified your where-clause and joins. In that case, it's important to sweep first and delete records before doing an incremental realization.
+
+Let's assume a system where we keep student tests and for some reason, some tests can be canceled or deleted. If you create a complex view assembling various metrics about a test, it would make sense to not keep them around if that test was no longer considered valid.
+- The view explicitly excludes those records ("deleted" is null in the where clause)
+- On Monday, a test was added
+- On Monday night, the realization process occurred and the record for that test was written to the realized table.
+- On Tuesday, that test was deleted (marked as deleted) and more tests were added
+- On Tuesday night, the realization process runs and doesn't see the deleted record.
+
+There is no other choice but to delete the records "touched" between Monday night and Tuesday night and refill the data, which will omit the recently deleted record. The attribute "deleteFirst" does exactly that, using the "whereClause" supplied against the realized table instead of the source view.
+
+
+
+
+
+
+
+## Index Templates(V2)
+```json
+  ,"realize":{
+      ...
+      ,"indexTemplates":[
+          { "name":"i", "columns":["test*"], "orderBy":["formUserRefnum"], "subWhere":"?=1" }
+        ]
+
+    }
 ```
