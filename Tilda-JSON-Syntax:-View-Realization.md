@@ -51,7 +51,7 @@ The fields are:
 
 :balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing the suffix "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work and could look up their corresponding view without having to look at docs. On the other hand, we faced cases where the target table was intended for groups who needed to dictate the names of the tables they wanted to look at. As a result, we added two new attributes where you can explicitly name the output table and optionally the target schema (useful to co-locate a number of realized tables often used as flattened data-marts in one schema destination):
 
-```json
+```javascript
   ,"realize":{
        "name":"MyRealizedTableX" // optional
       ,"targetSchema":"MySchema" // optional but only valid if "name" is provided
