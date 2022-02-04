@@ -100,7 +100,7 @@ With complex dependencies comes complex management of ordering of a refill opera
 
 ![parallel_refill_schedule](https://user-images.githubusercontent.com/410503/152468271-8c75c1a5-0ee9-4980-9ea0-804da6caf758.jpg)
 
-Refills are put into groups where technically, each refill is safe to run in parallel. So in the example above, taken from a real system, all refills in group 1 should launch in parallel, then all refills in group 2 and then group 3.
+Refills are put into groups where technically, each refill is safe to run in parallel. So in the example above, taken from a real system in the Healthcare industry, all refills in group 1 can be launched in parallel, then all refills in group 2, and then group 3. Exploiting ordering makes sure the final data is correct, which parallelism capabilities allows for performance optimization for systems powerful enough to allow it. The degree of parallelism used will be controlled by the environment running refills (e.g., an ETL platform) and the power of the database system used.
 
 ## Incremental Realization (V2)
 With V2, we added incremental support. The syntax is as follows:
