@@ -97,7 +97,7 @@ Y_View
 ## Ordering of Refills
 With complex dependencies comes complex management of ordering of a refill operation. Refill calls are typically integrated in some process, maybe an ETL, and so running them in the proper order is necessary. Tilda will generate an parallel refill schedule as part of its documentation, for example:
 
-
+![parallel_refill_schedule](https://user-images.githubusercontent.com/410503/152468271-8c75c1a5-0ee9-4980-9ea0-804da6caf758.jpg)
 
 
 ## Incremental Realization (V2)
