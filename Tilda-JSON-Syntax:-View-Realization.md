@@ -94,11 +94,12 @@ Y_View
      TableZ
 ---> Refill_Y_Realized uses Y_R
 ```
-## Ordering of Refills
-With complex dependencies comes complex management of ordering of a refill operation. Refill calls are typically integrated in some process, maybe an ETL, and so running them in the proper order is necessary. Tilda will generate an parallel refill schedule as part of its documentation, for example:
 
+## Ordering of Refills
+With complex dependencies comes complex management of ordering of a refill operation. Refill calls are typically integrated in some process, maybe an ETL, and so running them in the proper order is necessary. Tilda will generate a "parallel refill schedule" as part of its documentation, for example:
 ![parallel_refill_schedule](https://user-images.githubusercontent.com/410503/152468271-8c75c1a5-0ee9-4980-9ea0-804da6caf758.jpg)
 
+Refills are put into groups where technically, each refill is safe to run in parallel. So in the example above, taken from a real system, all refills in group 1 should launch in parallel, then all refills in group 2 and then group 3.
 
 ## Incremental Realization (V2)
 With V2, we added incremental support. The syntax is as follows:
@@ -139,13 +140,16 @@ Without defining a whole other complex query (which would add too much maintenan
 
 Padding can either be implemented by adding a delay on the "lastUpdated" flag (e.g., "lastUpdated >= ${START_DATE} - 15"), or run the refill process itself within a rolling window time frame (e.g., a process run nightly would have a 2-day rolling window).
 
-## Index Templates(V2)
+## Index Templates (V2)
+Realization is most commonly used to generate flattened datamarts for analytics or machine learning workloads. In such cases, it's common to generate many columns representing flags of some sort. If you create such a "flag matrix" structure, you may want to create indices on those columns in an efficient manner. You could define each index separately, but that's boring and error prone.
+
+With Index Templates, you can define many indices in one statement:
 ```json
   ,"realize":{
       ...
       ,"indexTemplates":[
           { "name":"i", "columns":["test*"], "orderBy":["formUserRefnum"], "subWhere":"?=1" }
         ]
-
     }
 ```
+This definition will create an index for each column starting with "test", with an order-by using "formUserRefnum", and a subwhere clause defining a partial index where '?' is a placeholder for the column being indexed.
