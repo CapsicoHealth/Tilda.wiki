@@ -51,10 +51,10 @@ The fields are:
 
 :balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing the suffix "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work and could look up their corresponding view without having to look at docs. On the other hand, we faced cases where the target table was intended for groups who needed to dictate the names of the tables they wanted to look at. As a result, we added two new attributes where you can explicitly name the output table and optionally the target schema (useful to co-locate a number of realized tables often used as flattened data-marts in one schema destination):
 
-```javascript
+```json
   ,"realize":{
-       "name":"MyRealizedTableX" // optional
-      ,"targetSchema":"MySchema" // optional but only valid if "name" is provided
+       "name":"MyRealizedTableX"  // optional
+      ,"targetSchema":"MySchema"  // optional, and only valid if "name" is also provided
       ,"primary":{ "columns":["formRefnum"] }
       ,"foreign":[
           { "name":"Form" ,  "srcColumns":["formRefnum"    ], "destObject": "Form" }
@@ -73,7 +73,8 @@ The realization will create and maintain several assets:
 - Possibly parallel "R" views (describe bellow)
 - A database function to do the "refill" (i.e., realize the view) called Refill_<tableName minus 'view'>Realized. For example, if the view is called MySampleView, the realized table will be called by default MySampleRealized and the refill function will be called Refill_MySampleRealized().
 
-:balloon: **NOTE**: An interesting problem to solve is about what happens if a view is created over another view that is realized. For example, let's say you have View1 as a simple view that is realized. Then you define View2, use View1, and realize View2. It would be silly to have View2's refill not take advantage of View1's refill. To achieve this, Tilda maintains a separate hierarchy of "R" views which substitute the appropriate realized table when applicable. Those views exist in a separate schema, are used by the refill functions and are maintained/migrated automatically by Tilda. Those views shouldn't be used ever directly and there are discussions about eliminating them altogether for a simpler implementation.
+## "R" Views
+An interesting problem to solve is about what happens if a view is created over another view that is realized. For example, let's say you have View1 as a simple view that is realized. Then you define View2, use View1, and realize View2. It would be silly to have View2's refill not take advantage of View1's refill. To achieve this, Tilda maintains a separate hierarchy of "R" views which substitute the appropriate realized table when applicable. Those views exist in a separate schema, are used by the refill functions and are maintained/migrated automatically by Tilda. Those views shouldn't be used ever directly and there are discussions about eliminating them altogether for a simpler implementation.
 ```
 X_View
    TableA
@@ -93,6 +94,11 @@ Y_View
      TableZ
 ---> Refill_Y_Realized uses Y_R
 ```
+## Ordering of Refills
+With complex dependencies comes complex management of ordering of a refill operation. Refill calls are typically integrated in some process, maybe an ETL, and so running them in the proper order is necessary. Tilda will generate an parallel refill schedule as part of its documentation, for example:
+
+
+
 
 ## Incremental Realization (V2)
 With V2, we added incremental support. The syntax is as follows:
