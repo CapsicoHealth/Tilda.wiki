@@ -97,6 +97,7 @@ Y_View
 
 ## Ordering of Refills
 With complex dependencies comes complex management of ordering of a refill operation. Refill calls are typically integrated in some process, maybe an ETL, and so running them in the proper order is necessary. Tilda will generate a "parallel refill schedule" as part of its documentation, for example:
+
 ![parallel_refill_schedule](https://user-images.githubusercontent.com/410503/152468271-8c75c1a5-0ee9-4980-9ea0-804da6caf758.jpg)
 
 Refills are put into groups where technically, each refill is safe to run in parallel. So in the example above, taken from a real system, all refills in group 1 should launch in parallel, then all refills in group 2 and then group 3.
