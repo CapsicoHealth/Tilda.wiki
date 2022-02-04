@@ -142,7 +142,7 @@ Without defining a whole other complex query (which would add too much maintenan
 Padding can either be implemented by adding a delay on the "lastUpdated" flag (e.g., "lastUpdated >= ${START_DATE} - 15"), or run the refill process itself within a rolling window time frame (e.g., a process run nightly would have a 2-day rolling window).
 
 ## Index Templates (V2)
-Realization is most commonly used to generate flattened datamarts for analytics or machine learning workloads. In such cases, it's common to generate many columns representing flags of some sort. If you create such a "flag matrix" structure, you may want to create indices on those columns in an efficient manner. You could define each index separately, but that's boring and error prone.
+Realization is often used to generate flattened datamarts for analytics or machine learning workloads. In such cases, it's common to generate many columns representing flags of some sort. If you create such a "flag matrix" structure, you may want to create indices on those columns in an efficient manner. You could define each index separately, but that's boring and error prone.
 
 With Index Templates, you can define many indices in one statement:
 ```json
