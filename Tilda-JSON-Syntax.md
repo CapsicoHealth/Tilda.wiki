@@ -27,6 +27,8 @@ A Tilda Definition file is a JSON data structure with the following top-level el
    ]
  ,"views": [
    ]
+ ,"migrations":{
+   }
 }
 ```
 The fields are:
@@ -40,3 +42,4 @@ The fields are:
 Overall, Schemas are containers of objects (e.g., Tables), and Views:
 * [[JSON Syntax: Objects|Tilda JSON Syntax: Objects]]
 * [[JSON Syntax: Views|Tilda JSON Syntax: Views]]
+* [[JSON Syntax: Migration|Tilda JSON Syntax: Migration]]
