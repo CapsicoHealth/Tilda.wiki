@@ -45,9 +45,9 @@ Declaring realization is simple:
 
 The fields are:
  * **name**: An optional name for the target table. If not provided, the name of the view will be used where the "View" or "PivotView" suffixes will be replaced by "Realized".
- * **primary**: Defines a primary key, if applicable. 
- * **foreign**: Defines one or more foreign keys, if applicable. 
- * **indices**: Defines one or more indices, if applicable. 
+ * **primary**: Defines a primary key, if applicable (see [[Primary Key|Tilda JSON Syntax: Object Primary Key]]).
+ * **foreign**: Defines one or more foreign keys, if applicable (see [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]).
+ * **indices**: Defines one or more indices, if applicable (see [[Indices|Tilda JSON Syntax: Object Indices]]).
 
 :balloon: **NOTE**: There were a lot of heated conversations around whether the realized table should be allowed a custom name. On the one hand, enforcing the suffix "Realized" on the target table name proved to be a good thing as people looking at the schema know exactly how they work and could look up their corresponding view without having to look at docs. On the other hand, we faced cases where the target table was intended for groups who needed to dictate the names of the tables they wanted to look at. As a result, we added two new attributes where you can explicitly name the output table and optionally the target schema (useful to co-locate a number of realized tables often used as flattened data-marts in one schema destination):
 
