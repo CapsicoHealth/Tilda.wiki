@@ -70,6 +70,7 @@
     * [[Realization|Tilda JSON Syntax: View Realization]]
     * [[DistinctOn|Tilda JSON Syntax: View DistinctOn]]
     * [[Time Series|Tilda JSON Syntax: View Time Series]]
+  * [[JSON Syntax: Migration|Tilda JSON Syntax: Migration]]
 * **[[Command-Line Utilities|Tilda Command-Line Utilities]]**
   - [[Gen|Tilda Command Line Utilities: Gen]]
   - [[Migrate|Tilda Command Line Utilities: Migrate]]
