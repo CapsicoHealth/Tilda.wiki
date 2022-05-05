@@ -1,7 +1,7 @@
 
 <-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
-When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think about an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to loOk at a main orders table. A common task is to simply get the total sales per month.
+When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think about an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to look at a main orders table. A common task is to simply get the total sales per month.
 ```sql
 select date_trunc('month', dt)::DATE, sum(amt) 
   from Orders
