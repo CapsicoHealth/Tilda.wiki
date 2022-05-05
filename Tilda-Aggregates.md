@@ -1,5 +1,14 @@
 
+<-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
+When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think aout an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to loOk at a main orders table. A common task is to simply get the total sales per month.
+```sql
+select date_trunc('month', dt)::DATE, sum(amt) 
+  from Orders
+ where dt >= date_trunc('year', dt)::DATE 
+ group by 1 
+ order by 1
+```
 
 Additionally, you can define aggregate attributes:
 * **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
