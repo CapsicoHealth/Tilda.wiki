@@ -52,21 +52,7 @@ The main fields are:
 
 :balloon: **NOTE**: Column types are inherited from the baseline columns referenced.
 
-You can also define [[Short Expressions|Tilda Short Expressions]] for your view columns.
-
-Additionally, you can define aggregate attributes:
-* **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
-* **orderBy**: an optional array of 1 or more columns to order the results in the aggregate if applicable, e.g., first, last, array.
-* **distinct**: true|false, false by default, indicating whether the results in the aggregate should be unique if applicable, e.g., first, last, array.
-* **filter**: a boolean expression using SQL syntax that can be used to filter the results for an aggregate, for example, "\\"colA\\" > 10". The expression provided is used as is and can therefore make use of database-specific functionality. The filter feature is in and of itself not supported in all databases: it is in Postgres but not in SQLServer for example. Note that column names must be escaped properly.
-
-:balloon: **NOTE**: Since you can use any valid code in the filter, Tilda can't validate it. If incorrect, you will get an error when migrating your schema and the view is created.
-
-:balloon: **NOTE**: If you define an expression, it takes precedence, and any aggregate will operate over the final value.
-
-:balloon: **NOTE**: Coalesce happens at the final level and will consume any value returned by an expression or an aggregate (or combination).
-
-:balloon: **NOTE**: If you use aggregates, these must be defined last in the list of columns. Tilda will enforce this and will automatically handle any group-by clause in the final SQL based on the non-aggregate columns provided.
+You can also define [[Short Expressions|Tilda Short Expressions]] and [[Aggregates|Tilda Aggregates]] for your view columns.
 
 Finally, you can use column expansion, with some limitations. Attributes are:
 * **sameAs**: "someSchema.SomeTable2.\*" where the "\*" denotes a wild-card. You can use wildcards at the beginning or end of a column pattern only. For example, if a source table/view has columns "firstName", "lastName" and "middleName", you could sweep all three by doing "\*Name". Similarly, if a source table has fields "addressLine1", "addressLine2" and "addressLine3", you can sweep all of them with "addressLine\*". A simple "\*" will get ALL columns from the referenced table/view.
