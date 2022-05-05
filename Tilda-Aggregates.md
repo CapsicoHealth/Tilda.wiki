@@ -10,6 +10,20 @@ select date_trunc('month', dt)::DATE, sum(amt)
  order by 1
 ```
 
+With Tilda views, you can define aggregates in simple and powerful ways:
+```json
+// An aggregate view column
+{ "sameAs":"someSchema.SomeTable.someColumnInt" 
+ ,"name": "someColumnIntX"
+ ,"description":"ColumnInt X blah blah blah"
+ ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"
+              |"DEV"|"VAR"|"COUNT"|"ARRAY"|"ARRAYCAT"
+ ,"orderBy":["col1","col2"]
+ ,"distinct": true|false
+ ,"filter": "\"colA\" > 10"
+}```
+
+
 Additionally, you can define aggregate attributes:
 * **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
 * **orderBy**: an optional array of 1 or more columns to order the results in the aggregate if applicable, e.g., first, last, array.
