@@ -18,10 +18,17 @@ With Tilda views, you can define aggregates in simple and powerful ways:
  ,"description":"ColumnInt X blah blah blah"
  ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"
               |"DEV"|"VAR"|"COUNT"|"ARRAY"|"ARRAYCAT"
+              |"ROW_NUMBER"|"RANK"|"PERCENT_RANK"
+              |"LEAD"|"LAG"|"NTH_VALUE"
  ,"orderBy":["col1","col2"]
+ ,"partitionBy":["col3","col4"]
+ ,"range": "((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))\\s+AND\\s+((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))"
  ,"distinct": true|false
  ,"filter": "\"colA\" > 10"
-}```
+}
+```
+
+
 
 
 Additionally, you can define aggregate attributes:
@@ -37,3 +44,11 @@ Additionally, you can define aggregate attributes:
 :balloon: **NOTE**: Coalesce happens at the final level and will consume any value returned by an expression or an aggregate (or combination).
 
 :balloon: **NOTE**: If you use aggregates, these must be defined last in the list of columns. Tilda will enforce this and will automatically handle any group-by clause in the final SQL based on the non-aggregate columns provided.
+
+:balloon: **NOTE**: Window functions such as ROW_NUMBER, RANK, PERCENT_RANK, LEAD, LAG and NTH_VALUE are new to Tilda 2.1.
+
+:balloon: **NOTE**: Although it is encouraged to use the standard names for each function, for consistency's sake, there are aliases available:
+* **ROW_NUMBER**: ROW_NUM, ROWNUMBER, ROWNUM.
+* **ARRAY_CAT**: ARRAYCAT.
+* **PERCENT_RANK**: PERCENTRANK, PCT_RANK, PCTRANK, RANK_PERCENT, RANKPERCENT, RANK_PCT, RANKPCT.
+* **NTH_VALUE**: NTH.
