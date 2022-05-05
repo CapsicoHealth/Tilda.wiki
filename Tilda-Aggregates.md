@@ -11,7 +11,7 @@ select date_trunc('month', dt)::DATE, sum(amt)
 ```
 
 With Tilda views, you can define aggregates in simple and powerful ways:
-```json
+```js
 // An aggregate view column
 { "sameAs":"someSchema.SomeTable.someColumnInt" 
  ,"name": "someColumnIntX"
@@ -28,7 +28,13 @@ With Tilda views, you can define aggregates in simple and powerful ways:
 }
 ```
 
+The first thing to understand is that in Tilda, window and aggregate functions have been unified syntatically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html). In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row.
 
+With Tilda, the differentiator between the two is expressed withthe following conventions:
+* The functions SUM, AVG, MIN, FIRST, MAX, LAST, DEV, VAR, COUNT, ARRAY and ARRAYCAT are by default normal aggregates.
+* The functions ROW_NUMBER, RANK, PERCENT_RANK, LEAD, LAG and NTH_VALUE are always window functions and will require "partitionBy" to be specified, and optionally, "range".
+* If you specify the "partitionBy" attribute, the function used will always be so as a window function.
+* If you specify the "partitionBy" attribute, the "range" attribute is optional and obviously, you cannot specify a range without a partition.
 
 
 Additionally, you can define aggregate attributes:
