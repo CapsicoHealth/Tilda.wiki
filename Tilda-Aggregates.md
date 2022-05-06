@@ -1,14 +1,39 @@
 
 <-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
-When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think about an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to look at a main orders table. A common task is to simply get the total sales per month.
+When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think about an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to look at a main orders table.
+
+|orderRefnum|dt        |amt   |
+|-----------|----------|------|
+|111        |2022-04-05|100.00|
+|112        |2022-04-08|150.00|
+|113        |2022-04-10|126.00|
+|114        |2022-04-16| 98.00|
+|115        |2022-04-20|300.00|
+|116        |2022-04-21|265.00|
+|117        |2022-04-25| 64.00|
+|118        |2022-05-09|175.00|
+|115        |2022-05-10|300.00|
+|116        |2022-05-23|265.00|
+|117        |2022-05-24| 64.00|
+|118        |2022-05-30|175.00|
+
+A common task is to use aggregates to simply get the number of orders, total sales and average order amt per month.
+
 ```sql
-select date_trunc('month', dt)::DATE, sum(amt) 
+select date_trunc('month', dt)::DATE, count(*), sum(amt), avg(amt)
   from Orders
  where dt >= date_trunc('year', dt)::DATE 
  group by 1 
  order by 1
 ```
+
+This will return 2 rows, one per month:
+
+|m       |count|sum    |avg   |
+|--------|-----|-------|------|
+|2022-04 |7    |1103.00|157.57|
+|2022-05 |5    | 979.00|195.80|
 
 With Tilda views, you can define aggregates in simple and powerful ways:
 ```js
@@ -30,16 +55,6 @@ With Tilda views, you can define aggregates in simple and powerful ways:
 
 The first thing to understand is that in Tilda, window and aggregate functions have been unified syntactically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html). In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row. For example, take the following sample data
 
-|orderRefnum|dt        |amt   |
-|-----------|----------|------|
-|111        |2022-04-05|100.00|
-|112        |2022-04-05|150.00|
-|113        |2022-04-05|126.00|
-|114        |2022-04-06| 98.00|
-|222        |2022-04-06|300.00|
-|223        |2022-04-07|265.00|
-|224        |2022-04-08| 64.00|
-|225        |2022-04-09|175.00|
 
 You can use an aggregate to see the monthly average amt for orders. This is very much like the query example above but looking at average vs sum:
 
