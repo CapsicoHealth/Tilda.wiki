@@ -99,7 +99,7 @@ Additionally, you can define aggregate attributes:
 
 :balloon: **NOTE**: Window functions such as ROW_NUMBER, RANK, PERCENT_RANK, LEAD, LAG and NTH_VALUE are new to Tilda 2.1.
 
-:balloon: **NOTE**: Although it is encouraged to use the standard names for each function, for consistency's sake, there are aliases available:
+:balloon: **NOTE**: Although it is encouraged to use the default names for each function, some habits die hard. Some of those functions are not standardized and have different names across different databases. As such, there are aliases available for those who have amultiple database personality disorder that they experience daily:
 * **ROW_NUMBER**: ROW_NUM, ROWNUMBER, ROWNUM.
 * **ARRAY_CAT**: ARRAYCAT.
 * **PERCENT_RANK**: PERCENTRANK, PCT_RANK, PCTRANK, RANK_PERCENT, RANKPERCENT, RANK_PCT, RANKPCT.
