@@ -1,7 +1,7 @@
 
 <-- [[View Columns|Tilda JSON Syntax: View Columns]]
 
-# Standard Use Case
+## Standard Use Case
 When defining a view, one of the most powerful, and most often used, concept is that of aggregates. This is especially important for analytical workloads. The simplest example is to think about an Orders table containing customer orders. A typical design is to have a date, a total amount and a customer id for example. In practice, there would be of course additional fields such as the store where the purchase occurred, and a way to list the individual items purchased. But for the purpose of this example, let's just simplify to look at a main orders table.
 
 |orderRefnum|dt        |amt   |
@@ -31,7 +31,7 @@ This will return 2 rows, one per month:
 |2022-04 |5    |774.00 |154.80|
 |2022-05 |3    |740.00 |246.67|
 
-# Tilda Syntax
+## Tilda Syntax
 With Tilda views, you can define aggregates in simple and powerful ways:
 ```js
 // An aggregate view column
