@@ -28,14 +28,61 @@ With Tilda views, you can define aggregates in simple and powerful ways:
 }
 ```
 
-The first thing to understand is that in Tilda, window and aggregate functions have been unified syntatically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html). In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row.
+The first thing to understand is that in Tilda, window and aggregate functions have been unified syntactically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html). In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row. For example, take the following sample data
 
-With Tilda, the differentiator between the two is expressed withthe following conventions:
+|orderRefnum|dt        |amt   |
+|-----------|----------|------|
+|111        |2022-04-05|100.00|
+|112        |2022-04-05|150.00|
+|113        |2022-04-05|126.00|
+|114        |2022-04-06| 98.00|
+|222        |2022-04-06|300.00|
+|223        |2022-04-07|265.00|
+|224        |2022-04-08| 64.00|
+|225        |2022-04-09|175.00|
+
+You can use an aggregate to see the monthly average amt for orders. This is very much like the query example above but looking at average vs sum:
+
+```sql
+select date_trunc('month', dt)::DATE, avg(amt) 
+  from Orders
+ where dt >= date_trunc('year', dt)::DATE 
+ group by 1 
+ order by 1
+```
+
+This will return a single row:
+
+|m       |avg_amt|
+|--------|-------|
+|2022-04 |159.75 |
+
+If you use a window function however, the calculation happens separately and is then added to every row. Of course, databases are smarter than that, but this simplification is a good way to understand the difference:
+
+```sql
+select orderRefnum, dt, amt, avg(amt) over(partition by date_trunc('month', dt)) month_avg
+  from Orders
+ order by 2
+```
+
+There is no group by and logically, it's replaced by the "partition by" clause. The results are as follows:
+
+|orderRefnum|dt        |amt   |month_avg|
+|-----------|----------|------|---------|
+|111        |2022-04-05|100.00|159.75   |
+|112        |2022-04-05|150.00|159.75   |
+|113        |2022-04-05|126.00|159.75   |
+|114        |2022-04-06| 98.00|159.75   |
+|222        |2022-04-06|300.00|159.75   |
+|223        |2022-04-07|265.00|159.75   |
+|224        |2022-04-08| 64.00|159.75   |
+|225        |2022-04-09|175.00|159.75   |
+
+With Tilda, the differentiator between the two is expressed with the following conventions:
 * The functions SUM, AVG, MIN, FIRST, MAX, LAST, DEV, VAR, COUNT, ARRAY and ARRAYCAT are by default normal aggregates.
 * The functions ROW_NUMBER, RANK, PERCENT_RANK, LEAD, LAG and NTH_VALUE are always window functions and will require "partitionBy" to be specified, and optionally, "range".
 * If you specify the "partitionBy" attribute, the function used will always be so as a window function.
 * If you specify the "partitionBy" attribute, the "range" attribute is optional and obviously, you cannot specify a range without a partition.
-
 
 Additionally, you can define aggregate attributes:
 * **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
