@@ -54,7 +54,7 @@ The first thing to understand is that in Tilda, window and aggregate functions h
 ## Aggregate Vs. Window functions
 Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html) explaining this difference. In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row. 
 
-If you use a window function however, the calculation happens separately and is then added to every row. Of course, databases are smarter than that, but this simplification is a good way to understand the difference. Contrary to the first example above, let's say we want to be able to see all orders along with the monthly amount average:
+If you use a window function, it is as if the calculation happened separately and is then added to every row. Contrary to the first "aggregate" example above, let's say we want to be able to see all orders along with the monthly amount average:
 
 ```sql
 select orderRefnum, dt, amt
