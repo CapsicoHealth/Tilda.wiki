@@ -31,26 +31,6 @@ This will return 2 rows, one per month:
 |2022-04 |5    |774.00 |154.80|
 |2022-05 |3    |740.00 |246.67|
 
-## Tilda Syntax
-With Tilda views, you can define aggregates in simple and powerful ways:
-```js
-// An aggregate view column
-{ "sameAs":"someSchema.SomeTable.someColumnInt" 
- ,"name": "someColumnIntX"
- ,"description":"ColumnInt X blah blah blah"
- ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"
-              |"DEV"|"VAR"|"COUNT"|"ARRAY"|"ARRAYCAT"
-              |"ROW_NUMBER"|"RANK"|"PERCENT_RANK"
-              |"LEAD"|"LAG"|"NTH_VALUE"
- ,"orderBy":["col1","col2"]
- ,"partitionBy":["col3","col4"]
- ,"range": "((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))\\s+AND\\s+((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))"
- ,"distinct": true|false
- ,"filter": "\"colA\" > 10"
-}
-```
-The first thing to understand is that in Tilda, window and aggregate functions have been unified syntactically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. 
-
 ## Aggregate Vs. Window functions
 Postgres has a nice write-up here [https://www.postgresql.org/docs/current/tutorial-window.html](https://www.postgresql.org/docs/current/tutorial-window.html) explaining this difference. In very simplistic ways, aggregates group multiple rows together as one final row, whereas window functions take values from multiple rows but flattens those values for every original row. 
 
@@ -76,11 +56,36 @@ There is no group by and logically, it's replaced by the "partition by" clause. 
 |223        |2022-05-10|300.00|246.67   |
 |224        |2022-05-23|265.00|246.67   |
 
-In Tilda, a function is interpreted as an aggregates or a window by the following conventions:
+
+
+## Tilda Syntax
+With Tilda views, you can use aggregate/window functions in simple and powerful ways:
+```js
+// An aggregate view column
+{ "sameAs":"someSchema.SomeTable.someColumnInt" 
+ ,"name": "someColumnIntX"
+ ,"description":"ColumnInt X blah blah blah"
+ ,"aggregate": "SUM"|"AVG"|"MIN"|"FIRST"|"MAX"|"LAST"
+              |"DEV"|"VAR"|"COUNT"|"ARRAY"|"ARRAYCAT"
+              |"ROW_NUMBER"|"RANK"|"PERCENT_RANK"
+              |"LEAD"|"LAG"|"NTH_VALUE"
+ ,"orderBy":["col1","col2"]
+ ,"partitionBy":["col3","col4"]
+ ,"range": "((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))\\s+AND\\s+((UNBOUNDED|\\d+|CURRENT)\\s+(PRECEDING|FOLLOWING|ROW))"
+ ,"distinct": true|false
+ ,"filter": "\"colA\" > 10"
+}
+```
+Aggregate and Window functions have been unified syntactically. The way "lag" or "max" are defined is the same, but semantically, they are quite different. In Tilda, a function is interpreted as an aggregates or a window by the following conventions:
 * The functions SUM, AVG, MIN, FIRST, MAX, LAST, DEV, VAR, COUNT, ARRAY and ARRAYCAT are by default normal aggregates.
 * The functions ROW_NUMBER, RANK, PERCENT_RANK, LEAD, LAG and NTH_VALUE are always window functions and will require "partitionBy" to be specified, and optionally, "range".
 * If you specify the "partitionBy" attribute, the function used will always be so as a window function.
 * If you specify the "partitionBy" attribute, the "range" attribute is optional and obviously, you cannot specify a range without a partition.
+
+For the two examples above, the Tilda syntax would then be as follows:
+```js
+
+```
 
 ## Additional attributes
 Additionally, you can define aggregate attributes:
