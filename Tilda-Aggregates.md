@@ -10,13 +10,9 @@ When defining a view, one of the most powerful, and most often used, concept is 
 |113        |2022-04-10|126.00|
 |114        |2022-04-16| 98.00|
 |115        |2022-04-20|300.00|
-|116        |2022-04-21|265.00|
-|117        |2022-04-25| 64.00|
-|118        |2022-05-09|175.00|
-|115        |2022-05-10|300.00|
-|116        |2022-05-23|265.00|
-|117        |2022-05-24| 64.00|
-|118        |2022-05-30|175.00|
+|222        |2022-05-09|175.00|
+|223        |2022-05-10|300.00|
+|224        |2022-05-23|265.00|
 
 A common task is to use aggregates to simply get the number of orders, total sales and average order amt per month.
 
@@ -32,8 +28,8 @@ This will return 2 rows, one per month:
 
 |m       |count|sum    |avg   |
 |--------|-----|-------|------|
-|2022-04 |7    |1103.00|157.57|
-|2022-05 |5    | 979.00|195.80|
+|2022-04 |5    |774    |154.80|
+|2022-05 |3    |740    |246.67|
 
 With Tilda views, you can define aggregates in simple and powerful ways:
 ```js
