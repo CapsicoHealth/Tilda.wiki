@@ -27,8 +27,8 @@ This will return 2 rows, one per month:
 
 |m       |count|sum    |avg   |
 |--------|-----|-------|------|
-|2022-04 |5    |774    |154.80|
-|2022-05 |3    |740    |246.67|
+|2022-04 |5    |774.00 |154.80|
+|2022-05 |3    |740.00 |246.67|
 
 With Tilda views, you can define aggregates in simple and powerful ways:
 ```js
