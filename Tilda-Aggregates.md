@@ -19,7 +19,6 @@ A common task is to use aggregates to simply get the number of orders, total sal
 ```sql
 select date_trunc('month', dt)::DATE, count(*), sum(amt), avg(amt)
   from Orders
- where dt >= date_trunc('year', dt)::DATE 
  group by 1 
  order by 1
 ```
