@@ -113,10 +113,16 @@ For the two examples above, the Tilda syntax would then be as follows:
 
 ## Additional attributes
 Additionally, you can define aggregate attributes:
-* **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
+* **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT|ROW_NUMBER|RANK|PERCENT_RANK|LEAD|LAG|NTH_VALUE. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
+* **partitionBy**: the partitioning columns.
+* **range**: an expression denoting the range of the window, for example:
+  * UNBOUNDED PRECEDING AND CURRENT: the default if unspecified, implements a running sum for example, including the current row
+  * 10 PRECEDING and 10 FOLLOWING: applies the aggregate to the previous and following 10 rows
+  * 30 PRECEDING and 1 PRECEDING: applies the aggregate to the previous 30 rows, not including the current one
 * **orderBy**: an optional array of 1 or more columns to order the results in the aggregate if applicable, e.g., first, last, array.
 * **distinct**: true|false, false by default, indicating whether the results in the aggregate should be unique if applicable, e.g., first, last, array.
 * **filter**: a boolean expression using SQL syntax that can be used to filter the results for an aggregate, for example, "\\"colA\\" > 10". The expression provided is used as is and can therefore make use of database-specific functionality. The filter feature is in and of itself not supported in all databases: it is in Postgres but not in SQLServer for example. Note that column names must be escaped properly.
+
 
 :balloon: **NOTE**: Since you can use any valid code in the filter, Tilda can't validate it. If incorrect, you will get an error when migrating your schema and the view is created.
 
