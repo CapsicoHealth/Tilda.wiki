@@ -115,7 +115,7 @@ For the two examples above, the Tilda syntax would then be as follows:
 Additionally, you can define aggregate attributes:
 * **aggregate**: SUM|AVG|MIN|FIRST|MAX|LAST|DEV|VAR|COUNT|ARRAY|ARRAYCAT|ROW_NUMBER|RANK|PERCENT_RANK|LEAD|LAG|NTH_VALUE. Some aggregates may not be supported by some databases by default and may need to be created. For example, FIRST and LAST are not supported out of the box in Postgres and are defined in the supporting Tilda SQL functions. ARRAY for example is not supported in SQLServer and may instead return a comma-separated concatenation of the data retrieved.
 * **partitionBy**: the partitioning columns.
-* **range**: an expression denoting the range of the window, for example:
+* **range**: an expression denoting the range (aka frame) of the window, which is documented in most database documentation (e.g., [https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS](https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) for Postgres). Possible values are:
   * UNBOUNDED PRECEDING AND CURRENT: the default if unspecified, implements a running sum for example, including the current row
   * 10 PRECEDING and 10 FOLLOWING: applies the aggregate to the previous and following 10 rows
   * 30 PRECEDING and 1 PRECEDING: applies the aggregate to the previous 30 rows, not including the current one
