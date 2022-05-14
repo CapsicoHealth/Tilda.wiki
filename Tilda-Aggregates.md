@@ -84,7 +84,31 @@ Aggregate and Window functions have been unified syntactically. The way "lag" or
 
 For the two examples above, the Tilda syntax would then be as follows:
 ```js
+    // Aggregate function
+    { "name":"Order_View"
+     ,"description":"blah blah"
+     ,"columns":[
+          { "sameas":"Orders.dt"          , "expression":"date_trunc('month', ?)", "type":"DATE" }
+         ,{ "sameas":"Orders.amt"         , "name":"monthAvgAmt"
+                                          , "aggregate":"AVG"
+                                          , "description":"blah blah."
+          }
+       ]
+    }
 
+    // Window function
+    { "name":"Order_View"
+     ,"description":"blah blah"
+     ,"columns":[
+          { "sameas":"Orders.orderRefnum"  }
+         ,{ "sameas":"Orders.dt"           }
+         ,{ "sameas":"Orders.amt"          }
+         ,{ "sameas":"Orders.amt"         , "name":"monthAvgAmt"
+                                          , "aggregate":"AVG", "partitionBy":["date_trunc('month', dt)"]
+                                          , "description":"blah blah."
+          }
+       ]
+    }
 ```
 
 ## Additional attributes
