@@ -9,9 +9,9 @@ For the tutorials available on this Wiki, we’ll use the following software sta
   * http://tomcat.apache.org 
 * Eclipse IDE for Enterprise Java Developers 2019-06 R
   * https://www.eclipse.org/downloads/packages/
-  * :balloon: **NOTE**: As of 2022-06, there is still a compatibility issue between Eclipse and the Google Cloud Toolkit (which Tilda might use for FHIR and BigQuery functionality starting with V2). Please download the 2021-09 JEE version of Eclipse until further notice https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2021-09/R/eclipse-jee-2021-09-R-win32-x86_64.zip.
+  * :balloon: **NOTE**: As of 2022-06, there is still a compatibility issue between Eclipse and the Google Cloud Toolkit (which Tilda might use for FHIR and BigQuery functionality starting with V2). Please download the 2021-09 JEE version of Eclipse until further notice at https://www.eclipse.org/downloads/packages/release/2021-09/r.
   * :balloon: **NOTE**: Make sure you download the **"Enterprise Java Developer"** version of Eclipse. The plain "Java Developer" version doesn't have all the plugins we routinely use.
-[[https://capsicohealth.github.io/Tilda/documentation/img/tutorial_01_get_started/tutorial.000.eclipse-download.jpg]]
+
 
 * PostgreSQL 11.5
   * https://www.postgresql.org/
