@@ -32,7 +32,9 @@ Views are defined as follows:
  ,"queries":[
    ]
  ,"outputMaps":[
-   ],
+   ]
+ ,"masks":[
+   ]
  ,"realize":{
    }
 }
@@ -56,6 +58,7 @@ The fields are:
 * **formulaColumns**: a list of formula definitions.
 * **queries**: definition of preferred queries for access.
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
+* **masks**: definition of field masking logic.
 * **realize**: a mechanism to define how a view may be materialized in an optimized fashion against a table.
 
 :balloon: **NOTE**: All view must have a name ending in "view" (or "View", or "VIEW"), e.g., OrganizationView, Organization_VIEW etc...
@@ -66,6 +69,7 @@ The meat of an View's definition is to define columns, possibly where clauses an
 * [[Joins|Tilda JSON Syntax: View Joins]]
 * [[Queries|Tilda JSON Syntax: Object And View Queries]]
 * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
+* [[Masks|Tilda JSON Syntax: Field Masking]]
 
 Advanced features:
 * [[Pivots|Tilda JSON Syntax: View Pivots]]
