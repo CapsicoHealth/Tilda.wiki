@@ -25,7 +25,9 @@ Objects are defined as follows:
  ,"queries":[
    ]
  ,"outputMaps":[
-   ],
+   ]
+ ,"masks":[
+   ]
 }
 ```
 
@@ -52,6 +54,7 @@ The fields are:
 * **indices**: definition of preferred methods of access, usually backed by indices in the database.
 * **queries**: definition of preferred queries for access.
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
+* **masks**: definition of field masking logic.
 
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
 
@@ -62,4 +65,4 @@ The meat of an Object's definition is to define columns, identities (PK or uniqu
 * [[Indices|Tilda JSON Syntax: Object Indices]]
 * [[Queries|Tilda JSON Syntax: Object And View Queries]]
 * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
-
+* [[Masks|Tilda JSON Syntax: Field Masking]]
