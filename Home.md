@@ -61,7 +61,7 @@
   * [[JSON Syntax: Views|Tilda JSON Syntax: Views]]
     * [[Columns|Tilda JSON Syntax: View Columns]]
       * [[Short Expressions|Tilda Short Expressions]]
-      * [[Aggregates|Tilda Aggregates]]
+      * [[Aggregate And Window Functions|Tilda Aggregate And Window Functions]]
     * [[Where Clause|Tilda JSON Syntax: View Where Clause]]
     * [[Joins|Tilda JSON Syntax: View Joins]]
     * [[Queries|Tilda JSON Syntax: Object And View Queries]]
