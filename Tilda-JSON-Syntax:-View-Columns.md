@@ -52,7 +52,7 @@ The main fields are:
 
 :balloon: **NOTE**: Column types are inherited from the baseline columns referenced.
 
-You can also define [[Short Expressions|Tilda Short Expressions]] and [[Aggregate And Window Fucntions|Tilda Aggregate And Window Functions]] for your view columns.
+You can also define [[Short Expressions|Tilda Short Expressions]] and [[Aggregate And Window Functions|Tilda Aggregate And Window Functions]] for your view columns.
 
 Finally, you can use column expansion, with some limitations. Attributes are:
 * **sameAs**: "someSchema.SomeTable2.\*" where the "\*" denotes a wild-card. You can use wildcards at the beginning or end of a column pattern only. For example, if a source table/view has columns "firstName", "lastName" and "middleName", you could sweep all three by doing "\*Name". Similarly, if a source table has fields "addressLine1", "addressLine2" and "addressLine3", you can sweep all of them with "addressLine\*". A simple "\*" will get ALL columns from the referenced table/view.
