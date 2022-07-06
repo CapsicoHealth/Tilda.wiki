@@ -50,8 +50,8 @@ Queries allow you to specify more complex where clauses declaratively and have T
 :balloon: **NOTE**: The marker syntax can be augmented with an extra name, for example ?(start). This is common when doing range queries. So, for example "dt >= ?(Start) and dt < ?(End)" will generate a Java method with the signature (dtStart, dtEnd).
 
 :balloon: **NOTE**: By convention, if an "orderBy" is specified, it is assumed that multiple rows (possibly none) are returned. If no "orderBy" is specified, it is assumed that only one row (possibly none) is returned.
- . The generated java code will return a list of results and the method will be called lookupWhereXXX() if an "orderBy" is specified.
- . The generated java code will return a single result and the method will be called lookupByXXX() if no "orderBy" is specified.
- . To generate a 'lookupWhere' semantic (multiple rows) without any logical orderBy (for a simple table scan for example), you need to supply an empty string, i.e. "orderBy":[""].
+ - The generated java code will return a list of results and the method will be called lookupWhereXXX() if an "orderBy" is specified.
+ - The generated java code will return a single result and the method will be called lookupByXXX() if no "orderBy" is specified.
+ - To generate a 'lookupWhere' semantic (multiple rows) without any logical orderBy (for a simple table scan for example), you need to supply an empty string, i.e. "orderBy":[""].
 
 :balloon: **NOTE**: Because the name-space of methods generated for indices and queries is the same, you must make sure that your query names and index names are unique.
