@@ -17,6 +17,7 @@ For the tutorials available on this Wiki, we’ll use the following software sta
 
 * PostgreSQL 13.x
   * https://www.postgresql.org/
+  * Version 14 or 15 are fine too!
 
 Be aware that
 * There are no direct dependencies on Tomcat or Eclipse per se. Any Servlet container or Java IDE will do if you prefer something else. But this tutorial shows how to do things in Eclipse.
