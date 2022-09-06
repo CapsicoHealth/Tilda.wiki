@@ -44,7 +44,7 @@ The fields are:
 * **protect**: optional, ABSOLUTE by default, denotes the protection/security mode for the column. This is settable only for STRING columns. This is typically used for contents that is client-based and is re-rendered back on the client (i.e., the Browser). Allowed values are:
   * **NONE**: no protection. What goes in is what goes out.
   * **SMART**: will parse input data and eliminate injection opportunities in JavaScript.
-  * **ABSOLUTE**: replaces all ‘<’ characters as ‘&lt;’
+  * **ABSOLUTE**: replaces all ‘<’ characters as ‘&amp;lt;’
 * **invariant**: whether the column can be updated after being initially set. This means the column can be set when a record is created, but cannot be updated afterwards, i.e., no setter is available in the application space.
 * **description**: a meaningful description of the column, which could contain plain HTML, and which will be output in the automatically generated documentation (JavaDocs as well as HTML SchemaDocs).
 * **values**: an optional set of name/value pairs for values allowed for the column. See the next section for details on this element.
