@@ -5,6 +5,11 @@ Tilda defines a variety of conventions spanning names of automated columns such 
 
 ```js
  ,"conventions":{
-     "primaryKeyName":"refnum"
+     "sameAs":"org.abc.codesmaster.data.CodesMaster"
+    ,"primaryKeyName":"refnum"
+    ,"foreignKeyNamePostfix":""
+    ,"columnNamingConvention": NONE | CAMEL_CASE_JS | UNDERSCORE_LOWER_DB
+    ,"defaultMode": NORMAL | DB_ONLY | CODE_ONLY | NONE
+    ,"defaultLC": NORMAL | READONLY | WORM
    }
 ```
