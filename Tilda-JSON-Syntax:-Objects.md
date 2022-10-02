@@ -28,6 +28,8 @@ Objects are defined as follows:
    ]
  ,"masks":[
    ]
+ ,"history":{
+   }
 }
 ```
 
@@ -55,6 +57,7 @@ The fields are:
 * **queries**: definition of preferred queries for access.
 * **outputMaps**: definition of output capabilities such as NVPs, CSV or JSON data formats.
 * **masks**: definition of field masking logic.
+* **history**: definition for a history/audit pattern.
 
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
 
@@ -66,3 +69,6 @@ The meat of an Object's definition is to define columns, identities (PK or uniqu
 * [[Queries|Tilda JSON Syntax: Object And View Queries]]
 * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
 * [[Masks|Tilda JSON Syntax: Field Masking]]
+* [[History|Tilda JSON Syntax: History Pattern]]
+
+
