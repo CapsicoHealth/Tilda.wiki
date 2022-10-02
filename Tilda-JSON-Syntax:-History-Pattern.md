@@ -13,12 +13,8 @@ Most enterprise application require changes to data to be audited, to maintain a
         ,"signatureColumns"       :["colA", "colB", "col123A", "col123B", "col123C"]
         ,"signatureColumnsExclude":[]
        ]
-```
 
-Given a Table with the name 'TableA', a history table called 'TableA_Hist' will be created. All columns included, minus those excluded will be added for the new table. When generating a copy of the row, the status of the "signature" columns will be checked to indicate if a copy is needed: is none of the values for the signature columns have changed, then a copy is not needed. If changes are made to the master table, those changes will be reflected automatically to the History table and migrated automatically too.
-
-The default values are:
-```js
+// The default values are:
      ,"history":{
          "postfix"         :"_Hist"
         ,"includedColumns" :["*"]
@@ -26,10 +22,11 @@ The default values are:
        ]
 
 // So it's easy to declare a default History simply by doing
-
      ,"history":{
        ]
 ```
+
+Given a Table with the name 'TableA', a history table called 'TableA_Hist' will be created. All columns included, minus those excluded will be added for the new table. When generating a copy of the row, the status of the "signature" columns will be checked to indicate if a copy is needed: is none of the values for the signature columns have changed, then a copy is not needed. If changes are made to the master table, those changes will be reflected automatically to the History table and migrated automatically too.
 
 Rules:
 - Only NORMAL tables can have a history. WORM and READ_ONLY tables, by logical definition, cannot change.
