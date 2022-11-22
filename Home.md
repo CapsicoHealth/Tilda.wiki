@@ -59,6 +59,7 @@
     * [[Queries|Tilda JSON Syntax: Object And View Queries]]
     * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
     * [[Masks|Tilda JSON Syntax: Field Masking]]
+    * [[History|Tilda JSON Syntax: History Pattern]]
   * [[JSON Syntax: Views|Tilda JSON Syntax: Views]]
     * [[Columns|Tilda JSON Syntax: View Columns]]
       * [[Short Expressions|Tilda Short Expressions]]
