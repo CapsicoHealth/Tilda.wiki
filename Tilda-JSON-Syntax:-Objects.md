@@ -8,13 +8,13 @@ Objects are defined as follows:
 ```javascript
 { "name":"Organization"
  ,"referenceUrl":"https://build.fhir.org/valueset-encounter-reason.html"
+ ,"tag":"Org"
  ,"description": "blah blah"
  ,"descriptionX": [ "blah blah"
                    ,"And more blah blah"
                    ,"And more blah blah again."
                   ]
  ,"cloneAs":[
-      { "name":"xxx", "description":"Blah..." }
    ]
  ,"occ":true
  ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
@@ -40,12 +40,11 @@ Objects are defined as follows:
 
 The fields are:
 * **name**: the name of the object, mapping effectively to the name of the Table in the database.
-* **referenceUrl**: using Tilda to design data warehouses is common. When designing data warehouses, you often have to define multiple dmensions for codesets. We found ourselves copy/pasting URLs to reference material all over the place. With 'referenceUrl', you can define such a link once and then reuse it anywhere the table's description of the description of any of its columns with the placeholder ${REFERENCE_URL}. A proper link will be generated as part of the documentation.
+* **referenceUrl**: using Tilda to design data warehouses is common. When designing data warehouses, you often have to define multiple dimensions for codesets. We found ourselves copy/pasting URLs to reference material all over the place. With 'referenceUrl', you can define such a link once and then reuse it anywhere the table's description of the description of any of its columns with the placeholder ${REFERENCE_URL}. A proper link will be generated as part of the documentation.
+* **tag**: similarly to 'referenceUrl', there are often tokens/tags that are reused across the documentation and becomes more useful with cloning capabilities. The value specified here can be used as ${TAG} in any comment for this object.
 * **description**: HTML-based description field to document the table. This field (or descriptionX) is mandatory: models must be documented in Tilda. Either one of 'description' or 'descriptionX' must be defined but not both.
 * **descriptionX**: multi-line HTML-based description field to document the table. This field (or description) is mandatory: models must be documented in Tilda. Either one of 'description' or 'descriptionX' must be defined but not both.
 * **cloneAs**: an optional array describing the names and descriptions of objects which should be cloned from the one currently being defined.
-  * **name**: the name that will be appended to the main object's name, so that if a main object is called "Organization" and a clone is defined as "xxx", the new cloned object will be called "Organizations_xxx".
-  * **description**: a mandatory description for the cloned object. The placer "?{}" can be used to copy the description of the main object, so that if the main object's description is "blah blah" and the clone defined "?{} - And re-blah", then the cloned object's description will be "blah blah - And re-blah". This is useful to reuse base descriptions, yet customize the final description that is relevant to the cloned object.
 * **occ**: optional, true by default, indicates that the table has automated lice-cycle management with columns such as “created”, “lastUpdated” and “deleted” that will be generated automatically.
 * **mode**: optional, NORMAL by default, indicating how code is generated at the application and database level.
   * **NORMAL**: generates ALL artifacts, at the database level as well as the application level.
@@ -69,6 +68,7 @@ The fields are:
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
 
 The meat of an Object's definition is to define columns, identities (PK or unique indices), preferred methods of optimized access (indices), relationships (foreign keys) and export output formats:
+* [[CloneAs|Tilda JSON Syntax: Object CloneAs]]
 * [[Columns|Tilda JSON Syntax: Object Columns]]
 * [[Primary Key|Tilda JSON Syntax: Object Primary Key]]
 * [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]
@@ -77,5 +77,3 @@ The meat of an Object's definition is to define columns, identities (PK or uniqu
 * [[Output Maps|Tilda JSON Syntax: Object And View Output Maps]]
 * [[Masks|Tilda JSON Syntax: Field Masking]]
 * [[History|Tilda JSON Syntax: History Pattern]]
-
-
