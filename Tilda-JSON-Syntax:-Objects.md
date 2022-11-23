@@ -68,7 +68,7 @@ The fields are:
 :balloon: **NOTE**: All tables must have an identity. That means they must define either a primary key, or at least one unique index.
 
 The meat of an Object's definition is to define columns, identities (PK or unique indices), preferred methods of optimized access (indices), relationships (foreign keys) and export output formats:
-* [[CloneAs|Tilda JSON Syntax: Object CloneAs]]
+* [[Cloneing|Tilda JSON Syntax: Object Cloneing]]
 * [[Columns|Tilda JSON Syntax: Object Columns]]
 * [[Primary Key|Tilda JSON Syntax: Object Primary Key]]
 * [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]
