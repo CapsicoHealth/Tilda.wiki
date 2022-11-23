@@ -1,7 +1,12 @@
 <-- [[Object Syntax|Tilda JSON Syntax: Objects]]
 
 # Cloning
-It is common to create multiple tables with essentially the same layout. One data warehouse design pattern is to create a single table with all codes jammed into it along with a type. For example:
+Cloning allows you to create "copies" of a table following the same model, i.e., columns, foreign keys, identities and so on. This can become useful in a variety of cases:
+- poor man's version of partitioning
+- creating copies of data in a versioned separate table, for example, like a "dev" vs "published" version of some data
+- defining many tables that are structurally the same
+
+Let's look at that last case in the context of a data warehouse and defining codeset tables (for lookups). One data warehouse design pattern is to create a single table with all codes jammed into it along with a type. For example:
 
 |pk    |type      |code       |description  |
 |------|----------|-----------|-------------|
@@ -13,10 +18,11 @@ It is common to create multiple tables with essentially the same layout. One dat
 |5     |MARITAL   |S          |Single       |
 |6     |MARITAL   |D          |Divorced     |
 |7     |MARITAL   |W          |Widowed      |
+|...   |          |           |             |
 
-This approach has one main inconvenient in that another table may mistakenly have a foreign key that is technically correct (i.e., points to the "CODES" table), but is semantically incorrect (e.g., a marital status field points to a sex value). With Tilda, we always encourage proper typing and constraint definitions at the model level.
+This approach has one main inconvenient in that another table may mistakenly have a foreign key that is technically correct (i.e., points to the "CODES" table), but is semantically incorrect (e.g., a marital status field points to a sex value). With Tilda, we always encourage proper typing and constraint definitions at the model level, even if the model is deployed eventually to a constraint-less environment (e.g., BigQuery where foreign keys do not exist, which is common for many peta-scale cloud data warehouses)
 
-If you then implement such a coding system but separate all code types into their own tables, you will have to create many such tables, and over time, maintaining and keeping the design consistent becomes complicated.
+Another approach is to model your types consistently and separate all code types into their own tables. You will then have to create many such tables, and over time, maintaining and keeping the design consistent becomes complicated. With cloning, this becomes simple, including managing consistent and contextual documentation.
 
 ```js
    ,{ "name":"CodeMaritalStatus"
@@ -24,23 +30,8 @@ If you then implement such a coding system but separate all code types into thei
      ,"tag":"Marital Status"
      ,"description":"Codeset data for ${TAG}: ${REFERENCE_URL}."
      ,"cloneAs":[
-         { "name":"CodeGender"                   , "fullName":true, "description":"?{}", "referenceUrl":"https://www.hl7.org/fhir/valueset-administrative-gender.html"               , "tag":"Gender" }
-        ,{ "name":"CodeRace"                     , "fullName":true, "description":"?{}", "referenceUrl":"http://hl7.org/fhir/us/core/STU5/StructureDefinition-us-core-race.html"     , "tag":"Race" }
-        ,{ "name":"CodeEthnicity"                , "fullName":true, "description":"?{}", "referenceUrl":"http://hl7.org/fhir/us/core/STU5/StructureDefinition-us-core-ethnicity.html", "tag":"Ethnicity" }
-        ,{ "name":"CodeReligion"                 , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/3.1.0/ValueSet-v3-ReligiousAffiliation.html"    , "tag":"Religious affinity" }
-        ,{ "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"                            , "tag":"Language" }
-        ,{ "name":"CodeAddressUse"               , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/3.1.0/CodeSystem-v3-AddressUse.html"            , "tag":"Address Use" }
-        ,{ "name":"CodeOrganizationType"         , "fullName":true, "description":"?{}", "referenceUrl":"http://hl7.org/fhir/R4B/valueset-organization-type.html"                    , "tag":"Organization Type" }
-        ,{ "name":"CodeLocationOperationalStatus", "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/3.1.0/ValueSet-v2-0116.html"                    , "tag":"location Operational Status" }
-        ,{ "name":"CodeLocationForm"             , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-location-form.html"                         , "tag":"location Physical Type" }
-        ,{ "name":"CodeLocationCharacteristic"   , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-location-characteristic.html"               , "tag":"location Characteristic" }
-        ,{ "name":"CodeServiceCategory"          , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-service-category.html"                      , "tag":"Service Category" }
-        ,{ "name":"CodeServiceType"              , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-service-type.html"                          , "tag":"Service Type" }
+         { "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"                            , "tag":"Language" }
         ,{ "name":"CodeSpecialty"                , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-c80-practice-codes.html"                    , "tag":"specialty Code" }
-        ,{ "name":"CodeProgram"                  , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-program.html"                               , "tag":"Program Code" }
-        ,{ "name":"CodeParticipationType"        , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/3.1.0/CodeSystem-v3-ParticipationType.html"     , "tag":"Participant Type" }
-        ,{ "name":"CodeEncounterSubjectStatus"   , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-encounter-subject-status.html"              , "tag":"Subject status" }
-        ,{ "name":"CodeEncounterReason"          , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-encounter-reason.html"                      , "tag":"Encounter reason" }
         ,{ "name":"CodeDegreeLicenseCertificate" , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/4.0.0/ValueSet-v2-0360.html"                    , "tag":"Degree/License/Certificate" }
        ]
      ,"columns":[
@@ -57,7 +48,14 @@ If you then implement such a coding system but separate all code types into thei
     }
 ```
 
-  * **name**: the name that will be appended to the main object's name, so that if a main object is called "Organization" and a clone is defined as "xxx", the new cloned object will be called "Organizations_xxx".
-  * **description**: a mandatory description for the cloned object. The placer "?{}" can be used to copy the description of the main object, so that if the main object's description is "blah blah" and the clone defined "?{} - And re-blah", then the cloned object's description will be "blah blah - And re-blah". This is useful to reuse base descriptions, yet customize the final description that is relevant to the cloned object.
+In this use case, Tilda will create 4 tables (CodeMaritalStatus, CodeLanguage, CodeSpecialty and CodeDegreeLicenseCertificate) that will look identical except for the generated documentation that will be properly contextualized.
 
+The attribute for a cloning definition are:
+  * **name**: the name for the cloned table.
+  * **fullName**: by default, false. If true, the 'name' specified is used as-is. If false, the 'name' specified is appended to the name of the main object, i.e., if a main object is called "Organization" and a clone is defined as "xxx", the new cloned object will be called "Organizations_xxx".
+  * **description**: a mandatory description for the cloned object. The placer "?{}" can be used to copy the description of the main object, so that if the main object's description is "blah blah" and the clone defined "?{} - And re-blah", then the cloned object's description will be "blah blah - And re-blah". This is useful to reuse base descriptions, yet customize the final description that is relevant to the cloned object.
+  * **referenceUrl**: optional, overrides the 'referenceUrl' value from the parent object.
+  * **tag**: optional, overrides the 'tag' value from the parent object.
+
+:balloon: **NOTE**: The key customization afforded to cloned tables are related to documentation. As such, the combination of object and column descriptions customized via 'referenceUrl' and 'tag' is where the power lies.
 
