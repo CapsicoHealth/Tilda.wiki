@@ -8,7 +8,8 @@ Many elements in the Tilda definition json syntax can define a type that will be
 
 * **type**: A type for the column where values can be:
   * **STRING**: a string value
-      * String values must also define a “**size**” attribute with a value > 1. The framework typically implements a threshold depending on the database to decide whether to store a CHAR of VARCHAR column. In Postgres, that threshold is 8, i.e., STRINGs less than 8 characters are stores as char(n), whereas STRINGs 8 character or more are stored as VARCHAR(n). In SQLServer, that threshold is 20. At this time, this is not changeable.
+      * String values must also define a “**size**” attribute with a value > 1. The framework typically implements a threshold depending on the database to decide whether to store a CHAR or VARCHAR column. In Postgres, that threshold is 8, i.e., STRINGs less than 8 characters long are stores as char(n), whereas STRINGs 8 character or more are stored as VARCHAR(n). In SQLServer, that threshold is 20. At this time, this is not changeable.
+      * Alternatively from defining "type":"STRING" and "size":100, you can also define the size directly in the type definition as "type":"STRING(100)".
   * **JSON**: a JSON data structure (which may be stored as a text field in databases that do not support native JSON storage
   * **CHAR**: a single character
   * **SHORT**: a 16-bit integer
@@ -17,7 +18,7 @@ Many elements in the Tilda definition json syntax can define a type that will be
   * **FLOAT**: a 32-bit floating point value
   * **DOUBLE**: a 64-bit floating point value
   * **NUMERIC**: an arbitrarily sized floating point value (BigDecimal implementation in Java)  
-  * **BOOLEAN**: a Boolean value (which may be stored as an integer with the values 0/1 in databases that do not support Boolean values)
+  * **BOOLEAN**: a Boolean value (which may be stored as an short with the values 0/1 in databases that do not support Boolean values)
   * **DATE**: a date
   * **DATETIME**: a date and time, with timezone if supported by the DB
   * **BINARY**: a binary object
