@@ -10,7 +10,7 @@ Views are defined as follows:
 ```javascript
 { "name":"OrganizationView"
  ,"description": "blah blah"
- ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"
+ ,"mode":"NORMAL"|"DB_ONLY"|"CODE_ONLY"|"NONE"
  ,"columns":[
    ],
  ,"distinctOn":{
@@ -45,8 +45,8 @@ The fields are:
 * **mode**: optional, NORMAL by default, indicating how code is generated at the application and database level.
   * **NORMAL**: generates ALL artifacts, at the database level as well as the application level.
   * **DB_ONLY**: only generates database-level artifacts (i.e., no application code generated). In some cases, Tilda is used to manage complex schemas and not necessarily to support applications. For that use case, this field can be used to eliminate a lot of code generating, making the project size (i.e., files and final compiled JARs) much lighter.
-  * **CODE_ONLY**: only generates application-level code (i.e., no database-level artifacts are generated). This is useful to customize a complex query where columns are known in advance and reuse JDBC Row handling, queries, JSON formatting etc… on the code-side.
-* **description**: HTML-based description field to document the view. This field is mandatory: models must be documented in Tilda.
+  * **CODE_ONLY**: No code or database assets is generated at all. The object exists purely as meta-data, for example, to map to a custom table/view not defined in Tilda per se.
+  * **NONE**: only generates application-level code (i.e., no database-level artifacts are generated). This is useful to customize a complex query where columns are known in advance and reuse JDBC Row handling, queries, JSON formatting etc… on the code-side.* **description**: HTML-based description field to document the view. This field is mandatory: models must be documented in Tilda.
 * **columns**: a list of view column definitions (see next section for details).
 * **subWhereX**: a definition of a where clause for the view.
 * **joins**: additional join specifications for non-obvious joins, i.e., joins that cannot be automatically deduced from the model.
