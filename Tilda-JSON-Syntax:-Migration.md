@@ -27,11 +27,11 @@ Tilda handles a lot of migration automatically based simply on standard declarat
 - Renaming a column
 - Renaming a tale or view
 - Moving tables and views from one schema into another
-- Setting a default value for new not-null columns
+- Setting a default value for new not-null columns addition or transition from null to not-null
 
 :balloon: **NOTE**: For renaming operations, we allow providing multiple "old" names. This is especially useful during development where a table's design might go through several iterations (the 'I' in Tilda). In such cases, it's possible for a table to start with a column "col1" that then gets renamed to "col2" which later gets renamed again to "col3". Because Tilda migration's design allows "any-point to current" migration, that history of old names becomes important to make sure that all is migrated properly.
 
-:balloon: **NOTE**: We had conversations internally as to whether this migration definition should be integrated directly in the markup specifically for each table/view/column. Eventually, we decided to group all those operations into a separate element to (1) a void adding more distracting elements to the original definitions, and (2) because we felt that migration was a holistic thing at the schema level and we wanted to keep those operations together.
+:balloon: **NOTE**: We had conversations internally as to whether migration definitions should be integrated directly in the markup specifically for each table/view/column. Eventually, we decided to group all those operations into a separate element to (1) avoid adding more distracting elements to the original definitions, and (2) because we felt that migration was a holistic thing at the schema level and we wanted to keep those operations together.
 
-:balloon: **NOTE**: for not-nulls, you can provide a migration that reuses existing column, with the ${col} notation.
+:balloon: **NOTE**: for not-nulls, you can provide a migration that reuses existing column, with the ${col} notation. This is useful when creating a new column that should be not-null, while not wanting to specify a default value. With the migration step, we provide a one-time default value for migration only.
 
