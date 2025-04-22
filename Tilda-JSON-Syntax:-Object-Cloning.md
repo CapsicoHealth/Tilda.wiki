@@ -30,9 +30,9 @@ Another approach is to model your types consistently and separate all code types
      ,"tag":"Marital Status"
      ,"description":"Codeset data for ${TAG}: ${REFERENCE_URL}."
      ,"cloneAs":[
-         { "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"                            , "tag":"Language" }
-        ,{ "name":"CodeSpecialty"                , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-c80-practice-codes.html"                    , "tag":"specialty Code" }
-        ,{ "name":"CodeDegreeLicenseCertificate" , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/4.0.0/ValueSet-v2-0360.html"                    , "tag":"Degree/License/Certificate" }
+         { "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"        , "tag":"Language" }
+        ,{ "name":"CodeSpecialty"                , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-c80-practice-codes.html"h, "tag":"specialty Code" }
+        ,{ "name":"CodeDegreeLicenseCertificate" , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/4.0.0/ValueSet-v2-0360.html", "tag":"Degree/License/Certificate" }
        ]
      ,"columns":[
          { "name":"code"      , "type":"STRING", "nullable":false, "size":  40, "description":"The code for ${TAG} as per ${REFERENCE_URL}." }
