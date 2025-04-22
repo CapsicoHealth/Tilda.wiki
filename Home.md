@@ -53,6 +53,7 @@
   * [[Tilda Type System|Tilda Type System]]
   * [[JSON Syntax: Conventions|Tilda JSON Syntax: Conventions]]
   * [[JSON Syntax: Objects|Tilda JSON Syntax: Objects]]
+    * [[Cloning|Tilda JSON Syntax: Object Cloning]]
     * [[Columns|Tilda JSON Syntax: Object Columns]]
     * [[Primary Key|Tilda JSON Syntax: Object Primary Key]]
     * [[Foreign Key|Tilda JSON Syntax: Object Foreign Key]]
