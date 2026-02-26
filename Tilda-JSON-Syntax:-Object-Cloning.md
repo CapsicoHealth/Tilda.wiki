@@ -27,15 +27,15 @@ Another approach is to model your types consistently and separate all code types
 ```js
    ,{ "name":"CodeMaritalStatus"
      ,"referenceUrl":"https://www.hl7.org/fhir/valueset-marital-status.html"
-     ,"tag":"Marital Status"
-     ,"description":"Codeset data for ${TAG}: ${REFERENCE_URL}."
+     ,"referenceTag":"Marital Status"
+     ,"description":"Codeset data for ${REFERENCE_TAG}: ${REFERENCE_URL}."
      ,"cloneAs":[
-         { "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"        , "tag":"Language" }
-        ,{ "name":"CodeSpecialty"                , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-c80-practice-codes.html"h, "tag":"specialty Code" }
-        ,{ "name":"CodeDegreeLicenseCertificate" , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/4.0.0/ValueSet-v2-0360.html", "tag":"Degree/License/Certificate" }
+         { "name":"CodeLanguage"                 , "fullName":true, "description":"?{}", "referenceUrl":"http://www.hl7.org/fhir/valueset-languages.html"        , "referenceTag":"Language" }
+        ,{ "name":"CodeSpecialty"                , "fullName":true, "description":"?{}", "referenceUrl":"https://build.fhir.org/valueset-c80-practice-codes.html"h, "referenceTag":"specialty Code" }
+        ,{ "name":"CodeDegreeLicenseCertificate" , "fullName":true, "description":"?{}", "referenceUrl":"https://terminology.hl7.org/4.0.0/ValueSet-v2-0360.html", "referenceTag":"Degree/License/Certificate" }
        ]
      ,"columns":[
-         { "name":"code"      , "type":"STRING", "nullable":false, "size":  40, "description":"The code for ${TAG} as per ${REFERENCE_URL}." }
+         { "name":"code"      , "type":"STRING", "nullable":false, "size":  40, "description":"The code for ${REFERENCE_TAG} as per ${REFERENCE_URL}." }
         ,{ "name":"system"    , "type":"STRING", "nullable":false, "size":1024, "description":"The system for this code, typically a URI."       }
         ,{ "name":"display"   , "type":"STRING", "nullable":false, "size": 256, "description":"The display value for this code." }
         ,{ "name":"definition", "type":"STRING", "nullable":true , "size":2048, "description":"The definition/description for this code." }
@@ -55,7 +55,7 @@ The attribute for a cloning definition are:
   * **fullName**: by default, false. If true, the 'name' specified is used as-is. If false, the 'name' specified is appended to the name of the main object, i.e., if a main object is called "Organization" and a clone is defined as "xxx", the new cloned object will be called "Organizations_xxx".
   * **description**: a mandatory description for the cloned object. The placer "?{}" can be used to copy the description of the main object, so that if the main object's description is "blah blah" and the clone defined "?{} - And re-blah", then the cloned object's description will be "blah blah - And re-blah". This is useful to reuse base descriptions, yet customize the final description that is relevant to the cloned object.
   * **referenceUrl**: optional, overrides the 'referenceUrl' value from the parent object.
-  * **tag**: optional, overrides the 'tag' value from the parent object.
+  * **referenceTag**: optional, overrides the 'referenceTag' value from the parent object.
 
 :balloon: **NOTE**: The key customization afforded to cloned tables are related to documentation. As such, the combination of object and column descriptions customized via 'referenceUrl' and 'tag' is where the power lies.
 
