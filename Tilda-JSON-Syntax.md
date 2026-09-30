@@ -26,6 +26,8 @@ A Tilda Definition file is a JSON data structure with the following top-level el
      "before":["_tilda.Organizations.postgres.procedures.sql"]
     ,"after":["_tilda.Organizations.postgres.postmigrate.sql"]
    }
+ ,"dbCompatibility": {
+   }
  ,"objects":[
    ]
  ,"views": [
@@ -45,6 +47,7 @@ The fields are:
 
 Overall, Schemas are containers of objects (e.g., Tables), and Views:
 * [[JSON Syntax: Conventions|Tilda JSON Syntax: Conventions]]
+* [[JSON Syntax: DBCompatibility|Tilda JSON Syntax: DBCompatibility]]
 * [[JSON Syntax: Objects|Tilda JSON Syntax: Objects]]
 * [[JSON Syntax: Views|Tilda JSON Syntax: Views]]
 * [[JSON Syntax: Migration|Tilda JSON Syntax: Migration]]
