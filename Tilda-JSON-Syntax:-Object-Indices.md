@@ -94,16 +94,20 @@ Alternatively, provide separate entries for the database targets that need diffe
 
 ```json
 "details": [
-  { "db": "postgres" , "vector": { "distance": "cosine", "algorithm": "hnsw" } },
-  { "db": "sqlserver", "vector": { "distance": "dot"   , "algorithm": "diskann" } }
+   { "db": "postgres", "vector": { "distance": "cosine", "algorithm": "hnsw" } }
+  ,{ "db": "bigquery", "vector": { "distance": "cosine", "algorithm": "ivf", "options": [
+                                                                                { "option": "num_lists", "value": "1000" }
+                                                                              ]
+                                 }
+   }
 ]
 ```
 
-The second entry illustrates the database-specific JSON shape only. It does not mean that Tilda currently generates SQL Server VECTOR indexes.
+:balloon: **NOTE**: As of this writing, Tilda only supports Postgresql and BigQuery and therefore, vector indices only for those database backends.
 
 ### PostgreSQL Settings
 
-PostgreSQL is currently the implemented VECTOR-index generation target. Its `vector` object supports:
+PostgreSQL is currently a valid implemented VECTOR-index generation target. Its `vector` object supports:
 
 - `distance`: `euclidean`, `dot`, or `cosine`. The default is `euclidean`, mapped to pgvector's `vector_l2_ops`; `dot` maps to `vector_ip_ops`; `cosine` maps to `vector_cosine_ops`.
 - `algorithm`: `ivfflat` or `hnsw`. The default is `ivfflat`.
@@ -120,45 +124,20 @@ Option values must be positive integers. Options not supported by the selected a
 
 Settings can be omitted to use defaults. If a `details` array is supplied for a PostgreSQL VECTOR index, it must select a PostgreSQL or wildcard entry containing a `vector` object. Missing or mismatched configuration is reported during code generation.
 
-### Backend Support
+### BigQuery Settings
 
-Database-specific `details` describe configuration; they do not imply that every backend implements the configured index type. PostgreSQL VECTOR-index DDL is supported. BigQuery VECTOR-index DDL and metadata/migration support are not implemented; generating a BigQuery VECTOR index currently fails explicitly rather than silently ignoring it. Ordinary BigQuery indexes are not emitted as physical database indexes.
+BigQuery supports IVF and TreeAH vector indexes. In BigQuery DDL these are selected with `index_type = 'IVF'` or `index_type = 'TREE_AH'`; distance types are `EUCLIDEAN`, `COSINE`, and `DOT_PRODUCT`. A Tilda configuration can describe those native choices using the generic fields as follows:
+
+- `algorithm`: `ivf` for BigQuery `IVF`, or `tree_ah` for BigQuery `TREE_AH`.
+- `distance`: `euclidean`, `cosine`, or `dot`, corresponding to BigQuery `EUCLIDEAN`, `COSINE`, or `DOT_PRODUCT`.
+- `options`: BigQuery's `ivf_options` or `tree_ah_options` can be represented as string values containing JSON. For example, IVF's `num_lists` is nested inside the `ivf_options` JSON value.
+
+
+
+
+
 
 ## Index Templates
 
 Realized-view `indexTemplates` use the same index-template fields, including `details`. The selected configuration is copied to the realized index and validated by the target backend during code generation.
 
-## Examples and Notes
-
-A regular non-unique index can combine leading columns and sort columns:
-
-```json
-{
-  "name": "ByCustomerAndDate",
-  "columns": ["customerRefnum"],
-  "orderBy": ["created desc"],
-  "db": true
-}
-```
-
-A unique index can be declared with `columns` and no `orderBy`:
-
-```json
-{
-  "name": "UniqueExternalId",
-  "columns": ["externalId"],
-  "db": true
-}
-```
-
-An application-level index remains available to generated application logic/documentation but is not emitted as a physical index:
-
-```json
-{
-  "name": "ApplicationSearch",
-  "columns": ["status"],
-  "db": false
-}
-```
-
-Index options are backend-specific. Do not assume that an algorithm, metric, or option accepted by one database has an equivalent meaning on another database. Query APIs for VECTOR similarity search are separate from index definition and are not described here.
