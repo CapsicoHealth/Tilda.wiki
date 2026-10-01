@@ -105,6 +105,10 @@ Alternatively, provide separate entries for the database targets that need diffe
 
 :balloon: **NOTE**: As of this writing, Tilda only supports Postgresql and BigQuery and therefore, vector indices only for those database backends.
 
+
+
+
+
 ### PostgreSQL Settings
 
 PostgreSQL is currently a valid implemented VECTOR-index generation target. Its `vector` object supports:
@@ -113,16 +117,55 @@ PostgreSQL is currently a valid implemented VECTOR-index generation target. Its 
 - `algorithm`: `ivfflat` or `hnsw`. The default is `ivfflat`.
 - `options`: An array of `{ "option": "...", "value": "..." }` pairs. Values are strings, including numeric values. Option names are interpreted for the chosen algorithm.
 
-Defaults and supported options:
+:balloon: **NOTE**: If you are defining an index over a vector column, `details` must be provided or an error will occur. To use all default, do the following:
+```json
+"details": [
+  { "db": "postgres", "vector": { } },
+  { "db": "bigquery", "vector": { } }
+]
+```
 
-| Algorithm | Options | Defaults |
+
+#### pgvector Index Methods and Operator Classes
+
+The following is the native pgvector v0.8.7 index-method matrix. Each operator class selects the distance used by queries against that index. `<#>` is negative inner product, as PostgreSQL index scans order ascending.
+
+| Method | Indexed value type | Operator classes and distances |
 | --- | --- | --- |
-| `ivfflat` | `lists` | `lists` = `1000` |
-| `hnsw` | `m`, `ef_construction` | `m` = `16`; `ef_construction` = `200` |
+| `hnsw` | `vector` (up to 2,000 dimensions) | `vector_l2_ops` (L2, `<->`); `vector_ip_ops` (inner product, `<#>`); `vector_cosine_ops` (cosine, `<=>`); `vector_l1_ops` (L1, `<+>`) |
+| `hnsw` | `halfvec` (up to 4,000 dimensions) | `halfvec_l2_ops` (L2); `halfvec_ip_ops` (inner product); `halfvec_cosine_ops` (cosine); `halfvec_l1_ops` (L1) |
+| `hnsw` | `bit` (up to 64,000 dimensions) | `bit_hamming_ops` (Hamming, `<~>`); `bit_jaccard_ops` (Jaccard, `<%>`) |
+| `hnsw` | `sparsevec` (up to 1,000 non-zero elements) | `sparsevec_l2_ops` (L2); `sparsevec_ip_ops` (inner product); `sparsevec_cosine_ops` (cosine); `sparsevec_l1_ops` (L1) |
+| `ivfflat` | `vector` (up to 2,000 dimensions) | `vector_l2_ops` (L2, `<->`); `vector_ip_ops` (inner product, `<#>`); `vector_cosine_ops` (cosine, `<=>`) |
+| `ivfflat` | `halfvec` (up to 4,000 dimensions) | `halfvec_l2_ops` (L2); `halfvec_ip_ops` (inner product); `halfvec_cosine_ops` (cosine) |
+| `ivfflat` | `bit` (up to 64,000 dimensions) | `bit_hamming_ops` (Hamming, `<~>`) |
 
-Option values must be positive integers. Options not supported by the selected algorithm, duplicate options, unsupported algorithms, and unsupported distances cause PostgreSQL code generation to fail with a diagnostic.
+Native index-build options and defaults are:
 
-Settings can be omitted to use defaults. If a `details` array is supplied for a PostgreSQL VECTOR index, it must select a PostgreSQL or wildcard entry containing a `vector` object. Missing or mismatched configuration is reported during code generation.
+| Method | Index options | pgvector defaults |
+| --- | --- | --- |
+| `hnsw` | `m`, `ef_construction` | `m` = `16`; `ef_construction` = `64` |
+| `ivfflat` | `lists` | `lists` = `100` |
+
+#### Tilda PostgreSQL VECTOR Configuration
+
+Tilda's structured `details.vector` generator currently supports only the `vector` operator classes and the `euclidean`, `dot`, and `cosine` distances, for either `hnsw` or `ivfflat`. The additional pgvector value types, operator classes, and distances in the native matrix above are pgvector capabilities; they are not currently selectable through this Tilda configuration.
+
+Tilda accepts only the index-build options listed for each method. Option values must be positive integers. Options not supported by the selected method, duplicate options, unsupported methods, and unsupported distances cause PostgreSQL code generation to fail with a diagnostic.
+
+| Tilda method | Tilda distance choices | Tilda options | Tilda defaults when omitted |
+| --- | --- | --- | --- |
+| `ivfflat` (default) | `euclidean`, `cosine`, `dot` | `lists` | `distance` = `euclidean`; `lists` = `1000` |
+| `hnsw` | `euclidean`, `cosine`, `dot` | `m`, `ef_construction` | `distance` = `euclidean`; `m` = `16`; `ef_construction` = `200` |
+
+Settings can be omitted to use Tilda's defaults. If a `details` array is supplied for a PostgreSQL VECTOR index, it must select a PostgreSQL or wildcard entry containing a `vector` object. Missing or mismatched configuration is reported during code generation.
+
+pgvector native reference: [v0.8.7 README](https://github.com/pgvector/pgvector/blob/v0.8.7/README.md)
+
+
+
+
+
 
 ### BigQuery Settings
 
