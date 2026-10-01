@@ -21,21 +21,11 @@ Application schemas inherit this baseline through their schema dependencies and 
 A route adds a database to the matching entities by default. Set `only` to `true` to make wildcard-matched entities exclusive to that database:
 
 ```json
-"dbCompatibility": {
-  "targets": [
-    {
-      "db": "bigquery",
-      "objects": ["*"],
-      "views": ["*"]
-    },
-    {
-      "db": "bigquery",
-      "only": true,
-      "objects": ["CohortMart*"],
-      "views": ["Monthly*"]
-    }
-  ]
-}
+ ,"dbCompatibility": {
+     "targets": [{ "db":"postgres"             , "objects": ["*"], "views": ["*"] }
+                ,{ "db":"bigquery", "only":true, "objects": ["CohortMart*"], "views": ["Monthly*"] }
+                ]
+   }
 ```
 
 In this example, all declared objects and views target PostgreSQL and BigQuery, except those matched by the second route, which target BigQuery only.
