@@ -60,7 +60,7 @@ A VECTOR index is declared in the ordinary `indices` array. Its `columns` entry 
 
 ```json
 { "name": "EmbeddingByCosine", "columns": ["embedding"], "db": true,
-  "vector": { "distance": "cosine", "algorithm": "hnsw", "details": [
+  "vector": { "distance": "cosine", "algorithm": "ivf", "details": [
      { "db": "postgres", "options": [
                                          { "option": "m"              , "value": "16" }
                                         ,{ "option": "ef_construction", "value": "200" }
@@ -80,7 +80,7 @@ Each `vector.details` entry has:
 - `algorithm`: An optional database-specific algorithm.
 - `options`: An optional array of `{ "option": "...", "value": "..." }` pairs interpreted for this database and its algorithm.
 
-`vector.algorithm` is shared by all selected backends and must be supported by every database in `vector.details`. Alternatively, omit it and specify `algorithm` on every detail. Do not specify both shared and detail-level algorithms. If no algorithm is specified anywhere, PostgreSQL and BigQuery use their IVF-family defaults. `vector.distance` is also shared. Use either one wildcard entry or one or more database-specific entries. Do not mix `"*"` with named database entries. A backend may appear only once; aliases that resolve to the same backend count as duplicates. Options are selected and validated for the target backend.
+`vector.algorithm` is shared by all selected backends and must be supported by every database in `vector.details`. Alternatively, omit it and specify `algorithm` on every detail. Do not specify both shared and detail-level algorithms. If no algorithm is specified anywhere, PostgreSQL and BigQuery use their IVF-family defaults. `vector.distance` is also shared. For "db", Use either one wildcard entry or one or more database-specific entries. Do not mix `"*"` with named database entries. A backend may appear only once; aliases that resolve to the same backend count as duplicates. Options are selected and validated for the target backend.
 
 The distance defaults to `euclidean`. If no algorithm is specified at either level, each backend uses its own default algorithm.
 
@@ -95,12 +95,12 @@ Alternatively, provide separate entries for the database targets that need diffe
 ```json
 "vector": { "distance": "cosine", "details": [
   { "db": "postgres", "algorithm": "hnsw", "options": [
-                                                            { "option": "m", "value": "16" }
-                                                          ]
+                                                        { "option": "m", "value": "16" }
+                                                      ]
   }
   ,{ "db": "bigquery", "algorithm": "tree_ah", "options": [
-                                                               { "option": "leaf_node_embedding_count", "value": "500" }
-                                                             ]
+                                                            { "option": "leaf_node_embedding_count", "value": "500" }
+                                                          ]
    }
 ] }
 ```
@@ -108,6 +108,13 @@ Alternatively, provide separate entries for the database targets that need diffe
 :balloon: **NOTE**: As of this writing, Tilda only supports Postgresql and BigQuery and therefore, vector indices only for those database backends.
 
 
+:balloon: **NOTE**: A vector index requires a `vector.details` entry for each target database. `vector.distance` may be omitted and defaults to `euclidean`. To use each backend's default algorithm:
+```json
+"vector": { "details": [
+  { "db": "postgres" },
+  { "db": "bigquery" }
+] }
+```
 
 
 
@@ -119,15 +126,6 @@ PostgreSQL is currently a valid implemented VECTOR-index generation target. The 
 - `algorithm`: The shared form accepts `ivf` or `hnsw`; `ivf` maps to PostgreSQL's native `ivfflat`. In database-specific details, PostgreSQL accepts `ivf`, `ivfflat`, or `hnsw`.
 
 The PostgreSQL `vector.details[]` entries support `db`, an optional `algorithm`, and an optional `options` array of `{ "option": "...", "value": "..." }` pairs. Values are strings, including numeric values. Option names are interpreted for the chosen algorithm. If no algorithm is specified at either level, PostgreSQL defaults to `ivfflat`.
-
-:balloon: **NOTE**: A vector index requires a `vector.details` entry for each target database. `vector.distance` may be omitted and defaults to `euclidean`. To use each backend's default algorithm:
-```json
-"vector": { "details": [
-  { "db": "postgres" },
-  { "db": "bigquery" }
-] }
-```
-
 
 #### pgvector Index Methods and Operator Classes
 
