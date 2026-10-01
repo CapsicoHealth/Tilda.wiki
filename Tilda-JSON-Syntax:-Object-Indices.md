@@ -34,7 +34,7 @@ An object can define zero or more indices in its `indices` array:
 - `nullsNotDistinct` (default `false`): Request unique-index semantics in which NULL values compare as not distinct, where supported.
 - `subWhere`: Raw partial-index predicate.
 - `subQuery`: Structured partial-index predicate. Use either `subWhere` or `subQuery`, not both.
-- `details`: Optional backend-specific configuration for specialty indexes. The currently implemented specialty configuration is `vector`; see [VECTOR Indexes](#vector-indexes).
+- `vector`: VECTOR-index semantics, including the shared distance and algorithm plus backend-specific `details`; see [VECTOR Indexes](#vector-indexes).
 
 :balloon: **NOTE**: An index definition requires at least 1 column defined in either "columns" or "orderBy".
 
@@ -56,18 +56,17 @@ A column in `columns` may use the `lal` modifier for left-anchored `LIKE` search
 
 ## VECTOR Indexes
 
-A VECTOR index is declared in the ordinary `indices` array. Its `columns` entry names the VECTOR column, and its database-specific configuration is supplied under `details`:
+A VECTOR index is declared in the ordinary `indices` array. Its `columns` entry names the VECTOR column, and its `vector` field contains the distance, algorithm, and backend-specific details:
 
 ```json
 { "name": "EmbeddingByCosine", "columns": ["embedding"], "db": true,
-  "details": [
-     { "db": "postgres", "vector": { "distance": "cosine", "algorithm": "hnsw", "options": [
-                                                                                   { "option": "m"              , "value": "16" }
-                                                                                  ,{ "option": "ef_construction", "value": "200" }
-                                                                                 ]
-                                   }
+  "vector": { "distance": "cosine", "algorithm": "hnsw", "details": [
+     { "db": "postgres", "options": [
+                                         { "option": "m"              , "value": "16" }
+                                        ,{ "option": "ef_construction", "value": "200" }
+                                       ]
      }
-   ]
+  ]
 }
 ```
 
@@ -75,32 +74,35 @@ A VECTOR index may cover only one VECTOR column. Do not combine a VECTOR column 
 
 ### Database Selection
 
-Each `details` entry has:
+Each `vector.details` entry has:
 
 - `db` (required): A registered database backend identifier, such as `postgres`, or `"*"` for a configuration shared by all databases.
-- `vector`: The VECTOR-index settings for that backend.
+- `algorithm`: An optional database-specific algorithm.
+- `options`: An optional array of `{ "option": "...", "value": "..." }` pairs interpreted for this database and its algorithm.
 
-Use either one wildcard entry or one or more database-specific entries. Do not mix `"*"` with named database entries. A backend may appear only once; aliases that resolve to the same backend count as duplicates. Backend-specific settings are selected and validated when generating for that backend.
+`vector.algorithm` is shared by all selected backends and must be supported by every database in `vector.details`. Alternatively, omit it and specify `algorithm` on every detail. Do not specify both shared and detail-level algorithms. If no algorithm is specified anywhere, PostgreSQL and BigQuery use their IVF-family defaults. `vector.distance` is also shared. Use either one wildcard entry or one or more database-specific entries. Do not mix `"*"` with named database entries. A backend may appear only once; aliases that resolve to the same backend count as duplicates. Options are selected and validated for the target backend.
 
-For example, a wildcard entry can supply one configuration to all generation targets that support it:
+The distance defaults to `euclidean`. If no algorithm is specified at either level, each backend uses its own default algorithm.
+
+For example, a wildcard entry can apply backend defaults to all generation targets while sharing one distance:
 
 ```json
-"details": [
-  { "db": "*", "vector": { "distance": "euclidean", "algorithm": "ivfflat" } }
-]
+"vector": { "details": [{ "db": "*" }] }
 ```
 
 Alternatively, provide separate entries for the database targets that need different settings:
 
 ```json
-"details": [
-   { "db": "postgres", "vector": { "distance": "cosine", "algorithm": "hnsw" } }
-  ,{ "db": "bigquery", "vector": { "distance": "cosine", "algorithm": "ivf", "options": [
-                                                                                { "option": "num_lists", "value": "1000" }
-                                                                              ]
-                                 }
+"vector": { "distance": "cosine", "details": [
+  { "db": "postgres", "algorithm": "hnsw", "options": [
+                                                            { "option": "m", "value": "16" }
+                                                          ]
+  }
+  ,{ "db": "bigquery", "algorithm": "tree_ah", "options": [
+                                                               { "option": "leaf_node_embedding_count", "value": "500" }
+                                                             ]
    }
-]
+] }
 ```
 
 :balloon: **NOTE**: As of this writing, Tilda only supports Postgresql and BigQuery and therefore, vector indices only for those database backends.
@@ -111,18 +113,19 @@ Alternatively, provide separate entries for the database targets that need diffe
 
 ### PostgreSQL Settings
 
-PostgreSQL is currently a valid implemented VECTOR-index generation target. Its `vector` object supports:
+PostgreSQL is currently a valid implemented VECTOR-index generation target. The `vector` object supports:
 
-- `distance`: `euclidean`, `dot`, or `cosine`. The default is `euclidean`, mapped to pgvector's `vector_l2_ops`; `dot` maps to `vector_ip_ops`; `cosine` maps to `vector_cosine_ops`.
-- `algorithm`: `ivfflat` or `hnsw`. The default is `ivfflat`.
-- `options`: An array of `{ "option": "...", "value": "..." }` pairs. Values are strings, including numeric values. Option names are interpreted for the chosen algorithm.
+- `distance`: The shared distance metric. The default is `euclidean`; valid choices depend on the VECTOR column's type modifier and selected algorithm.
+- `algorithm`: The shared form accepts `ivf` or `hnsw`; `ivf` maps to PostgreSQL's native `ivfflat`. In database-specific details, PostgreSQL accepts `ivf`, `ivfflat`, or `hnsw`.
 
-:balloon: **NOTE**: If you are defining an index over a vector column, `details` must be provided or an error will occur. To use all default, do the following:
+The PostgreSQL `vector.details[]` entries support `db`, an optional `algorithm`, and an optional `options` array of `{ "option": "...", "value": "..." }` pairs. Values are strings, including numeric values. Option names are interpreted for the chosen algorithm. If no algorithm is specified at either level, PostgreSQL defaults to `ivfflat`.
+
+:balloon: **NOTE**: A vector index requires a `vector.details` entry for each target database. `vector.distance` may be omitted and defaults to `euclidean`. To use each backend's default algorithm:
 ```json
-"details": [
-  { "db": "postgres", "vector": { } },
-  { "db": "bigquery", "vector": { } }
-]
+"vector": { "details": [
+  { "db": "postgres" },
+  { "db": "bigquery" }
+] }
 ```
 
 
@@ -149,16 +152,25 @@ Native index-build options and defaults are:
 
 #### Tilda PostgreSQL VECTOR Configuration
 
-Tilda's structured `details.vector` generator currently supports only the `vector` operator classes and the `euclidean`, `dot`, and `cosine` distances, for either `hnsw` or `ivfflat`. The additional pgvector value types, operator classes, and distances in the native matrix above are pgvector capabilities; they are not currently selectable through this Tilda configuration.
+Tilda selects the pgvector operator class from the VECTOR column's type modifier and configured distance. The modifier defaults to `vector`; supported modifiers are `vector`, `halfvec`, `bit`, and `sparsevec`. The supported distance combinations are:
+
+| Tilda type modifier | `hnsw` distances | `ivfflat` distances |
+| --- | --- | --- |
+| `vector` | `euclidean`, `dot`, `cosine`, `l1` | `euclidean`, `dot`, `cosine` |
+| `halfvec` | `euclidean`, `dot`, `cosine`, `l1` | `euclidean`, `dot`, `cosine` |
+| `bit` | `hamming`, `jaccard` | `hamming` |
+| `sparsevec` | `euclidean`, `dot`, `cosine`, `l1` | Not supported |
+
+For example, a `VECTOR(1536 halfvec)` column with `distance: "cosine"` selects `halfvec_cosine_ops`; a `VECTOR(1024 bit)` column with `distance: "hamming"` selects `bit_hamming_ops`. Unsupported type, algorithm, and distance combinations cause PostgreSQL code generation to fail with a diagnostic.
 
 Tilda accepts only the index-build options listed for each method. Option values must be positive integers. Options not supported by the selected method, duplicate options, unsupported methods, and unsupported distances cause PostgreSQL code generation to fail with a diagnostic.
 
-| Tilda method | Tilda distance choices | Tilda options | Tilda defaults when omitted |
-| --- | --- | --- | --- |
-| `ivfflat` (default) | `euclidean`, `cosine`, `dot` | `lists` | `distance` = `euclidean`; `lists` = `1000` |
-| `hnsw` | `euclidean`, `cosine`, `dot` | `m`, `ef_construction` | `distance` = `euclidean`; `m` = `16`; `ef_construction` = `200` |
+| Tilda algorithm | Tilda options | Tilda defaults when omitted |
+| --- | --- | --- |
+| `ivfflat` (default) | `lists` | `lists` = `1000` |
+| `hnsw` | `m`, `ef_construction` | `m` = `16`; `ef_construction` = `200` |
 
-Settings can be omitted to use Tilda's defaults. If a `details` array is supplied for a PostgreSQL VECTOR index, it must select a PostgreSQL or wildcard entry containing a `vector` object. Missing or mismatched configuration is reported during code generation.
+Settings can be omitted to use Tilda's defaults. A PostgreSQL VECTOR index requires a `vector.details` entry for PostgreSQL or a wildcard. Missing or mismatched configuration is reported during code generation.
 
 pgvector native reference: [v0.8.7 README](https://github.com/pgvector/pgvector/blob/v0.8.7/README.md)
 
@@ -169,11 +181,24 @@ pgvector native reference: [v0.8.7 README](https://github.com/pgvector/pgvector/
 
 ### BigQuery Settings
 
-BigQuery supports IVF and TreeAH vector indexes. In BigQuery DDL these are selected with `index_type = 'IVF'` or `index_type = 'TREE_AH'`; distance types are `EUCLIDEAN`, `COSINE`, and `DOT_PRODUCT`. A Tilda configuration can describe those native choices using the generic fields as follows:
+BigQuery is a valid implemented VECTOR-index generation target. `vector.distance` is shared across backends and accepts `euclidean`, `dot`, or `cosine`; it defaults to `euclidean`, corresponding to BigQuery's `EUCLIDEAN`, `DOT_PRODUCT`, or `COSINE` distance type.
 
-- `algorithm`: `ivf` for BigQuery `IVF`, or `tree_ah` for BigQuery `TREE_AH`.
-- `distance`: `euclidean`, `cosine`, or `dot`, corresponding to BigQuery `EUCLIDEAN`, `COSINE`, or `DOT_PRODUCT`.
-- `options`: BigQuery's `ivf_options` or `tree_ah_options` can be represented as string values containing JSON. For example, IVF's `num_lists` is nested inside the `ivf_options` JSON value.
+The shared and BigQuery-specific `algorithm` fields support:
+
+- `ivf` or `tree_ah`. `ivf` is the common algorithm supported by both current backends; `tree_ah` is BigQuery-specific. If no algorithm is specified at either level, BigQuery uses `ivf`.
+
+BigQuery `vector.details[]` entries support an optional `algorithm` and `options` array of `{ "option": "...", "value": "..." }` pairs. Values are strings, including numeric values. Option names are interpreted for the selected algorithm.
+
+Defaults and supported options:
+
+| Algorithm | Options | Tilda defaults |
+| --- | --- | --- |
+| `ivf` (default) | `num_lists` | `num_lists` = `1000` |
+| `tree_ah` | `leaf_node_embedding_count`, `normalization_type` | BigQuery defaults apply to omitted TreeAH options |
+
+For `ivf`, `num_lists` must be an integer from `1` through `5000`. For `tree_ah`, `leaf_node_embedding_count` must be at least `500`, and `normalization_type` must be `NONE` or `L2`. Options not supported by the selected algorithm, duplicate options, unsupported algorithms, and unsupported distances cause BigQuery code generation to fail with a diagnostic.
+
+The index-level `vector.distance` may be omitted to use `euclidean`, and options may be omitted to use Tilda's default options. A BigQuery VECTOR index still requires a `vector.details` entry for `bigquery` (or a wildcard entry).
 
 
 
@@ -182,5 +207,5 @@ BigQuery supports IVF and TreeAH vector indexes. In BigQuery DDL these are selec
 
 ## Index Templates
 
-Realized-view `indexTemplates` use the same index-template fields, including `details`. The selected configuration is copied to the realized index and validated by the target backend during code generation.
+Realized-view `indexTemplates` use the same index-template fields, including the nested `vector.details`. The selected configuration is copied to the realized index and validated by the target backend during code generation.
 
