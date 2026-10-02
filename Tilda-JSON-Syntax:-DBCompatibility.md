@@ -54,23 +54,14 @@ By default, a foreign key's source and destination must both target each databas
 ```json
 "dbCompatibility": {
   "targets": [
-    {
-      "db": "bigquery",
-      "only": true,
-      "objects": ["CohortMart*"],
-      "views": []
-    }
-  ],
-  "fkEnforcementExceptions": [
-    {
-      "db": "bigquery",
-      "fks": ["CohortMartX.CohortDefinitionFK"]
-    }
-  ]
+     { "db": "bigquery", "only": true, "objects": ["CohortMart*"], "views": []
+                       , "fkEnforcementExceptions": ["CohortMartX.CohortDefinitionFK", "CohortMart2"]
+     }
+   ]
 }
 ```
 
-Each exception entry has a `db` and a non-empty `fks` array. An FK reference uses the exact form `SourceObject.ForeignKeyName`. The source object must be declared in this schema, the FK must exist, and the source must target the specified database. Wildcards are not allowed. Use one exception entry per database and do not repeat FK references.
+Each exception define an explicit FK reference such `SourceObject.ForeignKeyName` (<table>.<fkName>), or all defined fks on a table such as 'SourceObject' (just <tableName>). The source object must be declared in this schema, the FK must exist if specified.
 
 An exception permits the logical relationship to remain in the Tilda model while omitting physical FK DDL on that database. It is an error if the destination is available on that database, since the exception would be unnecessary. An exception does not change the FK on other databases.
 
