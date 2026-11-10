@@ -49,15 +49,14 @@ TILDA's capabilities flow from one central idea: **the model is a durable, under
 
 That is the **Transparency** in *Transparent Iterative Light Data Architecture*. A developer should be able to read a definition, understand what it expresses, and trace how it becomes Java code, SQL objects, and other maintained artifacts. Visual editors, assistants, or higher-level tooling can make authoring easier without sacrificing the ability to inspect and review the underlying JSON.
 
-| Capability | What it gives you |
-| --- | --- |
-| **Readable, version-controlled model definitions** | A coherent JSON vocabulary for schemas, tables, columns, relationships, views, conventions, and dependencies. Models can be reviewed in pull requests, compared across revisions, validated by tools, and understood without reverse-engineering generated SQL. |
-| **Powerful model-aware migrations and refactoring** | TILDA can evolve an existing database **from its current schema version directly to the latest model**, even when deployments have advanced at different speeds—without requiring every intermediate release to have been deployed. For example, Customer A on schema v4.1.1 and Customer B on v4.3.4 can both migrate automatically to v4.5.1. This supports rapid, independent iteration across development, staging, production, and multiple customer sites. The same model-aware migration machinery handles deep refactoring of complex, interdependent structures—including renames and conversions—without accumulating brittle, version-by-version SQL migration scripts. The target remains explicit and Git-reviewable: **one transparent model, many starting points, a consistent destination.** |
-| **Generated, type-aware Java code** | Model-grounded APIs and compile-time checks that help expose mismatches between application code and the evolving database definition early in development. |
-| **Analytical modeling** | Datamarts, aggregation and window patterns, pivots, reusable formulas, and time-series-oriented views defined alongside the data they describe, rather than buried in scattered reporting SQL. |
-| **Data exploration and interchange** | JSON and CSV export paths, search-oriented patterns, and generated documentation that make modeled data easier to consume and share. |
-| **Modern database patterns** | Full-text search and vector-index / embedding-oriented designs, using the capabilities supported by each database backend. |
-| **Inspectable database artifacts** | SQL and database structures whose relationship to the model can be understood and inspected, with room for database-specific SQL where appropriate. |
+- **Readable, version-controlled model definitions**: A coherent JSON vocabulary for schemas, tables, columns, relationships, views, conventions, and dependencies. Models can be reviewed in pull requests, compared across revisions, validated by tools, and understood without reverse-engineering generated SQL.
+- **Powerful model-aware migrations and refactoring**: TILDA can evolve an existing database **from its current schema version directly to the latest model**, even when deployments have advanced at different speeds—without requiring every intermediate release to have been deployed. For example, Customer A on schema v4.1.1 and Customer B on v4.3.4 can both migrate automatically to v4.5.1. This supports rapid, independent iteration across development, staging, production, and multiple customer sites. The same model-aware migration machinery handles deep refactoring of complex, interdependent structures—including renames and conversions—without accumulating brittle, version-by-version SQL migration scripts. The target remains explicit and Git-reviewable: **one transparent model, many starting points, a consistent destination.**
+- **Generated, type-aware Java code**: Model-grounded APIs and compile-time checks that help expose mismatches between application code and the evolving database definition early in development.
+- **Analytical modeling**: Datamarts, aggregation and window patterns, pivots, reusable formulas, and time-series-oriented views defined alongside the data they describe, rather than buried in scattered reporting SQL.
+- **Data exploration and interchange**: JSON and CSV export paths, search-oriented patterns, and generated documentation that make modeled data easier to consume and share.
+- **Modern database patterns**: Full-text search and vector-index / embedding-oriented designs, using the capabilities supported by each database backend.
+- **Inspectable database artifacts**: SQL and database structures whose relationship to the model can be understood and inspected, with room for database-specific SQL where appropriate.
+
 
 ### A strong foundation for AI-assisted development
 
